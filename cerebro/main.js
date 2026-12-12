@@ -565,21 +565,29 @@ class CerebroView extends ItemView {
     this.buildTop();
     this.page = h(this.main, 'div', 'cb-pagewrap');
     this.toasts = h(root, 'div', 'cb-toasts');
-    this.registerDomEvent(document, 'keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && this.root.offsetParent !== null) { e.preventDefault(); this.palette(); }
-    });
     const ev = this.app.metadataCache.on('resolved', () => this.changed());
     this.registerEvent(ev);
     ['create', 'delete', 'rename', 'modify'].forEach((n) => this.registerEvent(this.app.vault.on(n, () => this.changed())));
-    this.ro = new ResizeObserver(() => { this.sec && this.sec.resize && this.sec.resize(); this.redraw(); }); this.ro.observe(this.main);
-    this.io = new IntersectionObserver((es) => { this.vis = es[es.length - 1].isIntersecting; this.vis ? this.startLoop() : this.stopLoop(); }); this.io.observe(root);
-    this.registerDomEvent(document, 'visibilitychange', () => (document.hidden ? this.stopLoop() : this.startLoop()));
+    this.bindWin(); if (root.onWindowMigrated) this.register(root.onWindowMigrated(() => this.bindWin()));
     this.go(this.pending || (SECTIONS[this.st.section] ? this.st.section : 'universe'), this.pendingOpts); this.pending = null;
   }
   async onClose() {
     this.closed = true; this.stopLoop(); clearTimeout(this.ct); this.sec && this.sec.destroy && this.sec.destroy();
-    this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); this.stopRec(true);
+    this.unbindWin && this.unbindWin(); this.stopRec(true);
     try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) { /* nada */ }
+  }
+  // la vista puede estar en una ventana flotante o moverse entre ventanas: teclado, visibilidad, observadores y fotogramas van a SU ventana.
+  // si se usara la principal, macOS deja de darle fotogramas cuando está tapada o minimizada y el universo se congela
+  bindWin() {
+    this.unbindWin && this.unbindWin();
+    const root = this.root, win = this.cbWin = root.win || window, doc = this.cbDoc = root.doc || document;
+    const key = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && this.root.offsetParent !== null) { e.preventDefault(); this.palette(); } };
+    const vis = () => (doc.hidden ? this.stopLoop() : this.startLoop());
+    doc.addEventListener('keydown', key); doc.addEventListener('visibilitychange', vis);
+    const ro = this.ro = new win.ResizeObserver(() => { this.sec && this.sec.resize && this.sec.resize(); this.redraw(); }); ro.observe(this.main);
+    const io = this.io = new win.IntersectionObserver((es) => { this.vis = es[es.length - 1].isIntersecting; this.vis ? this.startLoop() : this.stopLoop(); }); io.observe(root);
+    this.unbindWin = () => { doc.removeEventListener('keydown', key); doc.removeEventListener('visibilitychange', vis); ro.disconnect(); io.disconnect(); this.unbindWin = null; };
+    this.stopLoop(); this.startLoop();
   }
   setAccent(c) { this.root.style.setProperty('--accent', c); this.root.style.setProperty('--accent-rgb', hexRgb(c).join(',')); }
   changed() {
@@ -657,19 +665,20 @@ class CerebroView extends ItemView {
     if (old && !this.reduced) { old.classList.add('is-out'); clearTimeout(this.swapT); this.swapT = setTimeout(swap, 150); } else swap();
   }
   startLoop() {
-    if (this.raf || this.closed || !this.vis || document.hidden || this.reduced || !this.sec || !this.sec.frame) return;
-    this.last = 0;
+    const win = this.cbWin || window;
+    if (this.raf || this.closed || !this.vis || win.document.hidden || this.reduced || !this.sec || !this.sec.frame) return;
+    this.last = 0; this.rafWin = win;
     const f = (now) => {
-      this.raf = requestAnimationFrame(f);
+      this.raf = win.requestAnimationFrame(f);
       const dt = Math.min(0.05, this.last ? (now - this.last) / 1000 : 0.016); this.last = now;
       this.sec && this.sec.frame && this.sec.frame(now, dt);
     };
-    this.raf = requestAnimationFrame(f);
+    this.raf = win.requestAnimationFrame(f);
   }
-  stopLoop() { if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; }
+  stopLoop() { if (this.raf) (this.rafWin || window).cancelAnimationFrame(this.raf); this.raf = 0; }
   // lienzo con ajuste a pantalla y DPR limitado
   fit(cv, el) {
-    const r = el.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = el.getBoundingClientRect(), dpr = Math.min(2, (this.cbWin || window).devicePixelRatio || 1);
     const w = Math.max(1, Math.round(r.width)), hh = Math.max(1, Math.round(r.height));
     cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); return { w, h: hh, dpr };
   }
@@ -1233,7 +1242,7 @@ class AiSec {
     this.say_ = h(bot, 'div', 'cb-say'); this.say(this.as.greeting());
     this.wrow = h(bot, 'div', 'cb-widgets'); this.buildWidgets();
     const svc = v.plugin.svc; this.un = svc.on((k) => { if (v.aiui !== this) return; k === 'mus' ? this.refreshMusic() : this.refresh(); });
-    this.mt = setInterval(() => { if (v.vis && !document.hidden && v.aiui === this) svc.musicPoll(); }, 2000); svc.musicPoll(true);
+    this.mt = setInterval(() => { if (v.vis && !(v.cbDoc || document).hidden && v.aiui === this) svc.musicPoll(); }, 2000); svc.musicPoll(true);
     const chips = h(bot, 'div', 'cb-chips'); SUGGEST.forEach((s) => { const c = btn(chips, 'cb-chip', null, () => this.as.run(s)); icon(c, 'sparkles', 'cb-ic-sm'); h(c, 'span', null, s); });
     const bar = h(bot, 'div', 'cb-inbar');
     const vb = btn(bar, 'cb-voice', null, () => { v.st.voice = !v.st.voice; v.save(); this.upVoice(); if (!v.st.voice) try { window.speechSynthesis.cancel(); } catch (e) { /* nada */ } });
@@ -1303,7 +1312,6 @@ class AiSec {
     const bb = this.wMail; bb.innerHTML = ''; const ml = v.plugin.svc.mail, on = v.plugin.svc.cfg.mail.on && ml.ok; this.headers[3].children[1].textContent = on ? 'Correo' : 'Bandeja';
     if (on) { bb.appendChild(dots(String(ml.unseen), 5.4)); const last = ml.msgs[0]; h(bb, 'div', 'cb-wsub cb-trunc', ml.unseen ? 'sin leer' + (last ? ' · ' + last.from : '') : 'todo leído'); }
     else { const rec = c.recent(40).filter((f) => Date.now() - f.stat.mtime < 864e5); bb.appendChild(dots(String(rec.length || c.recent(3).length), 5.4)); h(bb, 'div', 'cb-wsub', rec.length ? 'recientes (24 h)' : 'sin cambios hoy'); }
-    bb.appendChild(dots(String(rec.length || c.recent(3).length), 5.4)); h(bb, 'div', 'cb-wsub', rec.length ? 'recientes (24 h)' : 'sin cambios hoy');
     this.updDone();
   }
   refreshMusic() {
@@ -1425,7 +1433,7 @@ class AiSec {
     bar.addEventListener('click', (e) => { if (len) { const r = bar.getBoundingClientRect(); sv.musicSet('position', ((e.clientX - r.left) / r.width) * len); } });
     this.sysUp = () => {
       const m = sv.mus.m; if (!m) return; tt.textContent = m.title || 'Sin título'; ar.textContent = m.artist; al.textContent = m.album || m.name; len = m.len; tl.textContent = fmt(m.pos); tr.textContent = fmt(m.len); fill.style.width = (m.len ? Math.min(100, (m.pos / m.len) * 100) : 0) + '%';
-      const p = m.status === 'Playing'; if (pl.dataset.p !== String(p)) { pl.dataset.p = String(p); pl.innerHTML = ''; icon(pl, p ? 'pause' : 'play'); } if (document.activeElement !== vi) vi.value = Math.round(m.vol * 100);
+      const p = m.status === 'Playing'; if (pl.dataset.p !== String(p)) { pl.dataset.p = String(p); pl.innerHTML = ''; icon(pl, p ? 'pause' : 'play'); } if ((vi.doc || document).activeElement !== vi) vi.value = Math.round(m.vol * 100);
       dk.style.backgroundImage = /^https:/.test(m.art) ? 'url("' + m.art.replace(/"/g, '%22') + '")' : ''; dk.classList.toggle('is-spin', p);
       const pls = sv.mus.players; if (pls.length > 1) { sel.style.display = ''; if (sel.options.length !== pls.length + 1) { sel.innerHTML = ''; ['', ...pls].forEach((x) => { const o = h(sel, 'option', null, x || 'Automático'); o.value = x; }); } sel.value = sv.cfg.music.player || ''; }
     };
