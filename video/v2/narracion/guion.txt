@@ -1,0 +1,14 @@
+Tus notas, en un universo. Y todo cabe en un USB.
+Vamos por partes.
+Enchufas el USB, abres Obsidian y listo: sin instalar nada.
+En Linux está probado. En Windows y en Mac, preparado.
+La configuración viaja en el USB. En el ordenador no queda rastro.
+Dentro va Cerebro, un panel propio. Cada punto es una nota, y cada línea, un enlace.
+Doce mil partículas, y cada fotograma tarda 3,8 milisegundos.
+¿Y si quieres ver tu ordenador entero?
+Modo Ordenador: más de veintiún mil archivos en menos de una décima de segundo. Solo nombres y carpetas. Nunca lee lo que hay dentro.
+Tienes diario de ánimo, y un asistente que te responde sin usar ninguna API.
+Y el orden no lo pones tú. Los agentes de Claude Code siguen unas reglas: crean la nota en su carpeta y la enlazan desde Inicio.
+Antes de enseñar nada, un script busca correos, IP y claves. Cero coincidencias.
+Guárdalo: USB, universo, agentes, y cero datos privados.
+Obsidian portable más Cerebro. Código abierto, y lo tienes en GitHub.

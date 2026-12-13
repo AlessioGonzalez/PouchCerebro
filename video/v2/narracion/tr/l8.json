@@ -1,0 +1,54 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.08,
+   "end": 1.74,
+   "text": "Y si quieres ver tu ordenador entero.",
+   "words": [
+    {
+     "word": "Y",
+     "start": 0.08,
+     "end": 0.12,
+     "score": 0.594
+    },
+    {
+     "word": "si",
+     "start": 0.12,
+     "end": 0.22,
+     "score": 0.997
+    },
+    {
+     "word": "quieres",
+     "start": 0.22,
+     "end": 0.57,
+     "score": 1.0
+    },
+    {
+     "word": "ver",
+     "start": 0.57,
+     "end": 0.72,
+     "score": 0.997
+    },
+    {
+     "word": "tu",
+     "start": 0.72,
+     "end": 0.82,
+     "score": 0.998
+    },
+    {
+     "word": "ordenador",
+     "start": 0.82,
+     "end": 1.28,
+     "score": 1.0
+    },
+    {
+     "word": "entero.",
+     "start": 1.28,
+     "end": 1.74,
+     "score": 0.98
+    }
+   ]
+  }
+ ]
+}

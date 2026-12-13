@@ -1,0 +1,108 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.09,
+   "end": 4.9,
+   "text": "Dentro va Cerebro, un panel propio, cada punto es una nota y cada línea un enlace.",
+   "words": [
+    {
+     "word": "Dentro",
+     "start": 0.09,
+     "end": 0.46,
+     "score": 0.962
+    },
+    {
+     "word": "va",
+     "start": 0.46,
+     "end": 0.59,
+     "score": 0.977
+    },
+    {
+     "word": "Cerebro,",
+     "start": 0.59,
+     "end": 1.18,
+     "score": 0.922
+    },
+    {
+     "word": "un",
+     "start": 1.18,
+     "end": 1.32,
+     "score": 0.978
+    },
+    {
+     "word": "panel",
+     "start": 1.32,
+     "end": 1.57,
+     "score": 0.997
+    },
+    {
+     "word": "propio,",
+     "start": 1.57,
+     "end": 2.2,
+     "score": 0.802
+    },
+    {
+     "word": "cada",
+     "start": 2.2,
+     "end": 2.29,
+     "score": 0.931
+    },
+    {
+     "word": "punto",
+     "start": 2.29,
+     "end": 2.62,
+     "score": 0.998
+    },
+    {
+     "word": "es",
+     "start": 2.62,
+     "end": 2.75,
+     "score": 0.996
+    },
+    {
+     "word": "una",
+     "start": 2.75,
+     "end": 2.94,
+     "score": 0.998
+    },
+    {
+     "word": "nota",
+     "start": 2.94,
+     "end": 3.22,
+     "score": 0.99
+    },
+    {
+     "word": "y",
+     "start": 3.22,
+     "end": 3.44,
+     "score": 0.884
+    },
+    {
+     "word": "cada",
+     "start": 3.44,
+     "end": 3.62,
+     "score": 0.995
+    },
+    {
+     "word": "línea",
+     "start": 3.62,
+     "end": 4.01,
+     "score": 0.992
+    },
+    {
+     "word": "un",
+     "start": 4.01,
+     "end": 4.33,
+     "score": 0.85
+    },
+    {
+     "word": "enlace.",
+     "start": 4.33,
+     "end": 4.9,
+     "score": 0.976
+    }
+   ]
+  }
+ ]
+}

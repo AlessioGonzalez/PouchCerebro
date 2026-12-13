@@ -1,0 +1,67 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.19,
+   "end": 0.63,
+   "text": "Guárdalo.",
+   "words": [
+    {
+     "word": "Guárdalo.",
+     "start": 0.19,
+     "end": 0.63,
+     "score": 0.832
+    }
+   ]
+  },
+  {
+   "start": 0.63,
+   "end": 3.74,
+   "text": "USB, universo, agentes y cero datos privados.",
+   "words": [
+    {
+     "word": "USB,",
+     "start": 0.63,
+     "end": 1.03,
+     "score": 0.718
+    },
+    {
+     "word": "universo,",
+     "start": 1.03,
+     "end": 1.87,
+     "score": 0.91
+    },
+    {
+     "word": "agentes",
+     "start": 1.87,
+     "end": 2.56,
+     "score": 0.991
+    },
+    {
+     "word": "y",
+     "start": 2.56,
+     "end": 2.61,
+     "score": 0.981
+    },
+    {
+     "word": "cero",
+     "start": 2.61,
+     "end": 2.88,
+     "score": 0.985
+    },
+    {
+     "word": "datos",
+     "start": 2.88,
+     "end": 3.1,
+     "score": 0.998
+    },
+    {
+     "word": "privados.",
+     "start": 3.1,
+     "end": 3.74,
+     "score": 0.993
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.08,
+   "end": 1.77,
+   "text": "La configuración viaja en el USB.",
+   "words": [
+    {
+     "word": "La",
+     "start": 0.08,
+     "end": 0.22,
+     "score": 0.965
+    },
+    {
+     "word": "configuración",
+     "start": 0.22,
+     "end": 0.91,
+     "score": 1.0
+    },
+    {
+     "word": "viaja",
+     "start": 0.91,
+     "end": 1.19,
+     "score": 0.999
+    },
+    {
+     "word": "en",
+     "start": 1.19,
+     "end": 1.3,
+     "score": 0.998
+    },
+    {
+     "word": "el",
+     "start": 1.3,
+     "end": 1.41,
+     "score": 0.996
+    },
+    {
+     "word": "USB.",
+     "start": 1.41,
+     "end": 1.77,
+     "score": 0.884
+    }
+   ]
+  },
+  {
+   "start": 1.77,
+   "end": 3.59,
+   "text": "En el ordenador no queda rastro.",
+   "words": [
+    {
+     "word": "En",
+     "start": 1.77,
+     "end": 2.01,
+     "score": 0.815
+    },
+    {
+     "word": "el",
+     "start": 2.01,
+     "end": 2.04,
+     "score": 1.0
+    },
+    {
+     "word": "ordenador",
+     "start": 2.04,
+     "end": 2.57,
+     "score": 0.999
+    },
+    {
+     "word": "no",
+     "start": 2.57,
+     "end": 2.69,
+     "score": 0.997
+    },
+    {
+     "word": "queda",
+     "start": 2.69,
+     "end": 3.0,
+     "score": 0.999
+    },
+    {
+     "word": "rastro.",
+     "start": 3.0,
+     "end": 3.59,
+     "score": 0.999
+    }
+   ]
+  }
+ ]
+}

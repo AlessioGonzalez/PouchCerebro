@@ -1,0 +1,86 @@
+/* Vídeo v2 de Obsidian portable + Cerebro: estética de la portada del proyecto (oscuro, acento turquesa). */
+@font-face { font-family: 'SF'; src: url('file:///System/Library/Fonts/SFNS.ttf'); font-weight: 100 900; }
+@font-face { font-family: 'SFMono'; src: url('file:///System/Library/Fonts/SFNSMono.ttf'); font-weight: 100 900; }
+
+:root {
+  --bg: #07090b; --card: #11151a; --card2: #161b21; --ink: #f2f5fa; --mute: #8b95a7; --line: rgba(255, 255, 255, .09);
+  --acc: #5ee6d0; --acc2: #8fd3d6; --amber: #ffbf5a; --red: #ff5f57;
+  --sans: 'SF', -apple-system, 'Helvetica Neue', sans-serif; --mono: 'SFMono', ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; }
+#raiz { position: relative; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans);
+  -webkit-font-smoothing: antialiased; }
+#fondo { position: absolute; left: 0; top: 0; }
+.escena { position: absolute; inset: 0; will-change: opacity, transform; }
+.abs { position: absolute; }
+.centro { left: 0; right: 0; text-align: center; }
+.fila { display: flex; justify-content: center; align-items: center; gap: 24px; flex-wrap: wrap; }
+.titular { font-weight: 780; letter-spacing: -0.04em; line-height: 1.0; text-shadow: 0 6px 40px rgba(0, 0, 0, .85); }
+.acc { color: var(--acc); }
+.mute { color: var(--mute); }
+.palabra { display: inline-block; white-space: pre; }
+
+/* planos de vídeo */
+.lleno { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ventana { position: absolute; border-radius: 22px; overflow: hidden; background: #000;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08); }
+.ventana video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.velo { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 35%, rgba(0,0,0,.75) 100%); }
+.velo-abajo { position: absolute; left: 0; right: 0; bottom: 0; height: 45%;
+  background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.85)); }
+
+/* tarjetas, cifras y chips */
+.tarjeta { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line);
+  border-radius: 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .05); }
+.cifra { padding: 22px 34px; border-radius: 22px; background: rgba(10, 13, 16, .86); border: 1px solid rgba(94, 230, 208, .28);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .6); backdrop-filter: blur(6px); }
+.cifra b { display: block; font-size: 76px; font-weight: 800; letter-spacing: -0.04em; color: var(--acc);
+  font-variant-numeric: tabular-nums; line-height: 1.05; }
+.cifra span { display: block; font-size: 28px; font-weight: 560; color: var(--ink); margin-top: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 14px; padding: 16px 28px; border-radius: 999px;
+  background: rgba(14, 18, 22, .88); border: 1px solid var(--line); font-size: 32px; font-weight: 600; white-space: nowrap; }
+.chip i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; font-style: normal; }
+.ok { background: var(--acc); box-shadow: 0 0 18px var(--acc); }
+.prep { background: var(--amber); box-shadow: 0 0 18px var(--amber); }
+
+/* USB y sistemas */
+.usb { width: 190px; height: 330px; border-radius: 34px; background: linear-gradient(180deg, #2a3139, #151a20);
+  border: 2px solid rgba(255,255,255,.12); display: grid; place-items: center; text-align: center;
+  box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 60px rgba(94,230,208,.12); }
+.usb::before { content: ''; position: absolute; top: -70px; left: 45px; width: 100px; height: 80px; border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #c9d1d9, #8b95a7); }
+.usb b { font-size: 46px; font-weight: 800; letter-spacing: .02em; }
+.usb small { display: block; color: var(--acc); font: 600 26px var(--mono); margin-top: 6px; }
+.so { display: flex; align-items: center; gap: 22px; padding: 22px 30px; width: 520px; }
+.so .pantalla { width: 86px; height: 58px; border-radius: 8px; background: linear-gradient(160deg, #1d3a3d, #0d1517);
+  border: 2px solid rgba(255,255,255,.15); flex: none; }
+.so b { font-size: 40px; font-weight: 760; display: block; }
+.so span { font-size: 26px; display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+
+/* terminal y nota */
+.terminal { padding: 0 0 30px; }
+.terminal .barra { height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 24px;
+  border-bottom: 1px solid var(--line); color: var(--mute); font-size: 22px; }
+.terminal .barra i { width: 15px; height: 15px; border-radius: 50%; background: #3a4047; display: inline-block; }
+.terminal .barra i:nth-child(1) { background: #ff5f57; } .terminal .barra i:nth-child(2) { background: #febc2e; }
+.terminal .barra i:nth-child(3) { background: #28c840; }
+.terminal .barra span { margin-left: 18px; }
+.terminal pre { margin: 0; padding: 28px 36px 0; font: 500 30px/1.6 var(--mono); color: var(--ink); white-space: pre-wrap; }
+.pr { color: var(--acc); } .arg { color: var(--amber); } .gris { color: var(--mute); }
+.caret { display: inline-block; width: 15px; height: 34px; background: var(--ink); vertical-align: -6px; margin-left: 2px; }
+.nota { padding: 30px 38px; }
+.nota h3 { margin: 0; font-size: 44px; font-weight: 780; }
+.nota h4 { margin: 22px 0 6px; font-size: 28px; color: var(--mute); font-weight: 650; }
+.nota p { margin: 4px 0; font: 500 28px var(--mono); color: var(--acc2); padding: 4px 10px; border-radius: 8px; }
+.barra-prog { height: 12px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin: 26px 36px 0; }
+.barra-prog div { height: 100%; background: linear-gradient(90deg, var(--acc), #7aa7ff); border-radius: 99px; }
+
+/* marca */
+.logo { width: 170px; height: 170px; border-radius: 44px; background: radial-gradient(circle at 50% 45%, #14302f, #0a1012 70%);
+  border: 1px solid rgba(94, 230, 208, .3); display: grid; place-items: center; box-shadow: 0 30px 90px rgba(94, 230, 208, .25); }
+
+/* subtítulos palabra a palabra */
+#subs { position: absolute; text-align: center; font-weight: 760; letter-spacing: -0.015em; line-height: 1.18;
+  text-shadow: 0 3px 26px rgba(0, 0, 0, .95), 0 0 2px rgba(0, 0, 0, .9); }
+#subs .w { display: inline-block; }

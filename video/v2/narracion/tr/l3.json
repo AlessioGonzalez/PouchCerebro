@@ -1,0 +1,72 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.11,
+   "end": 3.75,
+   "text": "Enchufas el USB, abres Obsidian y listo, sin instalar nada.",
+   "words": [
+    {
+     "word": "Enchufas",
+     "start": 0.11,
+     "end": 0.62,
+     "score": 0.983
+    },
+    {
+     "word": "el",
+     "start": 0.62,
+     "end": 0.75,
+     "score": 0.999
+    },
+    {
+     "word": "USB,",
+     "start": 0.75,
+     "end": 1.08,
+     "score": 0.995
+    },
+    {
+     "word": "abres",
+     "start": 1.08,
+     "end": 1.41,
+     "score": 0.996
+    },
+    {
+     "word": "Obsidian",
+     "start": 1.41,
+     "end": 1.94,
+     "score": 0.922
+    },
+    {
+     "word": "y",
+     "start": 1.94,
+     "end": 2.0,
+     "score": 0.998
+    },
+    {
+     "word": "listo,",
+     "start": 2.0,
+     "end": 2.46,
+     "score": 0.825
+    },
+    {
+     "word": "sin",
+     "start": 2.46,
+     "end": 2.77,
+     "score": 0.997
+    },
+    {
+     "word": "instalar",
+     "start": 2.77,
+     "end": 3.18,
+     "score": 1.0
+    },
+    {
+     "word": "nada.",
+     "start": 3.18,
+     "end": 3.75,
+     "score": 0.995
+    }
+   ]
+  }
+ ]
+}

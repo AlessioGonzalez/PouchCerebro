@@ -1,0 +1,171 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.09,
+   "end": 0.93,
+   "text": "Modo ordenador.",
+   "words": [
+    {
+     "word": "Modo",
+     "start": 0.09,
+     "end": 0.31,
+     "score": 0.945
+    },
+    {
+     "word": "ordenador.",
+     "start": 0.31,
+     "end": 0.93,
+     "score": 0.847
+    }
+   ]
+  },
+  {
+   "start": 0.93,
+   "end": 4.19,
+   "text": "Más de 21.000 archivos en menos de una décima de segundo.",
+   "words": [
+    {
+     "word": "Más",
+     "start": 0.93,
+     "end": 1.11,
+     "score": 0.959
+    },
+    {
+     "word": "de",
+     "start": 1.11,
+     "end": 1.18,
+     "score": 1.0
+    },
+    {
+     "word": "21.000",
+     "start": 1.18,
+     "end": 2.14,
+     "score": 0.996
+    },
+    {
+     "word": "archivos",
+     "start": 2.14,
+     "end": 2.64,
+     "score": 0.999
+    },
+    {
+     "word": "en",
+     "start": 2.64,
+     "end": 2.66,
+     "score": 0.997
+    },
+    {
+     "word": "menos",
+     "start": 2.66,
+     "end": 2.92,
+     "score": 1.0
+    },
+    {
+     "word": "de",
+     "start": 2.92,
+     "end": 3.02,
+     "score": 1.0
+    },
+    {
+     "word": "una",
+     "start": 3.02,
+     "end": 3.18,
+     "score": 0.994
+    },
+    {
+     "word": "décima",
+     "start": 3.18,
+     "end": 3.5,
+     "score": 0.999
+    },
+    {
+     "word": "de",
+     "start": 3.5,
+     "end": 3.61,
+     "score": 0.999
+    },
+    {
+     "word": "segundo.",
+     "start": 3.61,
+     "end": 4.19,
+     "score": 0.998
+    }
+   ]
+  },
+  {
+   "start": 4.63,
+   "end": 5.92,
+   "text": "Solo nombres y carpetas.",
+   "words": [
+    {
+     "word": "Solo",
+     "start": 4.63,
+     "end": 4.63,
+     "score": 0.882
+    },
+    {
+     "word": "nombres",
+     "start": 4.63,
+     "end": 4.99,
+     "score": 1.0
+    },
+    {
+     "word": "y",
+     "start": 4.99,
+     "end": 5.06,
+     "score": 1.0
+    },
+    {
+     "word": "carpetas.",
+     "start": 5.06,
+     "end": 5.92,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "start": 5.92,
+   "end": 7.41,
+   "text": "Nunca lee lo que hay dentro.",
+   "words": [
+    {
+     "word": "Nunca",
+     "start": 5.92,
+     "end": 6.22,
+     "score": 0.988
+    },
+    {
+     "word": "lee",
+     "start": 6.22,
+     "end": 6.37,
+     "score": 0.998
+    },
+    {
+     "word": "lo",
+     "start": 6.37,
+     "end": 6.49,
+     "score": 1.0
+    },
+    {
+     "word": "que",
+     "start": 6.49,
+     "end": 6.67,
+     "score": 1.0
+    },
+    {
+     "word": "hay",
+     "start": 6.67,
+     "end": 6.85,
+     "score": 1.0
+    },
+    {
+     "word": "dentro.",
+     "start": 6.85,
+     "end": 7.41,
+     "score": 1.0
+    }
+   ]
+  }
+ ]
+}

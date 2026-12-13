@@ -1,0 +1,92 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.28,
+   "end": 1.06,
+   "text": "Tus notas.",
+   "words": [
+    {
+     "word": "Tus",
+     "start": 0.28,
+     "end": 0.56,
+     "score": 0.952
+    },
+    {
+     "word": "notas.",
+     "start": 0.56,
+     "end": 1.06,
+     "score": 0.818
+    }
+   ]
+  },
+  {
+   "start": 1.06,
+   "end": 1.91,
+   "text": "En un universo.",
+   "words": [
+    {
+     "word": "En",
+     "start": 1.06,
+     "end": 1.31,
+     "score": 0.898
+    },
+    {
+     "word": "un",
+     "start": 1.31,
+     "end": 1.32,
+     "score": 0.999
+    },
+    {
+     "word": "universo.",
+     "start": 1.32,
+     "end": 1.91,
+     "score": 0.994
+    }
+   ]
+  },
+  {
+   "start": 1.91,
+   "end": 3.5,
+   "text": "Y todo cabe en un USB.",
+   "words": [
+    {
+     "word": "Y",
+     "start": 1.91,
+     "end": 2.06,
+     "score": 0.808
+    },
+    {
+     "word": "todo",
+     "start": 2.06,
+     "end": 2.44,
+     "score": 1.0
+    },
+    {
+     "word": "cabe",
+     "start": 2.44,
+     "end": 2.68,
+     "score": 0.999
+    },
+    {
+     "word": "en",
+     "start": 2.68,
+     "end": 2.84,
+     "score": 1.0
+    },
+    {
+     "word": "un",
+     "start": 2.84,
+     "end": 3.0,
+     "score": 1.0
+    },
+    {
+     "word": "USB.",
+     "start": 3.0,
+     "end": 3.5,
+     "score": 0.998
+    }
+   ]
+  }
+ ]
+}

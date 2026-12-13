@@ -1,0 +1,97 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.16,
+   "end": 3.8,
+   "text": "Antes de enseñar nada, un script busca correos, IP y claves.",
+   "words": [
+    {
+     "word": "Antes",
+     "start": 0.16,
+     "end": 0.41,
+     "score": 0.985
+    },
+    {
+     "word": "de",
+     "start": 0.41,
+     "end": 0.51,
+     "score": 1.0
+    },
+    {
+     "word": "enseñar",
+     "start": 0.51,
+     "end": 0.85,
+     "score": 1.0
+    },
+    {
+     "word": "nada,",
+     "start": 0.85,
+     "end": 1.16,
+     "score": 0.989
+    },
+    {
+     "word": "un",
+     "start": 1.16,
+     "end": 1.34,
+     "score": 0.945
+    },
+    {
+     "word": "script",
+     "start": 1.34,
+     "end": 1.85,
+     "score": 0.991
+    },
+    {
+     "word": "busca",
+     "start": 1.85,
+     "end": 2.15,
+     "score": 0.995
+    },
+    {
+     "word": "correos,",
+     "start": 2.15,
+     "end": 2.91,
+     "score": 0.993
+    },
+    {
+     "word": "IP",
+     "start": 2.91,
+     "end": 2.98,
+     "score": 0.969
+    },
+    {
+     "word": "y",
+     "start": 2.98,
+     "end": 3.06,
+     "score": 1.0
+    },
+    {
+     "word": "claves.",
+     "start": 3.06,
+     "end": 3.8,
+     "score": 0.991
+    }
+   ]
+  },
+  {
+   "start": 4.1,
+   "end": 5.2,
+   "text": "Cero coincidencias.",
+   "words": [
+    {
+     "word": "Cero",
+     "start": 4.1,
+     "end": 4.1,
+     "score": 0.993
+    },
+    {
+     "word": "coincidencias.",
+     "start": 4.1,
+     "end": 5.2,
+     "score": 1.0
+    }
+   ]
+  }
+ ]
+}

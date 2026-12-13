@@ -1,0 +1,79 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.08,
+   "end": 2.49,
+   "text": "En Linux está probado, en Windows y en Mac.",
+   "words": [
+    {
+     "word": "En",
+     "start": 0.08,
+     "end": 0.19,
+     "score": 0.894
+    },
+    {
+     "word": "Linux",
+     "start": 0.19,
+     "end": 0.48,
+     "score": 0.993
+    },
+    {
+     "word": "está",
+     "start": 0.48,
+     "end": 0.78,
+     "score": 0.993
+    },
+    {
+     "word": "probado,",
+     "start": 0.78,
+     "end": 1.26,
+     "score": 0.919
+    },
+    {
+     "word": "en",
+     "start": 1.26,
+     "end": 1.53,
+     "score": 0.971
+    },
+    {
+     "word": "Windows",
+     "start": 1.53,
+     "end": 1.87,
+     "score": 0.999
+    },
+    {
+     "word": "y",
+     "start": 1.87,
+     "end": 1.93,
+     "score": 0.996
+    },
+    {
+     "word": "en",
+     "start": 1.93,
+     "end": 2.06,
+     "score": 1.0
+    },
+    {
+     "word": "Mac.",
+     "start": 2.06,
+     "end": 2.49,
+     "score": 0.923
+    }
+   ]
+  },
+  {
+   "start": 2.75,
+   "end": 3.21,
+   "text": "Preparado.",
+   "words": [
+    {
+     "word": "Preparado.",
+     "start": 2.75,
+     "end": 3.21,
+     "score": 0.95
+    }
+   ]
+  }
+ ]
+}

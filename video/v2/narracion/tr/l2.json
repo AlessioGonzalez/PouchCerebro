@@ -1,0 +1,30 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.09,
+   "end": 1.2,
+   "text": "¡Vamos por partes!",
+   "words": [
+    {
+     "word": "¡Vamos",
+     "start": 0.09,
+     "end": 0.44,
+     "score": 0.706
+    },
+    {
+     "word": "por",
+     "start": 0.44,
+     "end": 0.61,
+     "score": 0.99
+    },
+    {
+     "word": "partes!",
+     "start": 0.61,
+     "end": 1.2,
+     "score": 0.992
+    }
+   ]
+  }
+ ]
+}

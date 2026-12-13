@@ -1,0 +1,85 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.09,
+   "end": 1.77,
+   "text": "Obsidian Portable Más Cerebro.",
+   "words": [
+    {
+     "word": "Obsidian",
+     "start": 0.09,
+     "end": 0.58,
+     "score": 0.964
+    },
+    {
+     "word": "Portable",
+     "start": 0.58,
+     "end": 1.1,
+     "score": 0.862
+    },
+    {
+     "word": "Más",
+     "start": 1.1,
+     "end": 1.3,
+     "score": 0.853
+    },
+    {
+     "word": "Cerebro.",
+     "start": 1.3,
+     "end": 1.77,
+     "score": 0.963
+    }
+   ]
+  },
+  {
+   "start": 2.07,
+   "end": 3.94,
+   "text": "Código abierto y lo tienes en GitHub.",
+   "words": [
+    {
+     "word": "Código",
+     "start": 2.07,
+     "end": 2.28,
+     "score": 0.999
+    },
+    {
+     "word": "abierto",
+     "start": 2.28,
+     "end": 2.7,
+     "score": 1.0
+    },
+    {
+     "word": "y",
+     "start": 2.7,
+     "end": 2.76,
+     "score": 0.943
+    },
+    {
+     "word": "lo",
+     "start": 2.76,
+     "end": 2.88,
+     "score": 1.0
+    },
+    {
+     "word": "tienes",
+     "start": 2.88,
+     "end": 3.25,
+     "score": 1.0
+    },
+    {
+     "word": "en",
+     "start": 3.25,
+     "end": 3.41,
+     "score": 0.998
+    },
+    {
+     "word": "GitHub.",
+     "start": 3.41,
+     "end": 3.94,
+     "score": 0.986
+    }
+   ]
+  }
+ ]
+}
