@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replicar Obsidian portable + Cerebro desde cero · Guía paso a paso</title>
+<meta name="description" content="Guía para montar Obsidian portable + Cerebro en tu propio USB: requisitos, sumas SHA-256, lanzadores pieza a pieza, el plugin, pruebas, problemas frecuentes y el código de los lanzadores.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1a1d21;--mute:#565f6b;--line:#e3e0d8;--soft:#efede7;--acc:#2f6f73;--warn:#C2410C;
+--sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Palatino Linotype',Charter,'Book Antiqua',Georgia,serif;--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#0e1013;--card:#15181c;--ink:#e6e8eb;--mute:#9aa3ad;--line:#262a30;--soft:#1b1f24;--acc:#6fc2c6;--warn:#EA7620}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-underline-offset:.18em;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:1rem;top:-4rem;background:#fff;color:#000;padding:.6rem 1rem;border-radius:8px;z-index:9;font-weight:600}
+.skip:focus{top:1rem}
+.top{background:radial-gradient(120% 90% at 50% 0%,#1a2228 0%,#08090b 65%);color:#f2f4f6;padding:1.1rem 1.25rem 4rem}
+.top :focus-visible{outline-color:#8fd3d6}
+.bar{max-width:72rem;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.bar a.home{color:#c3cad1;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.bar a.home:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.6rem 1.1rem;border-radius:11px;background:#6fc2c6;color:#06191a;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:#8fd3d6;transform:translateY(-2px)}
+.cover{max-width:52rem;margin:3.5rem auto 0;text-align:center}
+.cover h1{font:700 clamp(2.4rem,7vw,4.6rem)/1.05 var(--serif);letter-spacing:-.03em;margin:0;text-wrap:balance}
+.cover h1 em{display:block;font-style:normal;color:#8fd3d6}
+.cover p{color:#c3cad1;font-size:1.08rem;max-width:42rem;margin:1.3rem auto 0;text-wrap:pretty}
+.layout{max-width:72rem;margin:0 auto;padding:3rem 1.25rem 5rem;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:3.5rem}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:1.5rem}}
+nav.toc{position:sticky;top:1.5rem;align-self:start;font-size:.9rem;max-height:calc(100vh - 3rem);overflow:auto}
+nav.toc b{display:block;font:600 .9rem var(--sans);color:var(--mute);margin-bottom:.6rem}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li a{display:block;padding:.28rem 0 .28rem .7rem;border-left:2px solid var(--line);color:var(--mute);text-decoration:none}
+nav.toc li a:hover{color:var(--ink);border-color:var(--acc)}
+nav.toc li.n3 a{padding-left:1.5rem;font-size:.84rem}
+@media (max-width:900px){nav.toc{position:static;max-height:none}}
+main{min-width:0;max-width:48rem}
+h2{font:700 clamp(1.8rem,4vw,2.4rem)/1.15 var(--serif);letter-spacing:-.02em;margin:3.2rem 0 1rem;text-wrap:balance}
+section:first-child h2{margin-top:0}
+h3{font:700 1.3rem/1.25 var(--serif);margin:2.2rem 0 .7rem}
+h3.ap span{font:500 .8rem var(--sans);color:var(--mute);margin-left:.4rem}
+p,li{text-wrap:pretty}
+p{margin:0 0 1rem}
+ul,ol{margin:0 0 1rem;padding-left:1.3rem}
+li{margin:.3rem 0}
+code{font-family:var(--mono);font-size:.86em;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:.05em .3em;overflow-wrap:anywhere}
+pre,code{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
+pre{background:#101317;color:#e4e7eb;border-radius:12px;padding:1rem 1.1rem;overflow:auto;margin:0 0 1.2rem;font:.82rem/1.55 var(--mono);tab-size:4}
+pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit;overflow-wrap:normal}
+pre.fuente{font-size:.74rem;line-height:1.5;max-height:40rem}
+.tw{overflow-x:auto;margin:0 0 1.3rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--card)}
+th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--soft)}
+aside.aviso{border:1px solid var(--warn);border-left-width:4px;background:var(--card);border-radius:10px;padding:.9rem 1.1rem;margin:0 0 1.3rem}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:.88rem;padding:2rem 1.25rem 3rem;text-align:center}
+.print-only{display:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+@page{size:A4;margin:16mm 15mm 18mm}
+@media print{
+ body{font-size:10.5pt;line-height:1.5;background:#fff;color:#1a1d21}
+ .bar,.skip,footer{display:none}
+ .top{background:#fff;color:#1a1d21;padding:0;min-height:245mm;display:flex;flex-direction:column;justify-content:center;break-after:page}
+ .cover{margin:0 auto}
+ .cover h1{font-size:38pt}.cover h1 em{color:#2f6f73}
+ .cover p{color:#3a4350;font-size:12pt}
+ .print-only{display:block}
+ .layout{display:block;padding:0;max-width:none}
+ nav.toc{position:static;max-height:none;overflow:visible;break-after:page;font-size:10.5pt}
+ nav.toc b{font-size:18pt;font-family:var(--serif);color:#1a1d21;margin-bottom:1rem}
+ nav.toc li a{border:0;padding:.12rem 0;color:#1a1d21}
+ nav.toc li.n3 a{padding-left:1.2rem;color:#565f6b}
+ main{max-width:none}
+ section{break-before:page}
+ h2{margin-top:0;font-size:20pt}
+ h3{font-size:13pt;break-after:avoid}
+ pre{background:#f3f2ee;color:#1a1d21;border:1px solid #e3e0d8;white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.2pt}
+ pre.fuente{font-size:6.6pt;line-height:1.4;max-height:none;overflow:visible}
+ table{font-size:9pt}
+ tr,aside.aviso{break-inside:avoid}
+ a{color:#1a1d21;text-decoration:none}
+ code{background:#f3f2ee;border-color:#e3e0d8}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#guia">Saltar al contenido</a>
+<header class="top">
+<div class="bar"><a class="home" href="index.html">← Volver a la web</a><a class="btn" href="Obsidian-portable-Cerebro-replicar-desde-cero.pdf" download>Descargar en PDF</a></div>
+<div class="cover"><h1>Replicar Obsidian portable + Cerebro<em>desde cero</em></h1><p>Guía para montar en un USB un sistema de notas con Obsidian que se abre en Linux, Windows y macOS sin instalar nada, con el panel Cerebro y reglas para agentes de IA · Versión 1.0 · 2026-12-14 · Licencia MIT</p>
+<p class="print-only">Web: https://alessiogonzalez.github.io/obsidian-portable-cerebro/ · Código: https://github.com/AlessioGonzalez/obsidian-portable-cerebro</p></div>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Índice"><b>Índice</b><ol><li class="n2"><a href="#h-antes-de-empezar">Antes de empezar</a></li><li class="n2"><a href="#h-1-que-vas-a-construir">1. Qué vas a construir</a></li><li class="n2"><a href="#h-2-requisitos">2. Requisitos</a></li><li class="n2"><a href="#h-3-camino-rapido">3. Camino rápido</a></li><li class="n3"><a href="#h-3-1-descarga-el-proyecto">3.1 Descarga el proyecto</a></li><li class="n3"><a href="#h-3-2-prepara-el-usb">3.2 Prepara el USB</a></li><li class="n3"><a href="#h-3-3-copia-el-vault-y-activa-cerebro">3.3 Copia el vault y activa Cerebro</a></li><li class="n2"><a href="#h-4-desde-cero-pieza-a-pieza">4. Desde cero, pieza a pieza</a></li><li class="n3"><a href="#h-4-1-formatea-el-usb-en-exfat">4.1 Formatea el USB en exFAT</a></li><li class="n3"><a href="#h-4-2-crea-las-carpetas">4.2 Crea las carpetas</a></li><li class="n3"><a href="#h-4-3-descarga-obsidian-y-comprueba-las-sumas">4.3 Descarga Obsidian y comprueba las sumas</a></li><li class="n3"><a href="#h-4-4-extrae-la-version-de-windows-sin-instalarla">4.4 Extrae la versión de Windows sin instalarla</a></li><li class="n3"><a href="#h-4-5-lanzador-de-linux">4.5 Lanzador de Linux</a></li><li class="n3"><a href="#h-4-6-lanzador-de-macos">4.6 Lanzador de macOS</a></li><li class="n3"><a href="#h-4-7-lanzador-de-windows">4.7 Lanzador de Windows</a></li><li class="n3"><a href="#h-4-8-el-vault">4.8 El vault</a></li><li class="n3"><a href="#h-4-9-instala-cerebro">4.9 Instala Cerebro</a></li><li class="n3"><a href="#h-4-10-las-reglas-para-los-agentes-opcional">4.10 Las reglas para los agentes (opcional)</a></li><li class="n3"><a href="#h-4-11-la-busqueda-de-datos-privados">4.11 La búsqueda de datos privados</a></li><li class="n2"><a href="#h-5-primeras-pruebas">5. Primeras pruebas</a></li><li class="n2"><a href="#h-6-comprobarlo-todo">6. Comprobarlo todo</a></li><li class="n2"><a href="#h-7-problemas-frecuentes">7. Problemas frecuentes</a></li><li class="n2"><a href="#h-8-deshacerlo">8. Deshacerlo</a></li><li class="n2"><a href="#h-9-limitaciones-conocidas">9. Limitaciones conocidas</a></li><li class="n2"><a href="#h-apendice-a-codigo">Apéndice A. Código</a></li><li class="n3"><a href="#h-a-1-lanzador-de-linux-lanzadores-obsidian-sh">A.1 Lanzador de Linux: lanzadores/Obsidian.sh</a></li><li class="n3"><a href="#h-a-2-lanzador-de-macos-lanzadores-obsidian-command">A.2 Lanzador de macOS: lanzadores/Obsidian.command</a></li><li class="n3"><a href="#h-a-3-lanzador-de-windows-lanzadores-obsidian-bat">A.3 Lanzador de Windows: lanzadores/Obsidian.bat</a></li><li class="n3"><a href="#h-a-4-reglas-para-agentes-agentes-claude-notas-md">A.4 Reglas para agentes: agentes/CLAUDE-notas.md</a></li><li class="n3"><a href="#h-a-5-indice-del-vault-plantilla-vault-inicio-md">A.5 Índice del vault: plantilla-vault/Inicio.md</a></li><li class="n3"><a href="#h-a-6-marcadores-plantilla-vault-privacidad-del-vault-md">A.6 Marcadores: plantilla-vault/Privacidad del vault.md</a></li><li class="n3"><a href="#h-a-7-busqueda-de-datos-privados-scripts-buscar-datos-privados-sh">A.7 Búsqueda de datos privados: scripts/buscar-datos-privados.sh</a></li><li class="n3"><a href="#h-a-8-manifiesto-del-plugin-cerebro-manifest-json">A.8 Manifiesto del plugin: cerebro/manifest.json</a></li></ol></nav>
+<main id="guia">
+<section id="antes-de-empezar">
+<h2 id="h-antes-de-empezar">Antes de empezar</h2>
+<p>Esta guía explica cómo montar Obsidian portable + Cerebro en tu propio USB, pieza a pieza. Al terminar tendrás un USB que abre tu vault en cualquier ordenador, el panel Cerebro con su universo de partículas y, si quieres, unas reglas para que los agentes de Claude Code ordenen lo que escriben. También sabrás qué hace cada archivo, cómo comprobar que funciona y cómo deshacerlo.</p>
+<p>Hay dos caminos:</p>
+<ul><li><strong>Camino rápido</strong> (apartado 3): descargas el proyecto, copias tres cosas al USB y activas el plugin. Unos 30 minutos, casi todos de descargas.</li><li><strong>Desde cero</strong> (apartado 4): creas tú cada carpeta y cada lanzador, y entiendes por qué está. Los archivos cortos van completos en el apéndice, listos para copiar.</li></ul>
+<p>Las cifras de esta guía salen del informe técnico del proyecto: un portátil con Ryzen 3 5300U y 5,6 GiB de RAM, Debian 13, Obsidian 1.15.1. En otro equipo los tiempos cambiarán.</p>
+<aside class="aviso">Estado real: el lanzador de Linux está probado. Los de Windows y macOS están preparados, pero nadie los ha probado todavía en un equipo real. Si los pruebas, cuéntalo en GitHub: <a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">https://github.com/AlessioGonzalez/obsidian-portable-cerebro</a></aside>
+</section><section id="1-que-vas-a-construir">
+<h2 id="h-1-que-vas-a-construir">1. Qué vas a construir</h2>
+<p>Tres piezas que funcionan por separado: el USB con Obsidian, el plugin Cerebro dentro del vault y, aparte, las reglas para los agentes.</p>
+<pre class="text"><code>Obsidian portable/                     raíz del USB (exFAT)
+├── LEEME.txt
+├── Notas/                             tu vault: archivos Markdown
+│   └── .obsidian/plugins/cerebro/     el plugin: main.js, styles.css, manifest.json
+├── Linux/    Obsidian-1.15.1.AppImage + Obsidian.sh       + datos/
+├── Windows/  Obsidian/ (app extraída) + Obsidian.bat      + datos/
+└── Mac/      Obsidian-1.15.1.dmg      + Obsidian.command  + datos/
+
+~/.claude/CLAUDE.md                    reglas para los agentes (en tu ordenador, opcional)</code></pre>
+<div class="tw"><table><thead><tr><th>Pieza</th><th>Qué hace</th><th>Dónde está en el proyecto</th></tr></thead><tbody><tr><td>Lanzadores</td><td>Arrancan Obsidian con su configuración en <code>datos/</code>, dentro del USB</td><td><code>lanzadores/</code></td></tr><tr><td>Cerebro 4.2.0</td><td>Panel con 11 secciones y el universo 3D de notas o de archivos</td><td><code>cerebro/</code></td></tr><tr><td>Plantilla del vault</td><td><code>Inicio.md</code> y la nota de privacidad para empezar</td><td><code>plantilla-vault/</code></td></tr><tr><td>Reglas para agentes</td><td>Bloque para <code>CLAUDE.md</code>: una carpeta por tema y todo enlazado desde Inicio</td><td><code>agentes/CLAUDE-notas.md</code></td></tr><tr><td>Búsqueda de datos privados</td><td>Busca correos, IP, IDs y claves antes de enseñar el vault</td><td><code>scripts/buscar-datos-privados.sh</code></td></tr></tbody></table></div>
+<p><strong>El problema que resuelven los lanzadores.</strong> Obsidian es una aplicación Electron (Chromium) y guarda su configuración en la carpeta del usuario. Para no dejar rastro hay que llevar esa carpeta al USB con <code>--user-data-dir</code>. Pero exFAT, el único sistema de archivos que leen y escriben los tres sistemas sin controladores, no admite enlaces simbólicos, y Chromium crea uno llamado <code>SingletonLock</code>. Sin un truco, Obsidian se cierra al arrancar.</p>
+</section><section id="2-requisitos">
+<h2 id="h-2-requisitos">2. Requisitos</h2>
+<div class="tw"><table><thead><tr><th>Necesitas</th><th>Detalle</th></tr></thead><tbody><tr><td>Una memoria USB</td><td>64 GB en las pruebas. Basta con unos 1,5 GB libres: las tres versiones de Obsidian ocupan cerca de 900 MB</td></tr><tr><td>Un ordenador para prepararla</td><td>Linux, macOS o Windows. Esta guía da las órdenes de cada uno</td></tr><tr><td>Obsidian 1.15.1</td><td>Desde la página oficial de versiones. No se incluye en el proyecto</td></tr><tr><td><code>rsync</code></td><td>Ya viene en macOS y en casi todos los Linux. Lo usan los lanzadores de Linux y macOS</td></tr><tr><td>7-Zip</td><td>Solo para extraer la versión de Windows del instalador oficial</td></tr><tr><td>Claude Code</td><td>Opcional, solo para la parte de agentes</td></tr><tr><td>Node.js</td><td>Opcional, solo para las pruebas automáticas por el protocolo de depuración</td></tr></tbody></table></div>
+<p>Conocimientos: abrir una terminal y pegar órdenes. No hace falta programar.</p>
+</section><section id="3-camino-rapido">
+<h2 id="h-3-camino-rapido">3. Camino rápido</h2>
+<h3 id="h-3-1-descarga-el-proyecto">3.1 Descarga el proyecto</h3>
+<p>Descarga el ZIP del repositorio y descomprímelo:</p>
+<pre class="text"><code>https://github.com/AlessioGonzalez/obsidian-portable-cerebro/archive/refs/heads/main.zip</code></pre>
+<p>Dentro están <code>lanzadores/</code>, <code>cerebro/</code>, <code>plantilla-vault/</code>, <code>agentes/</code> y <code>scripts/</code>.</p>
+<h3 id="h-3-2-prepara-el-usb">3.2 Prepara el USB</h3>
+<ol><li>Formatea el USB en <strong>exFAT</strong> (apartado 4.1). Si ya es exFAT y tiene espacio, sáltate este paso.</li><li>Crea la carpeta <code>Obsidian portable</code> con las subcarpetas <code>Notas</code>, <code>Linux</code>, <code>Windows</code> y <code>Mac</code> (apartado 4.2).</li><li>Descarga Obsidian 1.15.1 para los sistemas que vayas a usar y comprueba sus sumas SHA-256 (apartado 4.3).</li><li>Copia cada lanzador de <code>lanzadores/</code> en la carpeta de su sistema, junto a Obsidian.</li></ol>
+<h3 id="h-3-3-copia-el-vault-y-activa-cerebro">3.3 Copia el vault y activa Cerebro</h3>
+<ol><li>Copia el contenido de <code>plantilla-vault/</code> (o tu vault) en <code>Notas/</code>.</li><li>Copia la carpeta <code>cerebro/</code> en <code>Notas/.obsidian/plugins/cerebro/</code>.</li><li>Abre Obsidian con el lanzador, abre <code>Notas</code> como vault y activa Cerebro en <strong>Ajustes → Complementos de la comunidad</strong>.</li></ol>
+<p>Si todo va bien, salta al apartado 5. Si algo falla, el apartado 4 explica cada pieza y el 7 los problemas más comunes.</p>
+</section><section id="4-desde-cero-pieza-a-pieza">
+<h2 id="h-4-desde-cero-pieza-a-pieza">4. Desde cero, pieza a pieza</h2>
+<h3 id="h-4-1-formatea-el-usb-en-exfat">4.1 Formatea el USB en exFAT</h3>
+<aside class="aviso">Formatear borra todo lo que hay en el USB. Copia antes lo que quieras conservar y comprueba dos veces que eliges el USB y no otro disco.</aside>
+<p>La forma más segura es la herramienta gráfica de cada sistema:</p>
+<ul><li><strong>Linux:</strong> la aplicación Discos (GNOME Disks) → elige el USB → Formatear partición → exFAT.</li><li><strong>macOS:</strong> Utilidad de Discos → elige el USB → Borrar → Formato: ExFAT, Esquema: Registro de arranque maestro (MBR).</li><li><strong>Windows:</strong> Explorador → clic derecho en el USB → Formatear → Sistema de archivos: exFAT.</li></ul>
+<p>Para comprobarlo en Linux:</p>
+<pre class="bash"><code>lsblk -f</code></pre>
+<p>Resultado esperado: la partición del USB aparece con <code>FSTYPE</code> igual a <code>exfat</code>.</p>
+<h3 id="h-4-2-crea-las-carpetas">4.2 Crea las carpetas</h3>
+<p>Con el USB montado (cambia la ruta por la tuya; en macOS será <code>/Volumes/&lt;nombre del USB&gt;</code>):</p>
+<pre class="bash"><code>U=&quot;/media/usuario/USB/Obsidian portable&quot;
+mkdir -p &quot;$U/Notas&quot; &quot;$U/Linux/datos&quot; &quot;$U/Windows/datos&quot; &quot;$U/Mac/datos&quot;</code></pre>
+<p>Resultado esperado: la estructura del apartado 1, todavía sin Obsidian.</p>
+<h3 id="h-4-3-descarga-obsidian-y-comprueba-las-sumas">4.3 Descarga Obsidian y comprueba las sumas</h3>
+<p>Descarga desde la página oficial de versiones (<a href="https://github.com/obsidianmd/obsidian-releases/releases">https://github.com/obsidianmd/obsidian-releases/releases</a>), versión 1.15.1, los archivos que necesites: <code>Obsidian-1.15.1.AppImage</code> (Linux), <code>Obsidian-1.15.1.exe</code> (Windows) y <code>Obsidian-1.15.1.dmg</code> (macOS).</p>
+<p>Comprueba cada uno antes de usarlo:</p>
+<pre class="bash"><code>sha256sum Obsidian-1.15.1.AppImage     # Linux
+shasum -a 256 Obsidian-1.15.1.dmg      # macOS
+certutil -hashfile Obsidian-1.15.1.exe SHA256    # Windows (símbolo del sistema)</code></pre>
+<div class="tw"><table><thead><tr><th>Archivo</th><th>SHA-256 esperado</th></tr></thead><tbody><tr><td><code>Obsidian-1.15.1.AppImage</code></td><td><code>515ff49bb263d08841069adc46002dae94562e5041fb7762b3a1dcb7be10a51a</code></td></tr><tr><td><code>Obsidian-1.15.1.exe</code></td><td><code>218c7d30acc065355ce94719dd996d5e2a2347cde3811ea5dc29380583f02b58</code></td></tr><tr><td><code>Obsidian-1.15.1.dmg</code></td><td><code>e05c7e3e2262b14c965bb246dcb74a30fc9098bd669e42957c4d9f788d04fdf4</code></td></tr></tbody></table></div>
+<p>Si una suma no coincide, no uses ese archivo: vuelve a descargarlo de la página oficial.</p>
+<p>Copia el <code>.AppImage</code> en <code>Linux/</code> y el <code>.dmg</code> en <code>Mac/</code>. En Linux, hazlo ejecutable:</p>
+<pre class="bash"><code>chmod +x &quot;$U/Linux/Obsidian-1.15.1.AppImage&quot;</code></pre>
+<h3 id="h-4-4-extrae-la-version-de-windows-sin-instalarla">4.4 Extrae la versión de Windows sin instalarla</h3>
+<p>El <code>.exe</code> es un instalador NSIS que lleva la aplicación dentro, en <code>$PLUGINSDIR/app-64.7z</code>. Con 7-Zip se saca sin instalar nada:</p>
+<pre class="bash"><code>7z e Obsidian-1.15.1.exe &#x27;$PLUGINSDIR/app-64.7z&#x27; -o./tmp
+7z x ./tmp/app-64.7z -o&quot;$U/Windows/Obsidian&quot;</code></pre>
+<p>Resultado esperado: <code>Windows/Obsidian/Obsidian.exe</code> y unos 384 MB de archivos. En Windows puedes hacer lo mismo con la interfaz de 7-Zip: abre el <code>.exe</code> como archivo y extrae <code>app-64.7z</code>, y luego extrae su contenido en <code>Windows\Obsidian</code>.</p>
+<h3 id="h-4-5-lanzador-de-linux">4.5 Lanzador de Linux</h3>
+<p>Copia <code>lanzadores/Obsidian.sh</code> en <code>Linux/</code> (código completo en A.1) y hazlo ejecutable:</p>
+<pre class="bash"><code>chmod +x &quot;$U/Linux/Obsidian.sh&quot;</code></pre>
+<p>Qué hace, línea a línea:</p>
+<ol><li>Crea una carpeta temporal en el disco del ordenador, que sí admite enlaces simbólicos.</li><li>Copia ahí la configuración de <code>datos/</code>, sin cachés ni el candado <code>SingletonLock</code>.</li><li>Arranca Obsidian con <code>--user-data-dir</code> apuntando a esa copia.</li><li>Al cerrar Obsidian, devuelve los cambios a <code>datos/</code> del USB y borra la copia temporal.</li></ol>
+<p>Las exclusiones (<code>Cache</code>, <code>GPUCache</code>, <code>Crashpad</code>, <code>*.log</code>…) evitan copiar archivos que Chromium vuelve a crear solo.</p>
+<h3 id="h-4-6-lanzador-de-macos">4.6 Lanzador de macOS</h3>
+<p>Copia <code>lanzadores/Obsidian.command</code> en <code>Mac/</code> (código completo en A.2). Hace lo mismo que el de Linux y, además, monta antes el <code>.dmg</code> en solo lectura con <code>hdiutil attach -nobrowse -readonly</code>. No se copia la <code>.app</code> al USB porque contiene enlaces simbólicos que exFAT tampoco admite.</p>
+<pre class="bash"><code>chmod +x &quot;$U/Mac/Obsidian.command&quot;</code></pre>
+<p>La primera vez, macOS puede bloquear el <code>.command</code> porque viene de internet. Ábrelo con clic derecho → Abrir y confirma. No desactives Gatekeeper.</p>
+<h3 id="h-4-7-lanzador-de-windows">4.7 Lanzador de Windows</h3>
+<p>Copia <code>lanzadores/Obsidian.bat</code> en <code>Windows/</code> (código completo en A.3). Windows no necesita el truco de la copia temporal: basta con apuntar <code>--user-data-dir</code> a la carpeta <code>datos</code> del USB.</p>
+<h3 id="h-4-8-el-vault">4.8 El vault</h3>
+<p>Copia en <code>Notas/</code> tu vault o la plantilla del proyecto:</p>
+<pre class="bash"><code>cp -R plantilla-vault/. &quot;$U/Notas/&quot;</code></pre>
+<p>La plantilla trae <code>Inicio.md</code>, el índice al que se enlaza cada nota, y <code>Privacidad del vault.md</code>, con los marcadores que sustituyen a los datos privados (A.5 y A.6). Organiza el vault con una carpeta por tema (<code>Proyectos/</code>, <code>Estudios/</code>, <code>Informes/</code>…) y enlaza cada nota nueva desde <code>Inicio.md</code> con <code>[[Nombre de nota]]</code>.</p>
+<p>Si ya tienes un vault en el ordenador y quieres llevarlo al USB:</p>
+<pre class="bash"><code>rsync -rt --delete --checksum ~/Notas/ &quot;$U/Notas/&quot;</code></pre>
+<aside class="aviso"><code>--delete</code> borra del USB lo que no esté en el origen. Revisa bien las dos rutas antes de ejecutarlo.</aside>
+<h3 id="h-4-9-instala-cerebro">4.9 Instala Cerebro</h3>
+<ol><li>Comprueba que los archivos del plugin son los publicados:</li></ol>
+<pre class="bash"><code>shasum -a 256 cerebro/main.js cerebro/styles.css cerebro/manifest.json</code></pre>
+<div class="tw"><table><thead><tr><th>Archivo</th><th>Líneas</th><th>SHA-256 de la versión 4.2.0</th></tr></thead><tbody><tr><td><code>main.js</code></td><td>1.701</td><td><code>ebeb7a443855304eb1143a515a4938917b9b38bbb70f47bc4a546aa1d254ad6d</code></td></tr><tr><td><code>styles.css</code></td><td>403</td><td><code>e9e7f252fb5f72f28ef365de68cbccc2f9700839d93d9f2ead4a77fe83934430</code></td></tr><tr><td><code>manifest.json</code></td><td>9</td><td><code>ba679c777529738550be0f876bc3580cbfb5b604a8de676105b2e20bda24fe1a</code></td></tr></tbody></table></div>
+<p>Si cambias el código, las sumas cambiarán: es normal. <code>main.js</code> y <code>styles.css</code> no se reproducen en esta guía por su tamaño; están en la carpeta <code>cerebro/</code> del proyecto.</p>
+<ol><li>Copia la carpeta en el vault:</li></ol>
+<pre class="bash"><code>mkdir -p &quot;$U/Notas/.obsidian/plugins&quot;
+cp -R cerebro &quot;$U/Notas/.obsidian/plugins/cerebro&quot;</code></pre>
+<ol><li>Abre Obsidian con el lanzador, elige <strong>Abrir carpeta como vault</strong> y selecciona <code>Notas</code>.</li><li>En <strong>Ajustes → Complementos de la comunidad</strong>, desactiva el modo restringido y activa <strong>Cerebro</strong>.</li><li>Abre el panel con el icono del cerebro de la barra lateral o con la paleta de comandos: <strong>Abrir Cerebro</strong>.</li></ol>
+<p>Cerebro no tiene dependencias ni hay que compilarlo. Funciona igual desde el USB porque viaja dentro del vault.</p>
+<h3 id="h-4-10-las-reglas-para-los-agentes-opcional">4.10 Las reglas para los agentes (opcional)</h3>
+<p>Claude Code lee <code>~/.claude/CLAUDE.md</code> al empezar cada sesión. Añade al final el bloque de <code>agentes/CLAUDE-notas.md</code> (A.4) y cambia <code>~/Notas</code> por la ruta de tu vault.</p>
+<p>Las reglas dicen: una carpeta por tema, actualizar en vez de duplicar, enlazar cada nota nueva desde <code>Inicio.md</code>, nunca guardar secretos y usar marcadores en lugar de datos privados.</p>
+<h3 id="h-4-11-la-busqueda-de-datos-privados">4.11 La búsqueda de datos privados</h3>
+<p>Antes de enseñar o copiar el vault, ejecuta <code>scripts/buscar-datos-privados.sh</code> (A.7). Busca correos, IPv4, UUID, contraseñas escritas y claves de servicios conocidos, en texto y en binarios. Puedes añadir tu dominio, tu usuario y tu nombre:</p>
+<pre class="bash"><code>DOMINIO=midominio.example USUARIO=usuario NOMBRE=Nombre bash scripts/buscar-datos-privados.sh &quot;$U/Notas&quot;</code></pre>
+<p>Resultado esperado: ninguna línea, salvo el recordatorio final. El script no cambia nada. Si encuentra algo, sustitúyelo por los marcadores de <code>Privacidad del vault.md</code> y guarda los valores reales fuera del vault.</p>
+</section><section id="5-primeras-pruebas">
+<h2 id="h-5-primeras-pruebas">5. Primeras pruebas</h2>
+<ol><li><strong>Abre el vault desde el USB.</strong> Ejecuta el lanzador de tu sistema. Obsidian debe arrancar y dejarte abrir <code>Notas</code>.</li><li><strong>Abre Cerebro.</strong> Recorre Inicio, Notas, Universo, IA y Diario.</li><li><strong>Mira el universo.</strong> Cada punto es una nota y cada línea, un enlace. En Personalizar, cambia la forma (13 en total: cerebro, galaxia, nebulosa, espiral barrada, anillo…) y la densidad, de 3.000 a 12.000 partículas.</li><li><strong>Prueba el modo Ordenador.</strong> En el universo, cambia el conmutador de «Vault» a «Ordenador». Recorre tu carpeta personal: un color por carpeta de primer nivel. Pasa el ratón por encima de un punto para ver el archivo. Haz clic para abrirlo en el gestor de archivos (o en Obsidian, si está dentro del vault).</li><li><strong>Escribe en el diario.</strong> En Diario, elige el ánimo del día. Se guarda en el frontmatter de <code>Diario/AAAA-MM-DD.md</code>.</li><li><strong>Pregunta al asistente.</strong> En IA o Preguntar, escribe una pregunta sobre tus notas. Responde sin conexión.</li><li><strong>Cierra Obsidian</strong> y comprueba que <code>datos/</code> del USB tiene la configuración.</li></ol>
+</section><section id="6-comprobarlo-todo">
+<h2 id="h-6-comprobarlo-todo">6. Comprobarlo todo</h2>
+<p>Estas son las comprobaciones del informe técnico. Si todas salen como se indica, tu réplica funciona igual que la original.</p>
+<div class="tw"><table><thead><tr><th>Qué compruebas</th><th>Cómo</th><th>Resultado esperado</th></tr></thead><tbody><tr><td>No queda rastro en el ordenador (Linux)</td><td>Tras cerrar Obsidian: <code>ls ~/.config/obsidian</code></td><td>La carpeta no existe o está vacía. <code>datos/</code> del USB tiene la configuración</td></tr><tr><td>Las 11 secciones se dibujan</td><td>Prueba de la consola (abajo)</td><td>Ningún error en rojo en la consola</td></tr><tr><td>El modo Ordenador no guarda rutas</td><td><code>grep -c &quot;/home/&quot; &quot;$U/Notas/.obsidian/plugins/cerebro/data.json&quot;</code></td><td><code>0</code> (en macOS busca <code>/Users/</code>)</td></tr><tr><td>El universo va a 60 fps</td><td>Medida del tiempo de dibujo (abajo)</td><td>Menos de 16,7 ms por fotograma con 12.000 partículas</td></tr><tr><td>Los agentes ordenan</td><td>Pide a Claude Code «documenta X»</td><td>La nota aparece en la carpeta de su tema y enlazada en <code>Inicio.md</code></td></tr><tr><td>No hay datos privados</td><td><code>buscar-datos-privados.sh</code> (4.11)</td><td>Ninguna coincidencia</td></tr></tbody></table></div>
+<p><strong>Prueba de la consola.</strong> Abre la consola de desarrollo de Obsidian con Ctrl + Mayús + I (Cmd + Opción + I en macOS) y pega:</p>
+<pre class="js"><code>// Recarga el plugin y recorre las 11 secciones de Cerebro
+await app.plugins.disablePlugin(&#x27;cerebro&#x27;); await app.plugins.enablePlugin(&#x27;cerebro&#x27;);
+await app.commands.executeCommandById(&#x27;cerebro:abrir-cerebro&#x27;);
+const v = app.workspace.getLeavesOfType(&#x27;cerebro-view&#x27;)[0].view;
+for (const s of [&#x27;home&#x27;,&#x27;notes&#x27;,&#x27;universe&#x27;,&#x27;brain&#x27;,&#x27;custom&#x27;,&#x27;connections&#x27;,&#x27;ai&#x27;,&#x27;journal&#x27;,&#x27;today&#x27;,&#x27;search&#x27;,&#x27;ask&#x27;]) v.go(s);
+v.go(&#x27;universe&#x27;);</code></pre>
+<p>Resultado esperado: el panel acaba en el Universo y la consola no muestra errores en rojo.</p>
+<p><strong>Medir el tiempo de dibujo.</strong> Pon la densidad en «Muy alto» (12.000), abre la pestaña Performance de las herramientas de desarrollo, graba 5 segundos con el universo girando y mira la duración media de cada fotograma. El informe midió 3,8 ms de mediana en un Ryzen 3 5300U, llamando al dibujo a mano 80 veces tras 20 de calentamiento. Con el compositor del navegador el tiempo en pantalla será algo mayor, y en tu equipo las cifras serán distintas.</p>
+<p><strong>Pruebas automáticas (opcional).</strong> Obsidian se puede arrancar con el puerto de depuración de Chromium y controlar desde Node.js por el protocolo CDP:</p>
+<pre class="bash"><code>./Obsidian-1.15.1.AppImage --remote-debugging-port=9333</code></pre>
+<p>Después, cualquier cliente CDP puede ejecutar en la página <code>app://obsidian.md</code> el mismo código de la prueba de la consola.</p>
+</section><section id="7-problemas-frecuentes">
+<h2 id="h-7-problemas-frecuentes">7. Problemas frecuentes</h2>
+<div class="tw"><table><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody><tr><td>Obsidian se cierra nada más abrirlo desde el USB (Linux o macOS)</td><td>Chromium no puede crear <code>SingletonLock</code> en exFAT</td><td>Ábrelo siempre con el lanzador, nunca directamente</td></tr><tr><td>No puedo copiar <code>Obsidian.app</code> al USB</td><td>La <code>.app</code> contiene enlaces simbólicos</td><td>Lleva el <code>.dmg</code>: el lanzador lo monta en solo lectura</td></tr><tr><td>macOS no deja abrir <code>Obsidian.command</code></td><td>Viene de internet y Gatekeeper lo bloquea</td><td>Clic derecho → Abrir, y confirma. No desactives Gatekeeper</td></tr><tr><td>«Permission denied» al ejecutar el lanzador</td><td>Falta el permiso de ejecución</td><td><code>chmod +x</code> sobre el lanzador y el <code>.AppImage</code></td></tr><tr><td>El AppImage no arranca en Linux</td><td>Falta FUSE en el sistema</td><td>Instala <code>libfuse2</code> (Debian y Ubuntu) o ejecútalo con <code>--appimage-extract-and-run</code></td></tr><tr><td>Cerebro no aparece en Complementos</td><td>La carpeta no está en su sitio o tiene otro nombre</td><td>Debe ser exactamente <code>Notas/.obsidian/plugins/cerebro/</code> con <code>manifest.json</code> dentro</td></tr><tr><td>En modo Ordenador casi todo sale de un color</td><td>Una carpeta tiene muchísimos más archivos que el resto</td><td>Resuelto en la 4.2.0 con un peso logarítmico. Si lo ves, revisa la versión</td></tr><tr><td>El modo Ordenador se corta</td><td>Llegó a uno de sus topes: 10 niveles, 300.000 entradas o 20 s</td><td>Es normal en carpetas enormes: el pie del universo lo indica</td></tr><tr><td>El dictado por voz no funciona</td><td><code>webkitSpeechRecognition</code> no existe en Electron</td><td>Limitación conocida: escribe la pregunta</td></tr><tr><td>Los cambios hechos fuera del USB no aparecen</td><td>El vault no se sincroniza</td><td>Copia los cambios a mano con <code>rsync</code> (4.8)</td></tr></tbody></table></div>
+</section><section id="8-deshacerlo">
+<h2 id="h-8-deshacerlo">8. Deshacerlo</h2>
+<p>Cada pieza se quita por separado y nada se instala en el ordenador:</p>
+<ul><li><strong>El USB:</strong> borra la carpeta <code>Obsidian portable</code>.</li><li><strong>Cerebro:</strong> desactívalo en Complementos de la comunidad y borra <code>Notas/.obsidian/plugins/cerebro/</code>.</li><li><strong>Las reglas de los agentes:</strong> quita el bloque de <code>~/.claude/CLAUDE.md</code>.</li><li><strong>El modo Ordenador:</strong> vuelve a «Vault». La lista de archivos solo vive en memoria y desaparece al cerrar Obsidian.</li></ul>
+</section><section id="9-limitaciones-conocidas">
+<h2 id="h-9-limitaciones-conocidas">9. Limitaciones conocidas</h2>
+<ul><li>Los lanzadores de Windows y macOS y el modo Ordenador fuera de Linux no se han probado en equipos reales.</li><li>El USB no va cifrado. Si llevas notas sensibles, cifra la unidad (por ejemplo con VeraCrypt).</li><li>No hay sincronización: si editas el vault en otro sitio, copia los cambios de vuelta a mano.</li><li>Con más archivos que partículas, varios archivos comparten punto y solo se abre el primero.</li><li>El control de música solo funciona en Linux, y el correo IMAP no se ha probado contra un servidor real.</li></ul>
+<p>Todo el detalle, con métodos, métricas y amenazas a la validez, está en el informe técnico: <a href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/informe.html">https://alessiogonzalez.github.io/obsidian-portable-cerebro/informe.html</a></p>
+</section><section id="apendice-a-codigo">
+<h2 id="h-apendice-a-codigo">Apéndice A. Código</h2>
+<p>Los archivos cortos del proyecto, completos y tal como están en el repositorio. Esta parte se genera sola a partir del código, así que siempre coincide con él.</p>
+<h3 id="h-a-1-lanzador-de-linux-lanzadores-obsidian-sh" class="ap">A.1 Lanzador de Linux: lanzadores/Obsidian.sh <span>10 líneas</span></h3>
+<pre class="bash fuente"><code>#!/usr/bin/env bash
+# Obsidian portable. exFAT no admite enlaces simbólicos (Chromium los necesita en su carpeta de datos),
+# así que la configuración vive en ./datos del USB y se usa desde una copia temporal en este ordenador.
+D=&quot;$(cd &quot;$(dirname &quot;$0&quot;)&quot; &amp;&amp; pwd)&quot;
+T=&quot;$(mktemp -d)&quot;
+mkdir -p &quot;$D/datos&quot;
+rsync -rt --exclude=Singleton* --exclude=Cache --exclude=Code?Cache --exclude=GPUCache --exclude=Dawn*Cache --exclude=Crashpad --exclude=*.log &quot;$D/datos/&quot; &quot;$T/&quot;
+&quot;$D/Obsidian-1.15.1.AppImage&quot; --user-data-dir=&quot;$T&quot; &quot;$@&quot;
+rsync -rt --delete --exclude=Singleton* --exclude=Cache --exclude=Code?Cache --exclude=GPUCache --exclude=Dawn*Cache --exclude=Crashpad --exclude=*.log &quot;$T/&quot; &quot;$D/datos/&quot;
+rm -rf &quot;$T&quot;</code></pre>
+<h3 id="h-a-2-lanzador-de-macos-lanzadores-obsidian-command" class="ap">A.2 Lanzador de macOS: lanzadores/Obsidian.command <span>13 líneas</span></h3>
+<pre class="bash fuente"><code>#!/bin/bash
+# Obsidian portable. Monta el .dmg oficial; la configuración vive en ./datos del USB y se usa desde
+# una copia temporal en este Mac (exFAT no admite los enlaces simbólicos que necesita Chromium).
+D=&quot;$(cd &quot;$(dirname &quot;$0&quot;)&quot; &amp;&amp; pwd)&quot;
+MNT=&quot;$(hdiutil attach -nobrowse -readonly &quot;$D/Obsidian-1.15.1.dmg&quot; | awk -F&#x27;\t&#x27; &#x27;/\/Volumes\//{print $NF}&#x27; | tail -1)&quot;
+[ -n &quot;$MNT&quot; ] || { echo &quot;No se pudo montar el .dmg&quot;; exit 1; }
+T=&quot;$(mktemp -d)&quot;
+mkdir -p &quot;$D/datos&quot;
+rsync -rt --exclude=Singleton* --exclude=Cache --exclude=Code?Cache --exclude=GPUCache --exclude=Dawn*Cache --exclude=Crashpad --exclude=*.log &quot;$D/datos/&quot; &quot;$T/&quot;
+&quot;$MNT/Obsidian.app/Contents/MacOS/Obsidian&quot; --user-data-dir=&quot;$T&quot;
+rsync -rt --delete --exclude=Singleton* --exclude=Cache --exclude=Code?Cache --exclude=GPUCache --exclude=Dawn*Cache --exclude=Crashpad --exclude=*.log &quot;$T/&quot; &quot;$D/datos/&quot;
+rm -rf &quot;$T&quot;
+hdiutil detach &quot;$MNT&quot; -quiet</code></pre>
+<h3 id="h-a-3-lanzador-de-windows-lanzadores-obsidian-bat" class="ap">A.3 Lanzador de Windows: lanzadores/Obsidian.bat <span>3 líneas</span></h3>
+<pre class="bat fuente"><code>@echo off
+rem Obsidian portable: la configuracion se guarda en datos\, junto a este archivo.
+start &quot;&quot; &quot;%~dp0Obsidian\Obsidian.exe&quot; --user-data-dir=&quot;%~dp0datos&quot;</code></pre>
+<h3 id="h-a-4-reglas-para-agentes-agentes-claude-notas-md" class="ap">A.4 Reglas para agentes: agentes/CLAUDE-notas.md <span>7 líneas</span></h3>
+<pre class="markdown fuente"><code># Notas en Obsidian
+Todas las anotaciones van al vault de Obsidian `~/Notas` (Markdown, solo local; sin sincronización en la nube): informes, resúmenes, documentación, decisiones, guías y pendientes. No las dejes solo en el chat ni en carpetas temporales.
+- Una carpeta por tema. Si la nota ya existe, actualízala en vez de duplicarla.
+- Enlaza con `[[Nombre de nota]]` y añade la nota nueva a `Inicio.md`.
+- Nunca guardes secretos (contraseñas, tokens, claves) en el vault.
+- Tampoco datos privados: usa marcadores (`midominio.example`, `192.168.0.X`, `usuario`, `correo@ejemplo.com`).
+- El código de un proyecto va en su repositorio; en el vault solo su documentación.</code></pre>
+<h3 id="h-a-5-indice-del-vault-plantilla-vault-inicio-md" class="ap">A.5 Índice del vault: plantilla-vault/Inicio.md <span>15 líneas</span></h3>
+<pre class="markdown fuente"><code># Inicio
+
+Índice del vault. Cada nota nueva se enlaza aquí, en la sección de su carpeta.
+
+## Proyectos
+- [[Nombre del proyecto]]: qué es, en una línea.
+
+## Estudios
+- [[Asignatura]]
+
+## Informes
+- [[Título del informe]]
+
+## Pendiente
+- [ ] Tarea con su contexto.</code></pre>
+<h3 id="h-a-6-marcadores-plantilla-vault-privacidad-del-vault-md" class="ap">A.6 Marcadores: plantilla-vault/Privacidad del vault.md <span>29 líneas</span></h3>
+<pre class="markdown fuente"><code># Privacidad del vault
+
+El vault no guarda datos privados, para poder enseñarlo o copiarlo sin exponer nada.
+
+## Marcadores
+| En las notas | Significa |
+|---|---|
+| `midominio.example` | tu dominio real (p. ej. `nube.midominio.example`) |
+| `192.168.0.X` | la IP de tu servidor o tu equipo |
+| `usuario` | tu usuario de sistema y tu nombre |
+| `correo@ejemplo.com` | correos reales |
+| `ID-DE-…` | identificadores de cuentas, túneles o aplicaciones |
+| `~` | tu carpeta personal |
+
+## Dónde van los datos reales
+Fuera del vault, en una carpeta solo tuya (por ejemplo `~/privado/`, con permisos 700): scripts, copias de configuración y capturas que muestren datos reales. La nota que los documenta dice dónde están.
+
+Antes de cambiar nada, copia completa del vault fuera de él:
+
+```bash
+mkdir -p ~/privado &amp;&amp; chmod 700 ~/privado
+tar -czf ~/privado/vault-original-$(date +%Y%m%d).tar.gz -C ~ Notas
+```
+
+## Comprobación
+```bash
+DOMINIO=tudominio.com USUARIO=tuusuario NOMBRE=TuNombre ./buscar-datos-privados.sh ~/Notas
+```
+Sin resultados: listo. Revisa también a mano capturas, PDF y documentos de Word.</code></pre>
+<h3 id="h-a-7-busqueda-de-datos-privados-scripts-buscar-datos-privados-sh" class="ap">A.7 Búsqueda de datos privados: scripts/buscar-datos-privados.sh <span>16 líneas</span></h3>
+<pre class="bash fuente"><code>#!/usr/bin/env bash
+# Busca datos privados en un vault de Obsidian (texto y binarios). No cambia nada.
+# Uso: DOMINIO=midominio.com USUARIO=pepe NOMBRE=Pepe ./buscar-datos-privados.sh ~/Notas
+# Sin resultados = listo para enseñar o copiar.
+set -u
+V=&quot;${1:?Indica la carpeta del vault}&quot;
+pat=&#x27;[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}&#x27;                      # correos
+pat+=&#x27;|\b(25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])(\.(25[0-5]|2[0-4][0-9]|1?[0-9]?[0-9])){3}\b&#x27;  # IPv4
+pat+=&#x27;|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b&#x27;    # UUID (IDs de cuentas, túneles)
+pat+=&#x27;|(password|passwd|contraseña|token|secret|api[_-]?key)\s*[:=]\s*\S{6,}&#x27;
+pat+=&#x27;|sk-ant-|ghp_|github_pat_|AKIA[0-9A-Z]{16}|BEGIN [A-Z ]*PRIVATE KEY&#x27;
+for v in &quot;${DOMINIO:-}&quot; &quot;${USUARIO:-}&quot; &quot;${NOMBRE:-}&quot;; do [ -n &quot;$v&quot; ] &amp;&amp; pat+=&quot;|$v&quot;; done
+grep -rnaiIE &quot;$pat&quot; &quot;$V&quot; --exclude-dir=.git \
+  | grep -vE &#x27;\b(127\.0\.0\.1|0\.0\.0\.0|172\.17\.0\.[01]|10\.8\.0\.[01]|192\.168\.0\.X|192\.168\.0\.0)\b|correo@ejemplo\.com|midominio\.example|ejemplo\.com|@wg[0-9]|[a-z]:[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+&#x27; \
+  | cut -c1-200
+echo &quot;Revisa también a mano las capturas (nombres, saludos, ubicación) y los metadatos de .docx y .pdf.&quot;</code></pre>
+<h3 id="h-a-8-manifiesto-del-plugin-cerebro-manifest-json" class="ap">A.8 Manifiesto del plugin: cerebro/manifest.json <span>9 líneas</span></h3>
+<pre class="json fuente"><code>{
+  &quot;id&quot;: &quot;cerebro&quot;,
+  &quot;name&quot;: &quot;Cerebro&quot;,
+  &quot;version&quot;: &quot;4.2.0&quot;,
+  &quot;minAppVersion&quot;: &quot;1.5.0&quot;,
+  &quot;description&quot;: &quot;Cerebro: universo de notas, grafo 3D, asistente local y diario en una sola vista.&quot;,
+  &quot;author&quot;: &quot;AgenticOS&quot;,
+  &quot;isDesktopOnly&quot;: false
+}</code></pre>
+</section>
+</main>
+</div>
+<footer>Obsidian portable + Cerebro · Alessio Gonzalez · Licencia MIT · Generado desde docs/replicar.md con scripts/replicar.py</footer>
+</body>
+</html>
