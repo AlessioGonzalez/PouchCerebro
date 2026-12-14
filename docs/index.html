@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obsidian portable + Cerebro · Tus notas en un USB, con un universo para verlas</title>
+<meta name="description" content="Obsidian desde un USB en Linux, Windows y macOS sin instalar nada, con Cerebro, un panel que dibuja tus notas como una galaxia de 12.000 partículas, y reglas para que los agentes de Claude Code ordenen tus notas. Local y de código abierto.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#08090b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Obsidian portable + Cerebro · Tus notas en un USB">
+<meta property="og:description" content="Obsidian desde un USB sin instalar nada, con un universo 3D de tus notas y agentes que las ordenan. Nada sale de tu equipo.">
+<meta property="og:url" content="https://alessiogonzalez.github.io/obsidian-portable-cerebro/">
+<meta property="og:image" content="https://alessiogonzalez.github.io/obsidian-portable-cerebro/Cerebro-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un USB brillante con el título: Tus notas, en un universo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1a1d21;--mute:#565f6b;--line:#e3e0d8;--soft:#efede7;--acc:#2f6f73;--acc-soft:rgba(47,111,115,.1);--glow:rgba(47,111,115,.18);
+--c1:#2A6FDB;--c2:#E0660C;--c3:#0E9A7E;--c4:#A8399C;
+--sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Palatino Linotype',Charter,'Book Antiqua',Georgia,serif;--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace;
+--ease:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1013;--card:#15181c;--ink:#e6e8eb;--mute:#9aa3ad;--line:#262a30;--soft:#1b1f24;--acc:#6fc2c6;--acc-soft:rgba(111,194,198,.12);--glow:rgba(111,194,198,.16);
+--c1:#4A8DF0;--c2:#EA7620;--c3:#1FAE8F;--c4:#C35FB2}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img,svg,video{display:block;max-width:100%}
+a{color:var(--acc);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+.hero :focus-visible,.dark :focus-visible,header.top :focus-visible{outline-color:#8fd3d6}
+.skip{position:absolute;left:1rem;top:-4rem;background:#fff;color:#000;padding:.6rem 1rem;border-radius:8px;z-index:100;font-weight:600}
+.skip:focus{top:1rem}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:700}
+p{text-wrap:pretty;margin:0}
+.tag{display:inline-block;font:600 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--acc);color:#fff;padding:.38rem .6rem;border-radius:5px}
+@media (prefers-color-scheme:dark){.tag{color:#06191a}}
+section.s{padding:6rem 0}
+.sh{max-width:46rem;margin:0 0 3rem}
+.sh p:first-child{margin-top:0}
+.sh h2{margin-top:0}
+.sh h2 span{color:var(--mute);font-weight:600}
+.sh p{margin-top:1.1rem;font-size:1.1rem;color:var(--mute);max-width:40rem}
+
+/* barra superior */
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(8,9,11,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);color:#e6e8eb}
+.nav{display:flex;align-items:center;gap:1.5rem;height:3.6rem}
+.brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.brand img{border-radius:8px}
+.nav ul{display:flex;gap:.2rem;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{white-space:nowrap;color:#c3cad1;text-decoration:none;font-size:.92rem;padding:.5rem .75rem;border-radius:8px;transition:color .2s,background .2s}
+.nav ul a:hover{color:#fff;background:rgba(255,255,255,.07)}
+@media (max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.7rem 1.25rem;border-radius:11px;font:600 .98rem/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s,box-shadow .2s}
+.btn-p{background:#6fc2c6;color:#06191a;box-shadow:0 0 0 0 rgba(111,194,198,.5)}
+.btn-p:hover{background:#8fd3d6;transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.btn-g{background:rgba(255,255,255,.05);color:#e6e8eb;border-color:rgba(255,255,255,.2)}
+.btn-g:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.sm{min-height:40px;padding:.55rem 1rem;font-size:.9rem}
+.light-btn{background:var(--acc);color:#fff}.light-btn:hover{background:var(--acc);filter:brightness(1.1)}
+@media (prefers-color-scheme:dark){.light-btn{color:#06191a}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#1a2228 0%,#08090b 62%);color:#f2f4f6;padding:9rem 0 0}
+.breeze{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.45}
+.breeze path{fill:none;stroke:url(#bg);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:240 900;animation:drift 14s linear infinite}
+.breeze path:nth-child(2){animation-duration:19s;animation-delay:-5s;stroke-width:1}
+.breeze path:nth-child(3){animation-duration:23s;animation-delay:-11s;stroke-width:2.2;opacity:.6}
+.breeze path:nth-child(4){animation-duration:17s;animation-delay:-3s;stroke-width:1.2}
+.breeze path:nth-child(5){animation-duration:27s;animation-delay:-15s;opacity:.5}
+@keyframes drift{from{stroke-dashoffset:1140}to{stroke-dashoffset:0}}
+.hero-in{position:relative;text-align:center;max-width:56rem;margin:0 auto}
+.hero h1{font-size:clamp(2.7rem,8.5vw,6rem);font-weight:700;letter-spacing:-.03em}
+.hero h1 em{display:block;font-style:normal;color:#8fd3d6}
+.lead{font-size:clamp(1.05rem,2.2vw,1.3rem);color:#c3cad1;max-width:42rem;margin:1.6rem auto 0}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:2.2rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;list-style:none;padding:0;margin:1.8rem 0 0;font-size:.85rem}
+.pills li{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);border-radius:999px;padding:.38rem .85rem;color:#cdd3d9}
+.pills strong{color:#fff}
+.beta{max-width:40rem;margin:1.4rem auto 0;font-size:.88rem;color:#9aa3ad}
+.beta a{color:#9adbd5}
+.win{position:relative;margin:4rem auto 0;max-width:62rem;border-radius:14px 14px 0 0;background:#1b1f24;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);overflow:hidden;will-change:transform}
+.bar{display:flex;gap:7px;padding:.7rem .9rem;background:#22272d}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.win img{width:100%;height:auto}
+
+/* franja de categorías: fija, sin desplazamiento */
+.strip{--card:#0b0d10;--bg:#14181c;--ink:#e6e8eb;--mute:#a3acb6;--line:#22272d;--acc:#6fc2c6;color:var(--ink);background:var(--card);border-bottom:1px solid var(--line);overflow:hidden;position:relative}
+.strip .in{display:flex;justify-content:center}
+.mq ul{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2rem;list-style:none;margin:0;padding:1rem 0;font:600 .9rem/1.2 var(--mono);color:var(--mute)}
+.mq li::before{content:'';display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--acc);margin-right:.6rem}
+.mq li:nth-child(4n+1)::before{background:var(--c1)}.mq li:nth-child(4n+2)::before{background:var(--c2)}.mq li:nth-child(4n+3)::before{background:var(--c3)}.mq li:nth-child(4n)::before{background:var(--c4)}
+
+/* video */
+.video{background:#08090b;color:#f2f4f6;padding:5rem 0}
+.video .sh h2 span{color:#9aa3ad}.video .sh p{color:#b4bcc5}
+.vwrap{border-radius:16px;overflow:hidden;padding:.5rem;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);background:#000}
+.vwrap video{border-radius:10px;color:#e6e8eb;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.vwrap a{color:#9adbd5}
+.vlinks{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1rem;font-size:.9rem}
+.vlinks a{color:#9adbd5}
+
+/* nodos */
+.flow{display:flex;align-items:stretch;gap:0}
+.node{flex:1 1 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem;position:relative;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.node:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
+.node::before,.node::after{content:'';position:absolute;top:2.1rem;width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
+.node::before{left:-6px}.node::after{right:-6px}
+.node:first-child::before,.node:last-child::after{display:none}
+.node h3{font-size:1.6rem;margin:.9rem 0 .5rem}
+.node p{color:var(--mute);font-size:.95rem}
+.node .kbd{font:600 .8rem var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.15rem .45rem;color:var(--ink)}
+.widget{margin-top:1.1rem;background:var(--soft);border-radius:10px;padding:.8rem;font-size:.85rem;display:grid;gap:.45rem}
+.widget div{display:flex;align-items:center;gap:.55rem}
+.widget .ck{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--mute);flex:none;display:grid;place-items:center}
+.widget .ck.on{background:var(--acc);border-color:var(--acc)}
+.widget .ck.on::after{content:'';width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+@media (prefers-color-scheme:dark){.widget .ck.on::after{border-color:#06191a}}
+.widget .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.wire{flex:0 0 5.5rem;align-self:flex-start;margin-top:2.3rem}
+.wire svg{width:100%;height:36px;overflow:visible}
+.wire path{fill:none;stroke:var(--acc);stroke-width:2;stroke-dasharray:6 7;animation:flow 1.2s linear infinite}
+.wire .v{display:none}
+@keyframes flow{to{stroke-dashoffset:-26}}
+@media (max-width:860px){.flow{flex-direction:column}.node::before,.node::after{display:none}.wire{flex:none;align-self:center;margin:0;height:46px}.wire .h{display:none}.wire .v{display:block;height:46px;width:30px}}
+
+/* anillo */
+.ringrow{display:grid;grid-template-columns:minmax(0,26rem) minmax(0,1fr);gap:4rem;align-items:center}
+@media (max-width:860px){.ringrow{grid-template-columns:1fr;gap:2rem}}
+.ring{position:relative;width:100%;max-width:26rem;margin:0 auto}
+.ring svg{width:100%;height:auto;overflow:visible}
+.ring circle.t{fill:none;stroke:var(--line);stroke-width:18}
+.seg{fill:none;stroke-width:18;transition:stroke-width .3s var(--ease),opacity .3s,stroke-dasharray 1.3s var(--ease);opacity:.95}
+.seg[data-on="0"]{opacity:.28}
+.seg[data-on="1"]{stroke-width:24}
+.ringc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.ringc b{display:block;font:700 3.4rem/1 var(--serif);letter-spacing:-.03em}
+.ringc span{font-size:.85rem;color:var(--mute);max-width:9rem;display:block;margin-top:.4rem}
+.cats{display:grid;gap:.7rem}
+.cat{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;color:var(--ink);font:inherit;cursor:pointer;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
+.cat:hover{transform:translateX(4px);border-color:var(--cc)}
+.cat[aria-pressed="true"]{border-color:var(--cc);box-shadow:0 0 0 1px var(--cc)}
+.cat i{grid-row:span 2;width:14px;height:14px;border-radius:50%;background:var(--cc)}
+.cat b{font-size:1.05rem}
+.cat span{font-size:.9rem;color:var(--mute)}
+.cat code{font:.85em var(--mono);background:var(--soft);padding:.1em .35em;border-radius:4px;color:var(--ink)}
+.cat .more{grid-column:2;display:none;font-size:.9rem;color:var(--ink);margin-top:.3rem}
+.cat[aria-pressed="true"] .more{display:block}
+
+/* mundos */
+.worlds{display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:2rem;align-items:start}
+@media (max-width:980px){.worlds{grid-template-columns:1fr}}
+.stage{--gl:111,194,198;position:relative;border-radius:20px;padding:clamp(1.2rem,4vw,3.2rem);overflow:hidden;isolation:isolate;transition:background .6s var(--ease);background:#0b0d10}
+.stage[data-gl="azul"]{--gl:74,141,240}.stage[data-gl="violeta"]{--gl:155,120,230}.stage[data-gl="ambar"]{--gl:234,170,50}
+.stage[data-tema="claro"]{background:#dfe4e6}
+.stage .bgl{position:absolute;inset:0;z-index:-1;transition:opacity .6s}
+.stage .bg-deg{background:radial-gradient(80% 70% at 50% 0%,rgba(var(--gl),.55),transparent 70%),linear-gradient(160deg,rgba(var(--gl),.25),transparent 60%)}
+.stage .bg-pai{background:radial-gradient(60% 40% at 70% 18%,rgba(var(--gl),.55),transparent 70%),linear-gradient(#0f1a24 0%,#1a2a38 55%,transparent 55%)}
+.stage .bg-pai::before,.stage .bg-pai::after{content:'';position:absolute;left:-10%;right:-10%;bottom:0;background:#0a1219}
+.stage .bg-pai::before{height:48%;clip-path:polygon(0 60%,18% 30%,34% 55%,52% 20%,70% 52%,86% 28%,100% 50%,100% 100%,0 100%);background:#13222e}
+.stage .bg-pai::after{height:34%;clip-path:polygon(0 50%,22% 25%,40% 55%,62% 30%,80% 58%,100% 35%,100% 100%,0 100%);background:#0a141c}
+.stage[data-tema="claro"] .bg-pai{background:radial-gradient(60% 40% at 70% 18%,rgba(var(--gl),.6),transparent 70%),linear-gradient(#cbd9e4 0%,#e5ecf1 55%,transparent 55%)}
+.stage[data-tema="claro"] .bg-pai::before{background:#b4c5d0}.stage[data-tema="claro"] .bg-pai::after{background:#93a8b6}
+.stage[data-fondo="paisaje"] .bg-deg,.stage[data-fondo="degradado"] .bg-pai,.stage[data-fondo="liso"] .bg-deg,.stage[data-fondo="liso"] .bg-pai{opacity:0}
+.stage .shots{position:relative;aspect-ratio:1600/1088;border-radius:12px;overflow:hidden;box-shadow:0 30px 70px -10px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1)}
+.stage .shots img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s var(--ease)}
+.stage[data-tema="claro"][data-vista="resumen"] .i1,.stage[data-tema="oscuro"][data-vista="resumen"] .i2,.stage[data-tema="claro"][data-vista="archivos"] .i3,.stage[data-tema="oscuro"][data-vista="archivos"] .i4{opacity:1}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem;display:grid;gap:1.1rem}
+.ctl fieldset{border:0;margin:0;padding:0}
+.ctl legend{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:0;margin-bottom:.5rem}
+.seg-b{display:flex;flex-wrap:wrap;gap:.4rem}
+.opt{min-height:44px;padding:.5rem .85rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .88rem var(--sans);cursor:pointer;transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.opt:hover{border-color:var(--acc);transform:translateY(-1px)}
+.opt[aria-pressed="true"]{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media (prefers-color-scheme:dark){.opt[aria-pressed="true"]{color:#06191a}}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.45rem;vertical-align:-1px}
+.note{font-size:.85rem;color:var(--mute);margin-top:1rem}
+
+/* seguridad */
+.sec{background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media (max-width:900px){.grid3{grid-template-columns:1fr 1fr}}@media (max-width:600px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;transition:transform .3s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.card .ic{margin-bottom:.8rem;color:var(--acc)}
+.card .ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.25rem;margin-bottom:.4rem}
+.card p{font-size:.95rem;color:var(--mute)}
+.tl{margin-top:3.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;position:relative}
+.tl::before{content:'';position:absolute;left:0;right:0;top:1.3rem;height:2px;background:var(--line)}
+.tl::after{content:'';position:absolute;left:0;top:1.3rem;height:2px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(var(--p,1))}
+.tl>div{position:relative;padding-top:3.2rem}
+.tl>div::before{content:attr(data-n);position:absolute;top:0;left:0;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--bg);border:2px solid var(--acc);display:grid;place-items:center;font:700 .95rem var(--mono);color:var(--acc);z-index:1}
+.sec .tl>div::before{background:var(--soft)}
+.tl h3{font-size:1.3rem;margin-bottom:.35rem}
+.tl p{color:var(--mute);font-size:.95rem}
+@media (max-width:760px){.tl{grid-template-columns:1fr}.tl::before,.tl::after{left:1.3rem;right:auto;top:0;bottom:0;width:2px;height:auto}.tl::after{height:100%;width:2px;transform-origin:top;transform:scaleY(var(--p,1))}.tl>div{padding:0 0 0 3.6rem}}
+
+/* rendimiento */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:3rem}
+@media (max-width:860px){.nums{grid-template-columns:1fr 1fr}}
+.num{border-top:2px solid var(--acc);padding-top:1rem}
+.num b{display:block;font:700 clamp(2.4rem,6vw,4rem)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.num>span{display:block;color:var(--mute);font-size:.92rem;margin-top:.5rem}
+.bars{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem;display:grid;gap:1.1rem}
+.bars h3{font:600 1rem var(--sans);color:var(--mute)}
+.brow{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center;font-size:.9rem}
+.brow>b{font-variant-numeric:tabular-nums}
+.bl{display:grid;gap:.4rem}
+.bl div{display:grid;grid-template-columns:1fr 4.5rem;gap:.7rem;align-items:center}
+.bl i{display:block;height:10px;border-radius:5px;background:var(--acc);transform-origin:left;transform:scaleX(var(--w));transition:transform 1.2s var(--ease)}
+.bl div:nth-child(2) i{background:var(--c1)}
+.bl em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute);font-size:.82rem;text-align:right}
+.lg{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.85rem;color:var(--mute)}
+.lg span::before{content:'';display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-right:.4rem;background:var(--acc)}
+.lg span+span::before{background:var(--c1)}
+@media (max-width:560px){.brow{grid-template-columns:1fr}}
+
+/* capturas */
+.shots2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media (max-width:760px){.shots2{grid-template-columns:1fr}}
+.shot{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.35);will-change:transform}
+.shot img{width:100%;height:auto;transition:transform .8s var(--ease)}
+.shot:hover img{transform:scale(1.025)}
+.shot h3{font:600 1rem var(--sans);padding:.9rem 1.1rem;border-top:1px solid var(--line)}
+.shot h3 span{color:var(--mute);font-weight:500}
+
+/* instalar */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;counter-reset:s}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.steps .card{counter-increment:s}
+.steps .card::before{content:counter(s,decimal-leading-zero);font:700 .8rem var(--mono);color:var(--acc);display:block;margin-bottom:.7rem}
+.callout{margin-top:1.5rem;border:1px solid var(--c2);background:var(--card);border-radius:12px;padding:1.1rem 1.3rem;font-size:.97rem}
+.callout b{color:var(--ink)}
+.ctab{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.8rem}
+
+/* faq */
+.faq{max-width:48rem}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.15rem 0;font-weight:600;font-size:1.05rem;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font:400 1.5rem/1 var(--mono);color:var(--acc);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 1.2rem;color:var(--mute);max-width:42rem}
+
+/* cierre y pie */
+.closer{position:relative;overflow:hidden;background:#08090b;color:#f2f4f6;text-align:center;padding:6rem 0}
+.closer::before{content:'';position:absolute;inset:0;background:radial-gradient(100% 120% at 50% 100%,#1a2a30 0%,transparent 65%)}
+.closer .wrap{position:relative}
+.closer h2{max-width:40rem;margin:0 auto}
+.closer p{color:#b4bcc5;margin:1.2rem auto 2rem;max-width:34rem}
+footer{background:#08090b;color:#9aa3ad;font-size:.88rem;padding:2.5rem 0 3rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1.5rem 2.5rem;justify-content:space-between;align-items:center}
+footer a{color:#b9e3e5}
+footer nav{display:flex;flex-wrap:wrap;gap:1.2rem}
+.fam{display:flex;align-items:center;gap:.6rem}
+.fam img{border-radius:6px}
+
+/* revelados */
+html.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .ring:not(.in) .seg{stroke-dasharray:0 600!important}
+html.js .bars:not(.in) .bl i{transform:scaleX(0)}
+html.js .tl:not(.in){--p:0}
+.tl::after{transition:transform 1.6s var(--ease)}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .breeze path,.wire path{animation:none}
+ html.js .rv{transform:none;transition:opacity .15s}
+ *,*::before,*::after{transition-duration:.01ms!important}
+ .win,.shot{transform:none!important}
+}
+@media print{header.top,.breeze,.strip{display:none}}
+
+/* Cerebro: cielo de partículas, vistas del panel y detalles */
+.hero h1 em{color:#8fe0c6}
+.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.8}
+.stage .shots{aspect-ratio:1600/863}
+.stage .shots img.on{opacity:1}
+.ctl-t{font-size:.95rem;color:var(--mute);min-height:6.5rem}
+.vistas .opt{flex:1 1 auto}
+.formas{margin:3rem 0 0;background:#08090b;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.formas img{width:100%;height:auto}
+.formas figcaption{padding:.9rem 1.1rem;font-size:.92rem;color:#b4bcc5;border-top:1px solid rgba(255,255,255,.08)}
+.guion{margin-top:1rem;color:#c3cad1;font-size:.95rem;border-top:1px solid rgba(255,255,255,.1);border-bottom:0}
+.guion summary{color:#e6e8eb;font-size:.98rem}
+.guion summary::after{color:#8fe0c6}
+.guion p{color:#b4bcc5;padding:0 0 .9rem;max-width:48rem}
+.bl i.tope{background:var(--line)}
+code{font:.88em var(--mono);background:var(--soft);padding:.1em .35em;border-radius:4px}
+.sec code{background:var(--card)}
+@media (prefers-reduced-motion:reduce){.stars{opacity:.6}}
+/* replicar */
+.rep{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+@media (max-width:900px){.rep{grid-template-columns:1fr}}
+.pdf{position:relative;background:#0b0d10;color:#e6e8eb;border-radius:20px;padding:2rem;overflow:hidden;isolation:isolate}
+.pdf::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 80% at 100% 0%,rgba(111,194,198,.25),transparent 65%)}
+.pdf .doc{display:flex;gap:1.4rem;align-items:center}
+.pdf .page{flex:none;width:4.6rem;height:6rem;border-radius:6px;background:#f7f6f2;position:relative;box-shadow:0 14px 30px rgba(0,0,0,.5);transform:rotate(-4deg);transition:transform .5s var(--ease)}
+.pdf:hover .page{transform:rotate(0) translateY(-4px)}
+.pdf .page::before{content:'PDF';position:absolute;right:-.5rem;bottom:.6rem;background:#B42318;color:#fff;font:700 .7rem var(--mono);padding:.2rem .4rem;border-radius:4px}
+.pdf .page i{position:absolute;left:.6rem;right:.6rem;height:4px;border-radius:2px;background:#c9ccd1}
+.pdf h3{font-size:1.6rem}
+.pdf p{color:#b4bcc5;margin-top:.4rem;font-size:.95rem}
+.pdf .cta{justify-content:flex-start;margin-top:1.6rem}
+.pdf small{display:block;color:#8b95a1;margin-top:1rem;font-size:.82rem}
+.chap{list-style:none;margin:0;padding:0;counter-reset:c}
+.chap li{counter-increment:c;display:grid;grid-template-columns:2.4rem 1fr;gap:.6rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.chap li::before{content:counter(c,decimal-leading-zero);font:700 .85rem var(--mono);color:var(--acc);padding-top:.15rem}
+.chap b{display:block}
+.chap span{color:var(--mute);font-size:.92rem}
+.btn svg{width:18px;height:18px;flex:none}
+.pdf code{background:rgba(255,255,255,.08);color:#e6e8eb}
+#replicar .chap li:last-child::before{content:"A"}
+.brand{white-space:nowrap}
+@media (max-width:1100px){.nav{gap:1rem}.nav ul a{padding:.5rem .5rem;font-size:.88rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#inicio"><img src="Cerebro-icono.png" width="30" height="30" alt="">Obsidian portable</a>
+<ul>
+<li><a href="#flujo">Cómo funciona</a></li><li><a href="#universo">Cerebro</a></li><li><a href="#privacidad">Privacidad</a></li><li><a href="#rendimiento">Rendimiento</a></li><li><a href="#replicar">Replicar</a></li><li><a href="#faq">Preguntas</a></li><li><a href="informe.html">Informe</a></li>
+</ul>
+<a class="btn btn-p sm" href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro/archive/refs/heads/main.zip">Descargar</a>
+</div></header>
+
+<main id="main">
+<section class="hero" id="inicio">
+<canvas class="stars" id="stars" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="hero-in">
+<h1 class="rv" style="--d:.08s;margin-top:0">Tus notas, en un USB.<em>Y un universo para verlas.</em></h1>
+<p class="lead rv" style="--d:.16s">Obsidian se abre desde un USB en Linux, Windows y macOS sin instalar nada. Dentro va Cerebro, un panel propio que dibuja tus notas como una galaxia de partículas, y unas reglas para que los agentes de Claude Code ordenen lo que escriben.</p>
+<div class="cta rv" style="--d:.24s">
+<a class="btn btn-p" href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro/archive/refs/heads/main.zip">Descargar el proyecto</a>
+<a class="btn btn-g" href="#replicar">Replicarlo desde cero</a>
+</div>
+<ul class="pills rv" style="--d:.3s"><li><strong>Cerebro 4.2.0</strong> · Obsidian 1.15.1</li><li><strong>Linux, Windows y macOS</strong></li><li><strong>12.000</strong> partículas</li><li><strong>Nada sale</strong> de tu equipo</li><li>Licencia <strong>MIT</strong></li></ul>
+<p class="beta rv" style="--d:.34s">Probado en Linux. Los lanzadores de Windows y macOS están preparados, sin probar en equipos reales. <a href="#instalar">Cómo empezar</a>.</p>
+</div>
+<div class="win rv" data-par="0.05" style="--d:.4s">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+<img src="figuras/obsidian-universo.webp" width="1600" height="863" alt="Universo de Cerebro: las notas del vault como una nube 3D de partículas, con una partícula por nota y líneas para los enlaces">
+</div>
+</div>
+</section>
+
+<div class="strip"><div class="wrap in">
+<div class="mq">
+<ul><li>Desde un USB exFAT</li><li>Sin instalar nada</li><li>Universo 3D de notas</li><li>13 formas</li><li>Modo Ordenador</li><li>Diario de ánimo</li><li>Asistente sin API</li><li>Notas ordenadas por agentes</li></ul>
+</div></div></div>
+
+<section class="video" id="video"><div class="wrap">
+<div class="sh rv"><h2>Ochenta segundos <span>para verlo entero.</span></h2><p>Vídeo narrado con capturas reales del proyecto.</p></div>
+<div class="vwrap rv">
+<video id="vid" controls preload="none" playsinline width="1920" height="1080" poster="Cerebro-poster.jpg">
+<source src="Cerebro-video-v2.mp4" type="video/mp4">
+Tu navegador no reproduce vídeo. <a href="Cerebro-video-v2.mp4">Descarga el vídeo</a>.
+</video>
+</div>
+<p class="vlinks"><a href="Cerebro-reel.mp4">Versión vertical 9:16 para el móvil</a><a href="#guion">Leer lo que dice</a></p>
+<details class="guion" id="guion"><summary>Texto del vídeo</summary>
+<p>Tus notas, en un universo. Y todo cabe en un USB. Vamos por partes. Enchufas el USB, abres Obsidian y listo: sin instalar nada. En Linux está probado. En Windows y en Mac, preparado. La configuración viaja en el USB. En el ordenador no queda rastro.</p>
+<p>Dentro va Cerebro, un panel propio. Cada punto es una nota, y cada línea, un enlace. Doce mil partículas, y cada fotograma tarda 3,8 milisegundos. ¿Y si quieres ver tu ordenador entero? Modo Ordenador: más de veintiún mil archivos en menos de una décima de segundo. Solo nombres y carpetas. Nunca lee lo que hay dentro.</p>
+<p>Tienes diario de ánimo, y un asistente que te responde sin usar ninguna API. Y el orden no lo pones tú. Los agentes de Claude Code siguen unas reglas: crean la nota en su carpeta y la enlazan desde Inicio. Antes de enseñar nada, un script busca correos, IP y claves. Cero coincidencias.</p>
+<p>Guárdalo: USB, universo, agentes, y cero datos privados. Obsidian portable más Cerebro. Código abierto, y lo tienes en GitHub.</p>
+</details>
+</div></section>
+
+<section class="s" id="flujo"><div class="wrap">
+<div class="sh rv"><h2>Enchufa, mira, escribe. <span>Sin dejar rastro.</span></h2><p>Tres piezas que funcionan por separado: el USB, el panel y las reglas para los agentes.</p></div>
+<div class="flow">
+<article class="node rv"><span class="tag">USB</span><h3>Abre</h3><p>Ejecuta el lanzador de tu sistema. La configuración de Obsidian vive en <span class="kbd">datos/</span>, dentro del USB, y el ordenador queda como estaba.</p>
+<div class="widget"><div><span class="dot" style="background:var(--c3)"></span>Linux: probado</div><div><span class="dot" style="background:var(--c2)"></span>Windows: preparado</div><div><span class="dot" style="background:var(--c2)"></span>macOS: preparado</div></div></article>
+<div class="wire" aria-hidden="true"><svg class="h" viewBox="0 0 88 36"><path d="M0 8 C40 8 48 28 88 28"/></svg><svg class="v" viewBox="0 0 30 46"><path d="M15 0 V46"/></svg></div>
+<article class="node rv" style="--d:.12s"><span class="tag">Cerebro</span><h3>Mira</h3><p>Un panel con 11 secciones: Inicio, Notas, Universo, IA, Diario, Buscar y más. En el universo cada punto es una nota y cada línea, un enlace.</p>
+<div class="widget"><div><span class="ck on"></span>13 formas de galaxia y figuras</div><div><span class="ck on"></span>Hasta 12.000 partículas</div><div><span class="ck on"></span>Sin dependencias ni compilación</div></div></article>
+<div class="wire" aria-hidden="true"><svg class="h" viewBox="0 0 88 36"><path d="M0 8 C40 8 48 28 88 28"/></svg><svg class="v" viewBox="0 0 30 46"><path d="M15 0 V46"/></svg></div>
+<article class="node rv" style="--d:.24s"><span class="tag">Agentes</span><h3>Escribe</h3><p>Los agentes de Claude Code siguen un <span class="kbd">CLAUDE.md</span> con reglas fijas: cada nota va a su carpeta y queda enlazada desde Inicio.</p>
+<div class="widget"><div><span class="ck on"></span>Una carpeta por tema</div><div><span class="ck on"></span>Enlace desde Inicio</div><div><span class="ck"></span>Secretos en el vault: nunca</div></div></article>
+</div>
+</div></section>
+
+<section class="s" id="universo" style="background:var(--soft)"><div class="wrap">
+<div class="sh rv"><h2>Un panel propio <span>dentro de Obsidian.</span></h2><p>Elige una sección para ver la captura real. Las zonas con datos personales están tapadas con bloques opacos.</p></div>
+<div class="worlds">
+<div class="rv">
+<div class="stage" id="stage" data-vista="universo">
+<div class="bgl bg-deg"></div>
+<div class="shots">
+<img data-v="inicio" src="figuras/obsidian-inicio.webp" width="1600" height="863" loading="lazy" alt="Inicio de Cerebro: barra lateral con las secciones y las carpetas, notas recientes y contadores">
+<img class="on" data-v="universo" src="figuras/obsidian-universo.webp" width="1600" height="863" loading="lazy" alt="Universo con las notas del vault como partículas y sus enlaces como líneas">
+<img data-v="ordenador" src="figuras/obsidian-ordenador.webp" width="1600" height="863" loading="lazy" alt="Modo Ordenador: cada color es una carpeta de primer nivel de la carpeta personal, con forma de galaxia">
+<img data-v="ia" src="figuras/obsidian-ia.webp" width="1600" height="863" loading="lazy" alt="Sección IA: orbe de partículas con satélites y widgets">
+<img data-v="diario" src="figuras/obsidian-diario.webp" width="1600" height="863" loading="lazy" alt="Diario: ánimo, emociones e influencias del día">
+</div></div>
+</div>
+<div class="ctl rv" style="--d:.1s">
+<fieldset><legend>Sección</legend><div class="seg-b vistas" id="vistas">
+<button class="opt" type="button" data-v="inicio" aria-pressed="false">Inicio</button>
+<button class="opt" type="button" data-v="universo" aria-pressed="true">Universo</button>
+<button class="opt" type="button" data-v="ordenador" aria-pressed="false">Modo Ordenador</button>
+<button class="opt" type="button" data-v="ia" aria-pressed="false">IA</button>
+<button class="opt" type="button" data-v="diario" aria-pressed="false">Diario</button>
+</div></fieldset>
+<fieldset><legend>Qué hace</legend><p class="ctl-t" id="ctl-t" aria-live="polite">Una nube 3D dibujada en un canvas 2D, con un cúmulo por carpeta. Cada punto es una nota y cada línea, un enlace. Cambiar de forma interpola las posiciones.</p></fieldset>
+</div>
+</div>
+<figure class="formas rv"><img src="figuras/obsidian-formas.webp" width="2000" height="239" loading="lazy" alt="Las cinco formas nuevas con 12.000 partículas: espiral barrada, elíptica, anillo, remolino y sombrero"><figcaption>Las cinco formas nuevas de la versión 4.2: espiral barrada, elíptica, anillo, remolino y sombrero.</figcaption></figure>
+</div></section>
+
+<section class="s sec" id="privacidad"><div class="wrap">
+<div class="sh rv"><h2>Lo que Cerebro <span>nunca hace.</span></h2><p>Un panel que ve tus notas y tu carpeta personal tiene que ser estricto con lo que lee y lo que guarda.</p></div>
+<div class="grid3">
+<article class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/></svg></div><h3>Todo en local</h3><p>Las notas no salen del USB ni del ordenador. El asistente responde sin conectarse a ningún modelo.</p></article>
+<article class="card rv" style="--d:.06s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/><path d="M9 14h6"/></svg></div><h3>Solo nombres</h3><p>El modo Ordenador guarda nombres y carpetas en memoria. No lee ningún archivo ni escribe la lista en disco.</p></article>
+<article class="card rv" style="--d:.12s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Secretos en el llavero</h3><p>Las contraseñas de correo y los enlaces de calendario van al llavero del sistema, nunca al vault.</p></article>
+<article class="card rv"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/><path d="M20.2 18.2L22 20"/></svg></div><h3>Busca antes de enseñar</h3><p>Un script busca correos, IP, dominios, usuarios e identificadores en texto y en binarios. Resultado final: cero coincidencias.</p></article>
+<article class="card rv" style="--d:.06s"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="7" y="9" width="7" height="4" fill="currentColor"/></svg></div><h3>Bloques opacos</h3><p>En las capturas, las zonas privadas se tapan con bloques opacos, no con un difuminado que se pueda revertir.</p></article>
+<article class="card rv" style="--d:.12s"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></div><h3>Correo de solo lectura</h3><p>La conexión IMAP abre el buzón en modo examinar y lee sin marcar nada como leído.</p></article>
+</div>
+<div class="tl rv" id="tl">
+<div data-n="1"><h3>Copia</h3><p>Copia completa del vault fuera de él, en una carpeta que solo puede leer su propietario.</p></div>
+<div data-n="2"><h3>Busca</h3><p>Correos, IP, dominios, usuario, nombre e identificadores largos, en texto y en binarios.</p></div>
+<div data-n="3"><h3>Sustituye</h3><p>Marcadores fijos como <code>midominio.example</code> o <code>192.168.0.X</code>. Los valores reales quedan fuera del vault.</p></div>
+</div>
+</div></section>
+
+<section class="s" id="rendimiento"><div class="wrap">
+<div class="sh rv"><h2>Doce mil partículas <span>a 60 fps, con margen.</span></h2><p>Medianas de 80 fotogramas tras 20 de calentamiento, en un portátil con Ryzen 3 5300U. En equipos más lentos los tiempos pueden duplicarse.</p></div>
+<div class="nums">
+<div class="num rv"><b><span data-count="12000">12.000</span></b><span>partículas en el universo</span></div>
+<div class="num rv" style="--d:.06s"><b>3,8 ms</b><span>por fotograma con todas ellas</span></div>
+<div class="num rv" style="--d:.12s"><b><span data-count="21559">21.559</span></b><span>archivos recorridos en modo Ordenador</span></div>
+<div class="num rv" style="--d:.18s"><b><span data-count="71">71</span> ms</b><span>como mucho en recorrerlos, sin leer su contenido</span></div>
+</div>
+<div class="bars rv" id="bars">
+<h3>Tiempo de dibujo frente al presupuesto de 60 fps (16,7 ms)</h3>
+<div class="brow"><b>6.000</b><div class="bl"><div><i style="--w:.114"></i><em>1,9 ms</em></div></div></div>
+<div class="brow"><b>12.000</b><div class="bl"><div><i style="--w:.228"></i><em>3,8 ms</em></div></div></div>
+<div class="brow"><b>Ordenador</b><div class="bl"><div><i style="--w:.228"></i><em>3,8 ms</em></div></div></div>
+<div class="brow"><b>Presupuesto</b><div class="bl"><div><i class="tope" style="--w:1"></i><em>16,7 ms</em></div></div></div>
+<p class="note" style="margin:0">Con 12.000 partículas el dibujo usa el 23 % del presupuesto. Método y tabla completa en el <a href="informe.html#4-2-métricas">informe</a>.</p>
+</div>
+</div></section>
+
+<section class="s" id="replicar"><div class="wrap">
+<div class="sh rv"><h2>Hazlo tú mismo. <span>Desde cero, en tu USB.</span></h2><p>Una guía paso a paso para que cualquiera monte Obsidian portable + Cerebro: qué descargar y cómo comprobarlo, qué hace cada lanzador, cómo instalar el plugin, cómo saber que funciona y cómo deshacerlo. Lleva el código de los lanzadores y las reglas al final.</p></div>
+<div class="rep">
+<div class="pdf rv">
+<div class="doc"><div class="page" aria-hidden="true"><i style="top:.9rem;width:60%"></i><i style="top:1.6rem"></i><i style="top:2.2rem"></i><i style="top:2.8rem;width:70%"></i><i style="top:3.6rem"></i><i style="top:4.2rem;width:50%"></i></div>
+<div><h3>Replicar Obsidian portable + Cerebro desde cero</h3><p>Guía en PDF para imprimir o leer sin conexión. 20 páginas A4.</p></div></div>
+<div class="cta">
+<a class="btn btn-p" href="Obsidian-portable-Cerebro-replicar-desde-cero.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 17v4h16v-4"/></svg>Descargar el PDF</a>
+<a class="btn btn-g" href="replicar.html">Leer en el navegador</a>
+</div>
+<small>PDF · A4 · generado desde <code>docs/replicar.md</code> con <code>scripts/replicar.py</code></small>
+</div>
+<ol class="chap rv" style="--d:.1s">
+<li><div><b>Qué vas a construir</b><span>El USB, el plugin y las reglas, y por qué hace falta un lanzador en exFAT.</span></div></li>
+<li><div><b>Requisitos</b><span>Un USB con 1,5 GB libres, Obsidian 1.15.1 y, para Windows, 7-Zip.</span></div></li>
+<li><div><b>Camino rápido</b><span>Descargar el proyecto, copiar tres cosas y activar Cerebro.</span></div></li>
+<li><div><b>Desde cero, pieza a pieza</b><span>Formatear en exFAT, sumas SHA-256, los tres lanzadores, el vault, el plugin, las reglas y la búsqueda de datos privados.</span></div></li>
+<li><div><b>Primeras pruebas</b><span>Universo, formas, modo Ordenador, diario y asistente.</span></div></li>
+<li><div><b>Comprobarlo todo</b><span>Las pruebas del informe: qué debe salir y cómo leerlo.</span></div></li>
+<li><div><b>Problemas frecuentes</b><span>Diez síntomas con su causa y su solución.</span></div></li>
+<li><div><b>Deshacerlo y limitaciones</b><span>Cómo quitar cada pieza y qué falta por probar.</span></div></li>
+<li><div><b>Código</b><span>Los lanzadores, las reglas, la plantilla y el script, completos.</span></div></li>
+</ol>
+</div>
+</div></section>
+
+<section class="s" style="background:var(--soft)" id="instalar"><div class="wrap">
+<div class="sh rv"><h2>En tu USB <span>en media hora.</span></h2><p>Casi todo el tiempo se va en descargas. Obsidian no se incluye: se baja desde su web oficial.</p></div>
+<div class="steps">
+<article class="card rv"><h3>Descarga Obsidian</h3><p>Baja Obsidian 1.15.1 desde las <a href="https://github.com/obsidianmd/obsidian-releases/releases">versiones oficiales</a> y comprueba la suma SHA-256 que da el <a href="informe.html#2-3-integridad-de-lo-descargado">informe</a>.</p></article>
+<article class="card rv" style="--d:.08s"><h3>Copia el lanzador</h3><p>Pon el lanzador de tu sistema junto a Obsidian en el USB. En exFAT, el de Linux y el de macOS trabajan sobre una copia temporal de <code>datos/</code>.</p></article>
+<article class="card rv" style="--d:.16s"><h3>Activa Cerebro</h3><p>Copia <code>cerebro/</code> en <code>.obsidian/plugins/</code> de tu vault y actívalo en Ajustes, Complementos de la comunidad.</p></article>
+</div>
+<div class="callout rv"><b>Windows y macOS, sin probar.</b> Sus lanzadores y el modo Ordenador están preparados, pero solo se han probado en Linux. Si los pruebas, cuéntalo en GitHub. El USB no va cifrado: si llevas notas sensibles, cifra la unidad.</div>
+<div class="ctab"><a class="btn btn-p light-btn" href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro/archive/refs/heads/main.zip">Descargar el proyecto</a><a class="btn" style="border-color:var(--line);color:var(--ink)" href="Obsidian-portable-Cerebro-replicar-desde-cero.pdf" download>Guía para replicarlo (PDF)</a><a class="btn" style="border-color:var(--line);color:var(--ink)" href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">Código en GitHub</a></div>
+</div></section>
+
+<section class="s" id="faq"><div class="wrap">
+<div class="sh rv"><h2>Lo que <span>se suele preguntar.</span></h2></div>
+<div class="faq rv">
+<details><summary>¿Hay que instalar algo en el ordenador?</summary><p>No. Obsidian arranca desde el USB y guarda su configuración en la carpeta <code>datos/</code> del propio USB. En Linux se comprobó que la carpeta de configuración del sistema sigue vacía al cerrar.</p></details>
+<details><summary>¿Por qué hace falta un lanzador?</summary><p>Obsidian crea un enlace simbólico en su carpeta de datos y exFAT no los admite, así que se cerraría al arrancar. El lanzador copia <code>datos/</code> a una carpeta temporal, arranca con ella y devuelve los cambios al cerrar.</p></details>
+<details><summary>¿El modo Ordenador lee mis archivos?</summary><p>No. Solo pide la lista de nombres y carpetas. El tamaño se consulta al pasar el ratón por encima de un punto, y la lista desaparece al cerrar Obsidian.</p></details>
+<details><summary>¿El asistente usa una IA en la nube?</summary><p>No. Reconoce intenciones con expresiones regulares y, si no entiende la pregunta, busca en tus notas. Responde en voz alta con la síntesis de voz del sistema.</p></details>
+<details><summary>¿Se sincroniza con mi ordenador?</summary><p>No. Si editas el vault fuera del USB, hay que copiar los cambios de vuelta a mano. Para usarlo cada día en varios equipos, Obsidian Sync es más fiable.</p></details>
+<details><summary>¿Necesito Claude Code?</summary><p>No. Las reglas para agentes son opcionales. El USB y Cerebro funcionan sin ellas.</p></details>
+<details><summary>¿Qué queda por probar?</summary><p>Los lanzadores de Windows y macOS, el modo Ordenador fuera de Linux y el correo contra un servidor real. El dictado por voz no funciona dentro de Obsidian. Todo está en el <a href="informe.html#4-1-pruebas">informe</a>.</p></details>
+<details><summary>¿Puedo montarlo yo desde cero?</summary><p>Sí. La <a href="replicar.html">guía para replicarlo</a>, también en <a href="Obsidian-portable-Cerebro-replicar-desde-cero.pdf">PDF</a>, explica cada paso con las órdenes de Linux, macOS y Windows, qué debe salir y cómo deshacerlo.</p></details>
+</div>
+</div></section>
+
+<section class="closer"><div class="wrap">
+<h2>Tus notas, contigo. <span style="color:#8fe0c6">En cualquier ordenador.</span></h2>
+<p>Gratis, de código abierto y sin que nada salga de tu equipo.</p>
+<div class="cta" style="margin:0"><a class="btn btn-p" href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro/archive/refs/heads/main.zip">Descargar el proyecto</a><a class="btn btn-g" href="informe.html">Leer el informe técnico</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="fam"><img src="Cerebro-icono.png" width="28" height="28" alt=""><span>Obsidian portable + Cerebro · Alessio Gonzalez · 2026 · Licencia MIT · Proyecto independiente de Obsidian</span></div>
+<nav aria-label="Pie"><a href="informe.html">Informe técnico</a><a href="replicar.html">Replicar desde cero</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">GitHub</a><a href="Cerebro-video-v2.mp4">Vídeo</a></nav>
+</div></footer>
+
+<script>
+(function(){
+var d=document,root=d.documentElement;root.classList.add('js');
+var rm=matchMedia('(prefers-reduced-motion:reduce)');
+var $=function(s,c){return(c||d).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
+
+/* revelados */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+$$('.rv,#bars,#tl').forEach(function(el){io.observe(el)});
+
+/* secciones del panel */
+var txt={inicio:'Barra lateral con las 11 secciones y las carpetas del vault, notas recientes y contadores. Las tareas y los títulos de las pestañas están tapados.',
+universo:'Una nube 3D dibujada en un canvas 2D, con un cúmulo por carpeta. Cada punto es una nota y cada línea, un enlace. Cambiar de forma interpola las posiciones.',
+ordenador:'Todos los archivos de tu carpeta personal, un color por carpeta de primer nivel. El peso es logarítmico para que ninguna carpeta tape al resto. La leyenda está tapada.',
+ia:'Un asistente local que reconoce intenciones y busca en tus notas. Responde en voz alta sin usar ninguna API. La agenda está tapada.',
+diario:'Ánimo, emociones e influencias guardados en el frontmatter de la nota del día.'};
+var imgs=$$('#stage img'),bts=$$('#vistas button'),ct=$('#ctl-t');
+function ver(v){imgs.forEach(function(i){i.classList.toggle('on',i.dataset.v===v)});bts.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});ct.textContent=txt[v]}
+bts.forEach(function(b){b.addEventListener('click',function(){ver(b.dataset.v)})});
+
+/* cifras animadas */
+var nf=new Intl.NumberFormat('es-ES');
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;cio.unobserve(e.target);var n=+e.target.dataset.count;if(rm.matches){e.target.textContent=nf.format(n);return}var t0=performance.now(),D=1400;(function f(t){var p=Math.min(1,(t-t0)/D),v=1-Math.pow(1-p,3);e.target.textContent=nf.format(Math.round(n*v));if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.6});
+$$('[data-count]').forEach(function(el){cio.observe(el)});
+
+/* paralaje suave */
+var pars=$$('[data-par]'),tick=false;
+function par(){tick=false;if(rm.matches){pars.forEach(function(p){p.style.translate=''});return}var vh=innerHeight;pars.forEach(function(p){var r=p.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;var off=(r.top+r.height/2-vh/2),k=parseFloat(p.dataset.par);p.style.translate='0 '+(-off*k).toFixed(1)+'px'})}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(par)}},{passive:true});par();
+
+/* cielo: una galaxia de partículas que gira despacio, como el universo de Cerebro; quieta con movimiento reducido */
+var cv=$('#stars'),cx=cv.getContext('2d'),P=[],W=0,H=0,raf=0,ang=0,vis=true;
+var cols=['#8fe0c6','#6fc2c6','#4A8DF0','#C35FB2','#EA7620','#e6e8eb'];
+function semilla(){P=[];var n=innerWidth<700?520:1100;for(var i=0;i<n;i++){var b=i%3,r=Math.pow(Math.random(),.7);
+P.push({r:r,t:r*5.2+b*2.094+(Math.random()-.5)*.55,z:(Math.random()-.5)*.18*(1-r),c:i%7===0?cols[3+i%3]:cols[b],s:Math.random()*1.3+.3,a:Math.random()*.6+.3})}}
+function talla(){var dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+function dibuja(){cx.clearRect(0,0,W,H);var R=Math.max(W,H)*.55,ox=W/2,oy=H*.42,ca=Math.cos(.95),sa=Math.sin(.95);
+for(var i=0;i<P.length;i++){var p=P[i],t=p.t+ang*(1.2-p.r*.6),x=Math.cos(t)*p.r,y=Math.sin(t)*p.r,yy=y*ca-p.z*sa,zz=y*sa+p.z*ca,k=1/(1.6-zz*.6);
+cx.globalAlpha=p.a*(.45+.55*k);cx.fillStyle=p.c;cx.beginPath();cx.arc(ox+x*R*k,oy+yy*R*k,p.s*k,0,6.283);cx.fill()}cx.globalAlpha=1}
+function bucle(){ang+=.0009;dibuja();raf=requestAnimationFrame(bucle)}
+function arranca(){cancelAnimationFrame(raf);raf=0;if(rm.matches||!vis)dibuja();else bucle()}
+semilla();talla();arranca();
+addEventListener('resize',function(){talla();dibuja()});
+new IntersectionObserver(function(es){vis=es[0].isIntersecting&&!d.hidden;arranca()}).observe(cv);
+d.addEventListener('visibilitychange',function(){vis=!d.hidden;arranca()});
+if(rm.addEventListener)rm.addEventListener('change',arranca);
+})();
+</script>
+</body>
+</html>
