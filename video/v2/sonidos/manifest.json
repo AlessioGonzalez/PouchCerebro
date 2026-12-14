@@ -1,0 +1,262 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "whoosh_1",
+   "file": "whoosh_1.wav",
+   "files": [
+    "whoosh_1.wav"
+   ],
+   "sound": "whoosh/airy",
+   "dur_s": 1.88,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 4,
+    "recording": "recording 2 of 4"
+   }
+  },
+  {
+   "name": "whoosh_2",
+   "file": "whoosh_2.wav",
+   "files": [
+    "whoosh_2.wav"
+   ],
+   "sound": "whoosh/airy",
+   "dur_s": 0.635,
+   "lufs_max": -17.3,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 4,
+    "recording": "recording 1 of 4"
+   }
+  },
+  {
+   "name": "whoosh_3",
+   "file": "whoosh_3.wav",
+   "files": [
+    "whoosh_3.wav"
+   ],
+   "sound": "whoosh/airy",
+   "dur_s": 0.632,
+   "lufs_max": -18.5,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 4,
+    "recording": "recording 3 of 4"
+   }
+  },
+  {
+   "name": "golpe_1",
+   "file": "golpe_1.wav",
+   "files": [
+    "golpe_1.wav"
+   ],
+   "sound": "boom/deep",
+   "dur_s": 0.293,
+   "lufs_max": -21.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "golpe_2",
+   "file": "golpe_2.wav",
+   "files": [
+    "golpe_2.wav"
+   ],
+   "sound": "boom/deep",
+   "dur_s": 0.292,
+   "lufs_max": -21.3,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 2,
+    "recording": "recording 2 of 2"
+   }
+  },
+  {
+   "name": "tecla_1",
+   "file": "tecla_1.wav",
+   "files": [
+    "tecla_1.wav"
+   ],
+   "sound": "keyboard/laptop",
+   "dur_s": 0.586,
+   "lufs_max": -16.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 5,
+    "recording": "recording 3 of 5"
+   }
+  },
+  {
+   "name": "tecla_2",
+   "file": "tecla_2.wav",
+   "files": [
+    "tecla_2.wav"
+   ],
+   "sound": "keyboard/laptop",
+   "dur_s": 0.325,
+   "lufs_max": -17.5,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 5,
+    "of": 5,
+    "recording": "recording 5 of 5"
+   }
+  },
+  {
+   "name": "tecla_3",
+   "file": "tecla_3.wav",
+   "files": [
+    "tecla_3.wav"
+   ],
+   "sound": "keyboard/laptop",
+   "dur_s": 0.479,
+   "lufs_max": -20.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 5,
+    "recording": "recording 2 of 5"
+   }
+  },
+  {
+   "name": "tecla_4",
+   "file": "tecla_4.wav",
+   "files": [
+    "tecla_4.wav"
+   ],
+   "sound": "keyboard/laptop",
+   "dur_s": 0.411,
+   "lufs_max": -18.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 4,
+    "of": 5,
+    "recording": "recording 4 of 5"
+   }
+  },
+  {
+   "name": "tecla_5",
+   "file": "tecla_5.wav",
+   "files": [
+    "tecla_5.wav"
+   ],
+   "sound": "keyboard/laptop",
+   "dur_s": 0.677,
+   "lufs_max": -17.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 5,
+    "recording": "recording 1 of 5"
+   }
+  },
+  {
+   "name": "tecla_6",
+   "file": "tecla_6.wav",
+   "files": [
+    "tecla_6.wav"
+   ],
+   "sound": "keyboard/laptop",
+   "dur_s": 0.585,
+   "lufs_max": -15.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 5,
+    "recording": "recording 3 of 5"
+   }
+  },
+  {
+   "name": "pop_1",
+   "file": "pop_1.wav",
+   "files": [
+    "pop_1.wav"
+   ],
+   "sound": "menu/chip",
+   "dur_s": 0.194,
+   "lufs_max": -19.7,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "pop_2",
+   "file": "pop_2.wav",
+   "files": [
+    "pop_2.wav"
+   ],
+   "sound": "menu/chip",
+   "dur_s": 0.189,
+   "lufs_max": -19.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "pop_3",
+   "file": "pop_3.wav",
+   "files": [
+    "pop_3.wav"
+   ],
+   "sound": "menu/chip",
+   "dur_s": 0.189,
+   "lufs_max": -19.2,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "pop_4",
+   "file": "pop_4.wav",
+   "files": [
+    "pop_4.wav"
+   ],
+   "sound": "menu/chip",
+   "dur_s": 0.2,
+   "lufs_max": -19.2,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "cierre",
+   "file": "cierre.wav",
+   "files": [
+    "cierre.wav"
+   ],
+   "sound": "kick/deep",
+   "dur_s": 5.833,
+   "lufs_max": -24.3,
+   "loop": false,
+   "ok": true,
+   "pitch": "B0",
+   "member": {
+    "n": 2,
+    "of": 4,
+    "recording": "recording 2 of 4"
+   }
+  }
+ ]
+}

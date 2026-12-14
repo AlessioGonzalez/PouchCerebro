@@ -157,12 +157,12 @@ def sumar(dest: np.ndarray, x: np.ndarray, t: float, gan: float = 1.0, pan: floa
     dest[i:i + len(x), 1] += x * gan * der * 1.414
 
 
-def pad(frecs: list[float], d: float) -> np.ndarray:
+def pad(frecs: list[float], d: float, dets: tuple = (-0.12, 0.0, 0.11)) -> np.ndarray:
     n = int(d * SR)
     tt = np.arange(n) / SR
     x = np.zeros(n)
     for f in frecs:
-        for det in (-0.12, 0.0, 0.11):  # coro: tres osciladores desafinados
+        for det in dets:  # coro: osciladores desafinados
             ff = f * 2 ** (det / 12)
             x += np.sin(2 * np.pi * ff * tt) + 0.35 * np.sin(4 * np.pi * ff * tt) + 0.12 * np.sin(6 * np.pi * ff * tt)
     x /= len(frecs) * 3
@@ -217,19 +217,6 @@ def campana(f: float) -> np.ndarray:
     return x * env_adsr(n, 0.002, 0.3)
 
 
-def tecla(sem: int) -> np.ndarray:
-    x = ruido(0.03, sem)
-    x = x - pasabajos(x, 2500)
-    return x * np.exp(-np.arange(len(x)) / SR * 180) * 0.6
-
-
-def pop(f: float = 880) -> np.ndarray:
-    n = int(0.12 * SR)
-    tt = np.arange(n) / SR
-    fase = 2 * np.pi * np.cumsum(f * (1 + 0.6 * np.exp(-tt * 40))) / SR
-    return np.sin(fase) * np.exp(-tt * 30)
-
-
 def musica(L: dict) -> np.ndarray:
     out = np.zeros((int((L['total'] + 4.0) * SR), 2))
     esc = {e['id']: e for e in L['escenas']}
@@ -237,41 +224,92 @@ def musica(L: dict) -> np.ndarray:
     for c in range(int(np.ceil(L['total'] / COMPAS))):
         t = c * COMPAS
         frecs = [nota(x) for x in ACORDES[c % 4]]
-        sumar(out, pasabajos(pad(frecs, COMPAS + 1.0), 1400 if t < t_arpegio else 2400), t, 0.22, -0.15)
+        corte = 1400 if t < t_arpegio else 2400  # dos capas con distinto desafinado, a izquierda y derecha
+        sumar(out, pasabajos(pad(frecs, COMPAS + 1.0, (-0.14, 0.02, 0.09)), corte), t, 0.16, -0.95)
+        sumar(out, pasabajos(pad(frecs, COMPAS + 1.0, (-0.08, -0.01, 0.13)), corte), t, 0.16, 0.95)
         if t_arpegio - 1e-6 <= t < L['total'] - COMPAS:
             orden = [0, 2, 3, 4, 3, 2, 1, 2]
             for k in range(16):  # semicorcheas
                 f = frecs[orden[k % 8]] * (2 if k % 8 in (3, 4) else 1) * 2
-                sumar(out, pulsado(f, 0.4, 0.8), t + k * PULSO / 4, 0.07 if k % 4 else 0.1, 0.35 if k % 2 else -0.35)
+                sumar(out, pulsado(f, 0.4, 0.8), t + k * PULSO / 4, 0.07 if k % 4 else 0.1, 0.8 if k % 2 else -0.8)
         raiz = frecs[0] / 2 if frecs[0] > 90 else frecs[0]
         if t >= t_arpegio - 1e-6:
             for k in range(8):  # corcheas de bajo
                 sumar(out, bajo(raiz, PULSO / 2 * 0.95), t + k * PULSO / 2, 0.34 if k % 2 == 0 else 0.2)
         else:
             sumar(out, bajo(raiz, COMPAS), t, 0.25)
-        if t_ritmo - 1e-6 <= t < t_final:
+        if t_ritmo - 1e-6 <= t < L['total'] - COMPAS:  # el ritmo sigue en el final: sin él la cola suena hueca
             for k in range(4):
                 if k in (0, 2):
                     sumar(out, bombo(), t + k * PULSO, 0.5)
-                sumar(out, charles(c * 8 + k), t + k * PULSO + PULSO / 2, 0.06, 0.25)
+                sumar(out, charles(c * 8 + k), t + k * PULSO + PULSO / 2, 0.06, 0.5 if k % 2 else -0.5)
     # subidas antes de la portada y del final; golpe y campanas al terminar
     sumar(out, barrido(1.2, True, 3), t_arpegio - 1.2, 0.16)
     sumar(out, barrido(2.4, True, 4), t_final - 2.4, 0.2)
     sumar(out, bombo(), t_final, 0.7)
     for k, f in enumerate(['A4', 'C5', 'E5', 'A5']):
-        sumar(out, campana(nota(f)), t_final + 0.15 + k * PULSO / 2, 0.09, -0.3 + 0.2 * k)
+        sumar(out, campana(nota(f)), t_final + 0.15 + k * PULSO / 2, 0.09, -0.6 + 0.4 * k)
     sumar(out, pasabajos(pad([nota(x) for x in ACORDES[0]], 4.0), 1800), L['total'] - 0.2, 0.18)
     return out
 
 
+SONIDOS = AQUI / 'sonidos'  # hechos con earshot (make_set), ver sonidos/manifest.json
+
+
+def real(nombre: str, largo: float | None = None) -> tuple[np.ndarray, float]:
+    """Un sonido de sonidos/ en mono, normalizado a pico 1, y el instante de su pico (s)."""
+    x, sr = sf.read(str(SONIDOS / f'{nombre}.wav'), always_2d=True)
+    assert sr == SR, nombre
+    x = x.mean(axis=1)
+    if largo:
+        n = int(largo * SR)
+        x = x[:n].copy()
+        r = min(len(x), int(0.015 * SR))
+        x[-r:] *= np.linspace(1, 0, r)
+    m = np.max(np.abs(x)) or 1
+    return x / m, float(np.argmax(np.abs(x)) / SR)
+
+
 def efectos(L: dict) -> np.ndarray:
-    out = np.zeros((int((L['total'] + 1) * SR), 2))
-    for e in L['escenas'][1:]:
-        sumar(out, barrido(0.5, False, int(e['s'] * 10)), e['s'] - 0.12, 0.28)
-    for t, f in L['pops']:
-        sumar(out, pop(f), t, 0.22)
+    out = np.zeros((int((L['total'] + 6) * SR), 2))
+    for k, e in enumerate(L['escenas'][1:]):  # whoosh con el pico en el corte y golpe seco encima
+        w, pico = real(f'whoosh_{2 + k % 2}')
+        sumar(out, w, e['s'] - pico, 0.42, -0.4 if k % 2 else 0.4)
+        if e['id'] != 'final':
+            g, pg = real(f'golpe_{1 + k % 2}')
+            sumar(out, g, e['s'] - pg, 0.55)
+    w, pico = real('whoosh_1')  # entrada del gancho
+    sumar(out, w, 0.05, 0.3, -0.3)
+    for t in (0.2, L['palabras'][8][0]['s'] - 0.19):  # primer fotograma y ventana del modo Ordenador
+        g, pg = real('golpe_1')
+        sumar(out, g, t - pg, 0.55)
+    for k, (t, _f) in enumerate(L['pops']):
+        p, pp = real(f'pop_{1 + k % 4}')
+        sumar(out, p, t - pp, 0.5, (-0.25, 0.25)[k % 2])
     for k, t in enumerate(L['teclas']):
-        sumar(out, tecla(k), t, 0.5, 0.2)
+        x, px = real(f'tecla_{1 + k % 6}', largo=0.09)
+        sumar(out, x, t - px, 0.28, 0.2)
+    return out
+
+
+def cierre(L: dict) -> np.ndarray:
+    """Cierre del logo en su propia pista, para que el final suene tan fuerte como el cuerpo."""
+    out = np.zeros((int((L['total'] + 6) * SR), 2))
+    t = L['escenas'][-1]['s']
+    c, pc = real('cierre')
+    sumar(out, c, t - pc, 1.0)
+    g, pg = real('golpe_2')
+    sumar(out, g, t - pg, 0.6)
+    for nombre, gan in (('slam', 0.9), ('impacto', 0.6)):  # capas con medios y brillo: los graves solos no suenan fuerte
+        x, px = real(nombre)
+        sumar(out, x, t - px, gan)
+    w, pw = real('whoosh_1')
+    sumar(out, w[::-1].copy(), t - (len(w) / SR - pw), 0.35)  # whoosh al revés que sube hasta el golpe
+    # remate tras la voz, dentro de los últimos 3 s de sonido (ahí mide earshot el momento final)
+    fin = max(L['palabras'][-1][-1]['e'] + 0.12, L['total'] - 2.2)
+    for nombre, gan in (('slam', 1.0), ('golpe_1', 0.7), ('cierre', 1.0)):
+        x, px = real(nombre)
+        sumar(out, x, fin - px, gan)
     return out
 
 
@@ -305,6 +343,7 @@ def main() -> None:
     (AQUI / 'audio').mkdir(exist_ok=True)
     guardar(musica(L), AQUI / 'audio/musica.wav')
     guardar(efectos(L), AQUI / 'audio/efectos.wav', 0.7)
+    guardar(cierre(L), AQUI / 'audio/cierre.wav', 0.9)
     (AQUI / 'linea.js').write_text('window.LINEA = ' + json.dumps(L, ensure_ascii=False) + ';\n', encoding='utf-8')
     print(f"total {L['total']:.1f} s · " + ' · '.join(f"{e['id']} {e['s']:.1f}+{e['d']:.1f}" for e in L['escenas']))
 

@@ -36,9 +36,12 @@ El vídeo no lleva narración: lo explican los textos en pantalla. La música y 
 | Narración | PouchVoice (Qwen3-TTS) con el guion de `narracion/guion.txt` | `narracion/l1.wav` … `l14.wav` |
 | Tiempos por palabra | PouchScribe (whisper.cpp) | `narracion/tr/*.json` |
 | Planos con movimiento | PouchCine: paralaje 2.5D sobre las capturas reales de `docs/figuras` y un plano de IA (LTX-Video) a partir de una imagen de SDXL | `planos/*.mp4` |
-| Música, efectos y línea de tiempo | `preparar.py` (síntesis por código, 104 BPM) | `audio/*.wav`, `linea.js` |
-| Montaje | PouchFrames (HTML a MP4): `con-voz.html` (16:9) y `reel.html` (9:16) | `salida/*.mp4` |
+| Efectos de sonido | earshot (`make_set` y `make`), en local y sin bibliotecas de terceros | `sonidos/*.wav` y `sonidos/manifest.json` |
+| Música, colocación de efectos y línea de tiempo | `preparar.py`: música sintetizada por código (104 BPM, estéreo) y cada efecto en su momento | `audio/*.wav`, `linea.js` |
+| Montaje y mezcla | PouchFrames (HTML a MP4) con PouchMix: `con-voz.html` (16:9) y `reel.html` (9:16) | `salida/*.mp4` |
 
 **Voz.** La narración usa un clon de la voz del creador de la cuenta de Instagram grafito.tech, hecho a partir de un fragmento de 13 s de uno de sus reels. El autor de este repositorio declaró tener el permiso del dueño de esa voz (2026-12-13) y el permiso queda anotado en el perfil de la voz. Si reutilizas este proyecto, no reutilices esa voz: borra `video/v2/narracion/` y genera la tuya con `VOZ=<tu voz> bash video/v2/generar.sh`.
+
+**Sonido.** Los barridos, golpes, teclas, toques y el cierre del logo son sonidos realistas hechos por earshot en el propio Mac, a partir de modelos aprendidos de grabaciones de dominio público: no son muestras de una biblioteca. `preparar.py` pone un barrido y un golpe en cada cambio de escena y remata el final con un golpe dentro de los últimos 3 s. PouchMix mezcla la voz, la música y los efectos a −14 LUFS con el pico real por debajo de −1 dBTP, y baja la música solo en la banda de la voz cuando se habla. La revisión de earshot frente a vídeos de lanzamiento profesionales da 20 de 21 métricas dentro de rango, sin problemas graves. La única fuera es la anchura estéreo, porque la voz va centrada.
 
 **Imágenes.** Las interfaces son capturas reales del plugin (`docs/figuras`). La memoria USB del inicio es una imagen generada con SDXL y animada con LTX-Video, ambos en local. Las cifras siguen saliendo del informe (apartado 4).
