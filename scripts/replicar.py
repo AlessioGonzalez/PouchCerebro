@@ -176,13 +176,13 @@ def documento(titulo: str, descripcion: str, h1: str, entrada: str, acciones: st
 <meta property="og:title" content="{html.escape(titulo)}">
 <meta property="og:description" content="{html.escape(descripcion)}">
 <meta property="og:image" content="https://alessiogonzalez.github.io/obsidian-portable-cerebro/Cerebro-og.jpg">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="web.css">
 <style>{CSS}</style>
 </head>
 <body>
 <a class="salta" href="#texto">Saltar al contenido</a>
-<header class="barra"><div class="caja"><a class="marca" href="./"><img src="Cerebro-icono.png" width="30" height="30" alt="">Obsidian portable</a><a href="./#video">Vídeo</a><a href="replicar.html"{aqui('replicar.html')}>Guía</a><a href="informe.html"{aqui('informe.html')}>Informe</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">GitHub</a></div></header>
+<header class="barra"><div class="caja"><a class="marca" href="./"><img src="logo.svg" width="48" height="48" alt="">Obsidian portable</a><a href="./#video">Vídeo</a><a href="replicar.html"{aqui('replicar.html')}>Guía</a><a href="informe.html"{aqui('informe.html')}>Informe</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">GitHub</a></div></header>
 <div class="portadilla"><div class="caja"><h1>{h1}</h1>{entrada}<div class="acciones">{acciones}</div></div></div>
 <div class="lectura">
 <details class="indice" open><summary>Índice</summary><ol>{indice}</ol></details>

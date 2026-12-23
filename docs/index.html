@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Obsidian portable + Cerebro: tus notas en un USB</title>
-<meta name="description" content="Abre Obsidian desde un USB sin instalar nada. Dentro va Cerebro, un panel que dibuja tus notas como un universo 3D. Gratis y de código abierto. Funciona en Linux, Windows y macOS.">
+<meta name="description" content="Abre Obsidian desde un USB sin instalar nada y mira tus notas como un universo 3D. Gratis y de código abierto, para Linux, Windows y macOS.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Un USB dibujado con partículas de colores">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="preload" href="fuentes/NationalPark-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="web.css">
 <link rel="stylesheet" href="inicio.css">
@@ -25,7 +25,7 @@
 <body>
 <a class="salta" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="caja">
-<a class="marca" href="#contenido"><img src="Cerebro-icono.png" width="30" height="30" alt="">Obsidian portable</a>
+<a class="marca" href="#contenido"><img src="logo.svg" width="48" height="48" alt="">Obsidian portable</a>
 <a href="#video">Vídeo</a><a href="#usb">El USB</a><a href="#cerebro">Cerebro</a><a href="#montar">Montarlo</a><a href="informe.html">Informe</a>
 </div></header>
 
@@ -98,11 +98,11 @@
 <p class="entrada">Es un plugin de Obsidian sin dependencias. Estas son capturas reales, con los datos personales tapados.</p>
 <div class="vistas" data-pestanas>
 <div class="pestanas" role="tablist" aria-label="Secciones de Cerebro" hidden></div>
-<figure class="panel" data-nombre="Universo"><img src="figuras/obsidian-universo.webp" width="1600" height="863" loading="lazy" alt="Universo de Cerebro con forma de átomo: anillos de partículas verdes, amarillas y azules"><figcaption>Cada nota es un punto y cada enlace, una línea. Las partículas toman el color de la carpeta. Un clic en un punto abre la nota.</figcaption></figure>
-<figure class="panel" data-nombre="Ordenador"><img src="figuras/obsidian-ordenador.webp" width="1600" height="863" loading="lazy" alt="Modo Ordenador: una galaxia espiral con un color por carpeta"><figcaption>El mismo universo con los archivos de tu carpeta personal. Solo lee nombres y carpetas, y olvida la lista al cerrar Obsidian.</figcaption></figure>
-<figure class="panel" data-nombre="Inicio"><img src="figuras/obsidian-inicio.webp" width="1600" height="863" loading="lazy" alt="Inicio de Cerebro con contadores, notas recientes y carpetas"><figcaption>Contadores, notas recientes, tareas pendientes y carpetas.</figcaption></figure>
-<figure class="panel" data-nombre="Diario"><img src="figuras/obsidian-diario.webp" width="1600" height="863" loading="lazy" alt="Diario: una escala de ánimo y listas de emociones e influencias"><figcaption>Apuntas cómo ha ido el día y se guarda en la nota de esa fecha, en Markdown.</figcaption></figure>
-<figure class="panel" data-nombre="Asistente"><img src="figuras/obsidian-ia.webp" width="1600" height="863" loading="lazy" alt="Asistente: una esfera de partículas con accesos alrededor y un campo para preguntar"><figcaption>Reconoce lo que pides y busca en tus notas. No se conecta a ningún modelo de IA.</figcaption></figure>
+<figure class="panel" data-nombre="Universo"><picture><source media="(max-width:700px)" srcset="figuras/movil-universo.webp" width="760" height="720"><img src="figuras/obsidian-universo.webp" width="1600" height="863" loading="lazy" alt="Universo de Cerebro con forma de átomo: anillos de partículas verdes, amarillas y azules"></picture><figcaption>Cada nota es un punto y cada enlace, una línea. Las partículas toman el color de la carpeta. Un clic en un punto abre la nota.</figcaption></figure>
+<figure class="panel" data-nombre="Ordenador"><picture><source media="(max-width:700px)" srcset="figuras/movil-ordenador.webp" width="760" height="567"><img src="figuras/obsidian-ordenador.webp" width="1600" height="863" loading="lazy" alt="Modo Ordenador: una galaxia espiral con un color por carpeta"></picture><figcaption>El mismo universo con los archivos de tu carpeta personal. Solo lee nombres y carpetas, y olvida la lista al cerrar Obsidian.</figcaption></figure>
+<figure class="panel" data-nombre="Inicio"><picture><source media="(max-width:700px)" srcset="figuras/movil-inicio.webp" width="760" height="526"><img src="figuras/obsidian-inicio.webp" width="1600" height="863" loading="lazy" alt="Inicio de Cerebro con contadores, notas recientes y carpetas"></picture><figcaption>Contadores, notas recientes, tareas pendientes y carpetas.</figcaption></figure>
+<figure class="panel" data-nombre="Diario"><picture><source media="(max-width:700px)" srcset="figuras/movil-diario.webp" width="760" height="641"><img src="figuras/obsidian-diario.webp" width="1600" height="863" loading="lazy" alt="Diario: una escala de ánimo y listas de emociones e influencias"></picture><figcaption>Apuntas cómo ha ido el día y se guarda en la nota de esa fecha, en Markdown.</figcaption></figure>
+<figure class="panel" data-nombre="Asistente"><picture><source media="(max-width:700px)" srcset="figuras/movil-ia.webp" width="760" height="416"><img src="figuras/obsidian-ia.webp" width="1600" height="863" loading="lazy" alt="Asistente: una esfera de partículas con accesos alrededor y un campo para preguntar"></picture><figcaption>Reconoce lo que pides y busca en tus notas. No se conecta a ningún modelo de IA.</figcaption></figure>
 </div>
 <div class="medidas">
 <div class="medida"><div class="puntos" data-puntos="21.559"></div><p>archivos recorridos en modo Ordenador, en 71 ms como mucho con la caché caliente. La primera vez tardó 289 ms.</p></div>
@@ -156,7 +156,7 @@
 </div></section>
 </main>
 
-<footer><div class="caja"><span>Hecho por Alessio Gonzalez. Licencia MIT.</span><nav aria-label="Pie"><a href="replicar.html">Guía</a><a href="informe.html">Informe técnico</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">Código en GitHub</a></nav></div></footer>
+<footer><div class="caja"><span>Hecho por Alessio Gonzalez. Licencia MIT.</span><nav aria-label="Pie"><a href="replicar.html">Guía</a><a href="informe.html">Informe técnico</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">Código en GitHub</a><a href="https://alessiogonzalez.github.io/PouchKit/">PouchKit</a><a href="https://alessiogonzalez.github.io/PouchBrisa/">PouchBrisa</a><a href="https://alessiogonzalez.github.io/pouchvoice/">PouchVoice</a></nav></div></footer>
 <script src="formas.js"></script><script src="universo.js"></script><script src="inicio.js"></script>
 </body>
 </html>
