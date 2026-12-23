@@ -15,12 +15,40 @@
 .mandos p{display:flex;flex-wrap:wrap;gap:0 1.35rem;align-items:center;font-size:1rem;color:var(--sobre-gris)}
 .enlace{color:var(--cielo);text-decoration:underline;text-underline-offset:.2em}
 
+/* El scroll enchufa el USB, abre el portátil y acerca la cámara. Sin WebGL queda el texto. */
+.enchufe .caja{padding-block:4rem}
+.enchufe canvas{display:none}
+.enchufe[data-listo]{height:520vh}
+.enchufe[data-listo] .fija{position:sticky;top:0;height:100svh;overflow:hidden}
+.enchufe[data-listo] canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.enchufe[data-listo] .caja{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(2.5rem,7vh,5rem);max-width:none;pointer-events:none}
+.tiempos{list-style:none;margin:1.6rem 0 0;padding:0;font-size:clamp(1.3rem,2.1vw,1.9rem);line-height:1.25;color:#cdd8e3}
+.tiempos li+li{margin-top:.7rem}
+[data-listo] .tiempos{margin:0;display:grid}
+[data-listo] .tiempos li{grid-area:1/1;align-self:end;margin:0;max-width:22ch;opacity:0;translate:0 .8rem;transition:opacity .35s,translate .35s}
+[data-listo] .tiempos li.ya{opacity:1;translate:0 0;color:#fff}
+/* El mismo USB cruza de la portada a esta sección: lienzo fijo y el texto siempre por encima. */
+.enchufe[data-listo].viaja canvas{position:fixed;height:100svh;pointer-events:none}
+.barra,.hero-texto,.mandos{position:relative;z-index:2}
+.hero-texto,.mandos{text-shadow:0 0 18px #000,0 0 6px #000}.hero-texto .boton{text-shadow:none}
+[data-listo] h2{text-shadow:0 0 24px #000,0 0 8px #000}
+[data-listo] .fija::after{content:'';position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(#0000,#000e 48%,#000);opacity:var(--velo,0);pointer-events:none}
+[data-listo] .fija>.caja{z-index:1}
+/* Velo tras el texto cuando el universo lo envuelve todo */
+[data-listo] .tiempos{position:relative;isolation:isolate;max-width:22ch;min-height:2.6em;text-shadow:0 0 12px #000}
+[data-listo] .tiempos::before{content:'';position:absolute;z-index:-1;inset:-3rem -6rem -5rem -2rem;background:radial-gradient(closest-side,#000 30%,#0000);opacity:var(--velo,0)}
+.momentos{position:absolute;right:var(--margen);bottom:clamp(2.5rem,7vh,5rem);display:flex;gap:0 1.4rem;pointer-events:auto}
+.momentos::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--cielo) calc(var(--avance,0)*100%),#ffffff26 0)}
+.momentos button{font:inherit;font-size:1rem;color:var(--sobre-gris);background:none;border:0;padding:.3rem 0;min-width:2.75rem;min-height:2.75rem;cursor:pointer;text-shadow:0 0 8px #000,0 0 4px #000}
+.momentos button:hover,.momentos [aria-current=step]{color:#fff}
 section:not(.hero)>.caja{padding-block:clamp(4.5rem,9vw,8rem)}
 h2{font-size:clamp(2.1rem,4.6vw,3.9rem);max-width:20ch}
 .entrada{font-size:1.25rem;max-width:56ch;margin-top:1.2rem;color:var(--gris)}
 .negro .entrada,.negro .nota{color:var(--sobre-gris)}
 .nota{color:var(--gris);max-width:68ch;margin-top:1.8rem}
-.video video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:.45rem}
+.video{background:#000 radial-gradient(70% 55% at 50% 0,#0b1b38,#0000 70%);color:var(--sobre)}
+.video a{color:var(--cielo)}.video :focus-visible{outline-color:var(--cielo)}.video h2{text-align:center;margin-inline:auto}
+.video video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:.6rem;box-shadow:0 0 0 1px #ffffff1f,0 3rem 6rem -2rem #0a4bc466}
 .marco{position:relative;margin-top:2.2rem}
 .ver{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(4rem,8vw,6.5rem);aspect-ratio:1;border:0;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--azul);color:#fff;cursor:pointer}
 .ver svg{width:44%}.ver:hover{transform:translate(-50%,-50%) scale(1.06)}
@@ -49,6 +77,7 @@ summary{cursor:pointer}
 .vistas img{display:block;width:100%;border-radius:.45rem;background:#0a0a0a}
 .vistas figcaption{margin-top:1.1rem;max-width:62ch;font-size:1.15rem;color:#d3dde7}
 .medidas{display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem;margin-top:5rem}
+.puntos{font-weight:700;font-size:clamp(3rem,7vw,5.6rem);line-height:1}
 .puntos svg{display:block;height:clamp(3.2rem,7.2vw,6rem);width:auto;max-width:100%}
 .medida p{margin-top:1.2rem;max-width:40ch;color:#d3dde7}
 .regla{height:.6rem;background:#222c36;margin-top:1.1rem;max-width:26rem}.regla i{display:block;height:100%;width:22.75%;background:var(--cielo)}
@@ -100,3 +129,7 @@ th[scope=row],td{border:0;padding:.15rem 0}th[scope=row]{font-size:1.2rem}
 td::before{content:attr(data-l) ': ';color:var(--gris)}
 .arbol{font-size:.86rem;padding:1.2rem}
 }
+@media (max-width:860px){.enchufe[data-listo]{height:440vh}.pestanas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pestanas button{flex:none;margin-bottom:0}}
+@media (max-width:860px){[data-listo] .caja .tiempos{margin-bottom:3.6rem}.momentos{left:var(--margen);justify-content:space-between;bottom:1.2rem}}
+@media (max-width:700px){.video .ver{top:78%;width:3.4rem}}
+@media (prefers-reduced-motion:reduce){[data-listo] .fija::after{display:none}.enchufe[data-listo],.enchufe[data-listo] .fija{height:auto;position:relative}.enchufe[data-listo] canvas{position:relative;height:60vh}.enchufe[data-listo] .caja{height:auto}[data-listo] .tiempos{display:block}[data-listo] h2{opacity:1!important}[data-listo] .tiempos::before{display:none}[data-listo] .tiempos li{opacity:1;translate:none;margin-top:.7rem;max-width:none}}
