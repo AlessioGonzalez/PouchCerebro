@@ -12,3 +12,4 @@ data.json
 Thumbs.db
 # Generado por video/generar.sh
 build/
+__pycache__/

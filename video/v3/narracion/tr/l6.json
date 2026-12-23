@@ -1,0 +1,151 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.29,
+   "end": 3.57,
+   "text": "Y en modo ordenador, lo que ves son los archivos de tu carpeta personal.",
+   "words": [
+    {
+     "word": "Y",
+     "start": 0.29,
+     "end": 0.31,
+     "score": 0.846
+    },
+    {
+     "word": "en",
+     "start": 0.31,
+     "end": 0.41,
+     "score": 0.97
+    },
+    {
+     "word": "modo",
+     "start": 0.41,
+     "end": 0.61,
+     "score": 0.946
+    },
+    {
+     "word": "ordenador,",
+     "start": 0.61,
+     "end": 1.16,
+     "score": 0.867
+    },
+    {
+     "word": "lo",
+     "start": 1.16,
+     "end": 1.36,
+     "score": 0.982
+    },
+    {
+     "word": "que",
+     "start": 1.36,
+     "end": 1.46,
+     "score": 0.999
+    },
+    {
+     "word": "ves",
+     "start": 1.46,
+     "end": 1.64,
+     "score": 0.994
+    },
+    {
+     "word": "son",
+     "start": 1.64,
+     "end": 1.89,
+     "score": 0.992
+    },
+    {
+     "word": "los",
+     "start": 1.89,
+     "end": 2.0,
+     "score": 0.996
+    },
+    {
+     "word": "archivos",
+     "start": 2.0,
+     "end": 2.55,
+     "score": 0.997
+    },
+    {
+     "word": "de",
+     "start": 2.55,
+     "end": 2.65,
+     "score": 0.978
+    },
+    {
+     "word": "tu",
+     "start": 2.65,
+     "end": 2.75,
+     "score": 0.997
+    },
+    {
+     "word": "carpeta",
+     "start": 2.75,
+     "end": 3.2,
+     "score": 0.994
+    },
+    {
+     "word": "personal.",
+     "start": 3.2,
+     "end": 3.57,
+     "score": 0.956
+    }
+   ]
+  },
+  {
+   "start": 3.99,
+   "end": 6.28,
+   "text": "Solo lee nombres y carpetas, nunca el contenido.",
+   "words": [
+    {
+     "word": "Solo",
+     "start": 3.99,
+     "end": 3.99,
+     "score": 0.94
+    },
+    {
+     "word": "lee",
+     "start": 3.99,
+     "end": 4.02,
+     "score": 0.998
+    },
+    {
+     "word": "nombres",
+     "start": 4.02,
+     "end": 4.42,
+     "score": 0.999
+    },
+    {
+     "word": "y",
+     "start": 4.42,
+     "end": 4.48,
+     "score": 1.0
+    },
+    {
+     "word": "carpetas,",
+     "start": 4.48,
+     "end": 5.1,
+     "score": 0.983
+    },
+    {
+     "word": "nunca",
+     "start": 5.1,
+     "end": 5.38,
+     "score": 0.997
+    },
+    {
+     "word": "el",
+     "start": 5.38,
+     "end": 5.63,
+     "score": 1.0
+    },
+    {
+     "word": "contenido.",
+     "start": 5.63,
+     "end": 6.28,
+     "score": 0.999
+    }
+   ]
+  }
+ ]
+}

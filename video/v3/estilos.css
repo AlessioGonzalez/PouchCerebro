@@ -1,0 +1,32 @@
+@font-face{font-family:'National Park';src:url(../../docs/fuentes/NationalPark-Regular.ttf);font-weight:400}
+@font-face{font-family:'National Park';src:url(../../docs/fuentes/NationalPark-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}
+body{background:#000}
+#raiz{position:relative;overflow:hidden;background:#000;color:#f3f7fb;font-family:'National Park',sans-serif}
+.web{width:1920px;height:1080px}.reel{width:1080px;height:1920px}
+#raiz>canvas,.capa{position:absolute;inset:0;width:100%;height:100%}
+.capa{opacity:0}
+.lab{position:absolute;white-space:nowrap;font-size:34px;line-height:1.15}
+.lab b{display:block;font-size:54px;letter-spacing:-.01em}
+.lab span{color:#a9b6c4}
+.lab.ok span{color:#7ff0a8}
+.sub{position:absolute;left:0;right:0;text-align:center;font-weight:700;font-size:60px;letter-spacing:-.005em;line-height:1.15;text-shadow:0 2px 18px #000,0 0 4px #000}
+.web .sub{bottom:74px}.reel .sub{top:1425px;font-size:64px;padding:0 90px}
+.sub i{font-style:normal;display:inline-block;margin:0 .13em;color:#fff}
+.sub i.ya{color:#fff}.sub i.es{color:#ffc83d}.sub i.no{color:#8d99a6}
+.cifra{position:absolute}.cifra small{display:block;font-size:40px;color:#c6d1dc;margin-top:22px}
+.cifra svg{display:block}
+#lista{list-style:none;padding:0;position:absolute;font-weight:700}
+.web #lista{left:150px;top:112px;font-size:50px;line-height:62px}
+.reel #lista{left:80px;right:80px;top:210px;font-size:46px;line-height:66px;display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:34px}
+#lista li{color:#5c6874}#lista li.on{color:#fff}
+.cap{position:absolute;overflow:hidden;border-radius:14px;background:#0a0b0c;outline:1.5px solid #3a444f;box-shadow:0 40px 120px #000}
+.cap img{display:block;width:100%}
+.pie{position:absolute;font-size:36px;color:#dbe4ec;white-space:nowrap}
+.term{position:absolute;background:#0a0e13;outline:1.5px solid #33404d;border-radius:14px;padding:38px 42px;font:30px/1.62 'SF Mono',Menlo,monospace;color:#dfe7ee;white-space:pre}
+.term .m{color:#8b98a5}.term .v{color:#7ff0a8}
+#titulo{text-align:center}
+#titulo h1{font-size:118px;line-height:1;letter-spacing:-.02em;position:absolute;left:0;right:0}
+#titulo p{font-size:42px;color:#c6d1dc;position:absolute;left:0;right:0}
+.web #titulo h1{top:640px}.web #titulo p{top:782px}
+.reel #titulo h1{top:960px;font-size:112px}.reel #titulo p{top:1215px;font-size:42px}

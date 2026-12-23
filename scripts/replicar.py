@@ -122,119 +122,91 @@ def convertir(md: str) -> tuple[str, str, str, list[tuple[int, str, str]]]:
     return titulo, meta, '\n'.join(cuerpo), toc
 
 
+# El aspecto en pantalla está en docs/web.css, común a toda la web. Aquí solo queda el del papel.
 CSS = """
-:root{--bg:#f7f6f2;--card:#fff;--ink:#1a1d21;--mute:#565f6b;--line:#e3e0d8;--soft:#efede7;--acc:#2f6f73;--warn:#C2410C;
---sans:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Iowan Old Style','Palatino Linotype',Charter,'Book Antiqua',Georgia,serif;--mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,Consolas,monospace}
-@media screen and (prefers-color-scheme:dark){:root{--bg:#0e1013;--card:#15181c;--ink:#e6e8eb;--mute:#9aa3ad;--line:#262a30;--soft:#1b1f24;--acc:#6fc2c6;--warn:#EA7620}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:1.5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--acc);text-underline-offset:.18em;overflow-wrap:anywhere}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:1rem;top:-4rem;background:#fff;color:#000;padding:.6rem 1rem;border-radius:8px;z-index:9;font-weight:600}
-.skip:focus{top:1rem}
-.top{background:radial-gradient(120% 90% at 50% 0%,#1a2228 0%,#08090b 65%);color:#f2f4f6;padding:1.1rem 1.25rem 4rem}
-.top :focus-visible{outline-color:#8fd3d6}
-.bar{max-width:72rem;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.bar a.home{color:#c3cad1;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.bar a.home:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.6rem 1.1rem;border-radius:11px;background:#6fc2c6;color:#06191a;font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
-.btn:hover{background:#8fd3d6;transform:translateY(-2px)}
-.cover{max-width:52rem;margin:3.5rem auto 0;text-align:center}
-.cover h1{font:700 clamp(2.4rem,7vw,4.6rem)/1.05 var(--serif);letter-spacing:-.03em;margin:0;text-wrap:balance}
-.cover h1 em{display:block;font-style:normal;color:#8fd3d6}
-.cover p{color:#c3cad1;font-size:1.08rem;max-width:42rem;margin:1.3rem auto 0;text-wrap:pretty}
-.layout{max-width:72rem;margin:0 auto;padding:3rem 1.25rem 5rem;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:3.5rem}
-@media (max-width:900px){.layout{grid-template-columns:1fr;gap:1.5rem}}
-nav.toc{position:sticky;top:1.5rem;align-self:start;font-size:.9rem;max-height:calc(100vh - 3rem);overflow:auto}
-nav.toc b{display:block;font:600 .9rem var(--sans);color:var(--mute);margin-bottom:.6rem}
-nav.toc ol{list-style:none;margin:0;padding:0}
-nav.toc li a{display:block;padding:.28rem 0 .28rem .7rem;border-left:2px solid var(--line);color:var(--mute);text-decoration:none}
-nav.toc li a:hover{color:var(--ink);border-color:var(--acc)}
-nav.toc li.n3 a{padding-left:1.5rem;font-size:.84rem}
-@media (max-width:900px){nav.toc{position:static;max-height:none}}
-main{min-width:0;max-width:48rem}
-h2{font:700 clamp(1.8rem,4vw,2.4rem)/1.15 var(--serif);letter-spacing:-.02em;margin:3.2rem 0 1rem;text-wrap:balance}
-section:first-child h2{margin-top:0}
-h3{font:700 1.3rem/1.25 var(--serif);margin:2.2rem 0 .7rem}
-h3.ap span{font:500 .8rem var(--sans);color:var(--mute);margin-left:.4rem}
-p,li{text-wrap:pretty}
-p{margin:0 0 1rem}
-ul,ol{margin:0 0 1rem;padding-left:1.3rem}
-li{margin:.3rem 0}
-code{font-family:var(--mono);font-size:.86em;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:.05em .3em;overflow-wrap:anywhere}
-pre,code{font-variant-ligatures:none;font-feature-settings:'liga' 0,'calt' 0}
-pre{background:#101317;color:#e4e7eb;border-radius:12px;padding:1rem 1.1rem;overflow:auto;margin:0 0 1.2rem;font:.82rem/1.55 var(--mono);tab-size:4}
-pre code{background:none;border:0;padding:0;font-size:inherit;color:inherit;overflow-wrap:normal}
-pre.fuente{font-size:.74rem;line-height:1.5;max-height:40rem}
-.tw{overflow-x:auto;margin:0 0 1.3rem}
-table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--card)}
-th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
-th{font-weight:600;background:var(--soft)}
-aside.aviso{border:1px solid var(--warn);border-left-width:4px;background:var(--card);border-radius:10px;padding:.9rem 1.1rem;margin:0 0 1.3rem}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:.88rem;padding:2rem 1.25rem 3rem;text-align:center}
-.print-only{display:none}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
 @page{size:A4;margin:16mm 15mm 18mm}
 @media print{
- body{font-size:10.5pt;line-height:1.5;background:#fff;color:#1a1d21}
- .bar,.skip,footer{display:none}
- .top{background:#fff;color:#1a1d21;padding:0;min-height:245mm;display:flex;flex-direction:column;justify-content:center;break-after:page}
- .cover{margin:0 auto}
- .cover h1{font-size:38pt}.cover h1 em{color:#2f6f73}
- .cover p{color:#3a4350;font-size:12pt}
- .print-only{display:block}
- .layout{display:block;padding:0;max-width:none}
- nav.toc{position:static;max-height:none;overflow:visible;break-after:page;font-size:10.5pt}
- nav.toc b{font-size:18pt;font-family:var(--serif);color:#1a1d21;margin-bottom:1rem}
- nav.toc li a{border:0;padding:.12rem 0;color:#1a1d21}
- nav.toc li.n3 a{padding-left:1.2rem;color:#565f6b}
- main{max-width:none}
- section{break-before:page}
- h2{margin-top:0;font-size:20pt}
- h3{font-size:13pt;break-after:avoid}
- pre{background:#f3f2ee;color:#1a1d21;border:1px solid #e3e0d8;white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.2pt}
- pre.fuente{font-size:6.6pt;line-height:1.4;max-height:none;overflow:visible}
- table{font-size:9pt}
- tr,aside.aviso{break-inside:avoid}
- a{color:#1a1d21;text-decoration:none}
- code{background:#f3f2ee;border-color:#e3e0d8}
+ body{font-size:10.5pt;line-height:1.5;background:#fff;color:#0d141c}
+ .barra,.salta,footer,.acciones,.copiar{display:none!important}
+ .portadilla{background:#fff;color:#0d141c;min-height:245mm;display:flex;flex-direction:column;justify-content:center;break-after:page}
+ .portadilla .caja{padding:0;margin:0}
+ .portadilla h1{font-size:44pt}
+ .portadilla p{color:#4a5663;font-size:12pt}
+ .solo-papel{display:block}
+ .lectura{display:block;padding:0;max-width:none}
+ .indice{position:static;max-height:none;overflow:visible;break-after:page;font-size:10.5pt}
+ .indice summary{font-size:20pt;list-style:none}
+ .indice a{padding:.12rem 0;color:#0d141c!important;font-weight:400!important}
+ .lectura section{break-before:page}
+ .lectura h2{margin-top:0;font-size:22pt}
+ .lectura h3{font-size:13pt;break-after:avoid}
+ .lectura pre{background:#eef1f4;color:#0d141c;white-space:pre-wrap;overflow-wrap:anywhere;font-size:8.2pt;padding:1rem}
+ .lectura pre:has(.copiar){padding-top:1rem}
+ .lectura pre.fuente{font-size:6.6pt;line-height:1.4;max-height:none;overflow:visible}
+ .lectura main code{background:#eef1f4}
+ .aviso{background:#eef1f4}
+ .tw table{font-size:9pt}
+ tr,.aviso{break-inside:avoid}
+ a{color:#0d141c;text-decoration:none}
 }
 """
 
+LECTURA_JS = """
+document.querySelectorAll('.lectura pre').forEach(p=>{const b=document.createElement('button');b.className='copiar';b.type='button';b.textContent='Copiar';
+b.onclick=()=>navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Copiado'},()=>{b.textContent='No se pudo copiar'}).finally(()=>setTimeout(()=>b.textContent='Copiar',1600));p.prepend(b)});
+const ind=document.querySelector('.indice'),mq=matchMedia('screen and (max-width:960px)'),ab=()=>{ind.open=!mq.matches};ab();mq.addEventListener('change',ab);
+const en=[...ind.querySelectorAll('a')],hs=en.map(a=>document.getElementById(decodeURIComponent(a.hash.slice(1))));let ac;
+const sigue=()=>{let k=0;hs.forEach((h,i)=>{if(h&&h.getBoundingClientRect().top<innerHeight*.3)k=i});if(k===ac)return;ac=k;en.forEach((a,i)=>a.classList.toggle('on',i===k))};
+addEventListener('scroll',sigue,{passive:true});sigue();
+"""
 
-def pagina(titulo: str, meta: str, cuerpo: str, toc: list[tuple[int, str, str]]) -> str:
-    indice = ''.join(f'<li class="n{n}"><a href="#h-{i}">{t}</a></li>' for n, i, t in toc)
-    cabeza, _, resto = titulo.partition(' desde ')
-    h1 = f'{html.escape(cabeza)}<em>desde {html.escape(resto)}</em>' if resto else html.escape(titulo)
+
+def documento(titulo: str, descripcion: str, h1: str, entrada: str, acciones: str, indice: str, cuerpo: str, actual: str) -> str:
+    """Plantilla de las páginas de lectura: la guía y el informe."""
+    aqui = lambda f: ' aria-current="page"' if f == actual else ''
     return f'''<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(titulo)} · Guía paso a paso</title>
-<meta name="description" content="Guía para montar Obsidian portable + Cerebro en tu propio USB: requisitos, sumas SHA-256, lanzadores pieza a pieza, el plugin, pruebas, problemas frecuentes y el código de los lanzadores.">
-<meta name="color-scheme" content="light dark">
+<title>{html.escape(titulo)}</title>
+<meta name="description" content="{html.escape(descripcion)}">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/{actual}">
+<meta property="og:title" content="{html.escape(titulo)}">
+<meta property="og:description" content="{html.escape(descripcion)}">
+<meta property="og:image" content="https://alessiogonzalez.github.io/obsidian-portable-cerebro/Cerebro-og.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="web.css">
 <style>{CSS}</style>
 </head>
 <body>
-<a class="skip" href="#guia">Saltar al contenido</a>
-<header class="top">
-<div class="bar"><a class="home" href="index.html">← Volver a la web</a><a class="btn" href="{salida_pdf.name}" download>Descargar en PDF</a></div>
-<div class="cover"><h1>{h1}</h1><p>{inline(meta)}</p>
-<p class="print-only">Web: https://alessiogonzalez.github.io/obsidian-portable-cerebro/ · Código: https://github.com/AlessioGonzalez/obsidian-portable-cerebro</p></div>
-</header>
-<div class="layout">
-<nav class="toc" aria-label="Índice"><b>Índice</b><ol>{indice}</ol></nav>
-<main id="guia">
+<a class="salta" href="#texto">Saltar al contenido</a>
+<header class="barra"><div class="caja"><a class="marca" href="./"><img src="Cerebro-icono.png" width="30" height="30" alt="">Obsidian portable</a><a href="./#video">Vídeo</a><a href="replicar.html"{aqui('replicar.html')}>Guía</a><a href="informe.html"{aqui('informe.html')}>Informe</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">GitHub</a></div></header>
+<div class="portadilla"><div class="caja"><h1>{h1}</h1>{entrada}<div class="acciones">{acciones}</div></div></div>
+<div class="lectura">
+<details class="indice" open><summary>Índice</summary><ol>{indice}</ol></details>
+<main id="texto">
 {cuerpo}
 </main>
 </div>
-<footer>Obsidian portable + Cerebro · Alessio Gonzalez · Licencia MIT · Generado desde docs/replicar.md con scripts/replicar.py</footer>
+<footer><div class="caja"><span>Hecho por Alessio Gonzalez. Licencia MIT.</span><nav aria-label="Pie"><a href="./">Inicio</a><a href="replicar.html">Guía</a><a href="informe.html">Informe técnico</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">Código en GitHub</a></nav></div></footer>
+<script>{LECTURA_JS}</script>
 </body>
 </html>
 '''
+
+
+def pagina(titulo: str, meta: str, cuerpo: str, toc: list[tuple[int, str, str]]) -> str:
+    indice = ''.join(f'<li class="n{n}"><a href="#h-{i}">{t}</a></li>' for n, i, t in toc)
+    entrada = (f'<p>{inline(meta)}</p><p class="solo-papel">Web: https://alessiogonzalez.github.io/obsidian-portable-cerebro/<br>'
+               'Código: https://github.com/AlessioGonzalez/obsidian-portable-cerebro</p>')
+    return documento(
+        titulo + ': guía paso a paso',
+        'Guía para montar Obsidian portable + Cerebro en tu propio USB: requisitos, sumas SHA-256, lanzadores pieza a pieza, '
+        'el plugin, pruebas, problemas frecuentes y el código de los lanzadores.',
+        html.escape(titulo), entrada,
+        f'<a class="boton" href="{salida_pdf.name}" download>Descargar en PDF</a>', indice, cuerpo, 'replicar.html')
 
 
 def pdf() -> None:
@@ -242,7 +214,7 @@ def pdf() -> None:
         from playwright.sync_api import sync_playwright
     except ImportError:
         sys.exit('Para el PDF hace falta Playwright. Usa: ~/.local/share/pouchframes/venv/bin/python -I scripts/replicar.py --pdf')
-    pie = ('<div style="font:8px ui-sans-serif,system-ui,sans-serif;color:#565f6b;width:100%;padding:0 15mm;'
+    pie = ('<div style="font:8px ui-sans-serif,system-ui,sans-serif;color:#4a5663;width:100%;padding:0 15mm;'
            'display:flex;justify-content:space-between"><span>Obsidian portable + Cerebro · Replicar desde cero</span>'
            '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
     with sync_playwright() as p:

@@ -1,0 +1,10 @@
+Esto es un USB. Dentro van todas tus notas.
+Lo enchufas, abres Obsidian y sigues escribiendo. Sin instalar nada.
+En Linux ya está probado. Los lanzadores de Windows y Mac están hechos, pero falta probarlos en equipos reales.
+Esto es Cerebro, el panel que va dentro. Cada nota es un punto de luz. Cada enlace, una línea.
+Dale otra forma. Tienes trece.
+Y en modo Ordenador, lo que ves son los archivos de tu carpeta personal. Solo lee nombres y carpetas, nunca el contenido.
+También hay un diario de ánimo, y un asistente que busca en tus notas sin usar ninguna API.
+Si trabajas con Claude Code, sigue tus reglas: guarda cada nota en su carpeta y la enlaza desde Inicio.
+Cierras, y la configuración vuelve al USB.
+Lo desenchufas y te lo llevas. Obsidian portable más Cerebro. Gratis y de código abierto.

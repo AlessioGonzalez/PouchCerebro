@@ -1,8 +1,30 @@
 # Vídeo explicativo
 
-`docs/Cerebro-video.mp4` (1920 × 1080, 30 fps, H.264 + AAC estéreo a 48 kHz, unos 56 s) se genera con `bash video/generar.sh` en un Mac con las herramientas de Xcode. El script compila `cerebrovideo.swift`, escribe el MP4 y el póster, y ejecuta `scripts/portada.py` para poner el reproductor en la cabecera de `docs/index.html`.
+El vídeo actual es la versión 3: `docs/Cerebro-video.mp4` (1920 × 1080) y `docs/Cerebro-reel.mp4` (1080 × 1920). Se genera con `bash video/v3/generar.sh`. Las versiones 1 y 2 se conservan más abajo como referencia.
 
-## Qué cuenta
+## Versión 3, una sola toma (`video/v3/`)
+
+No hay cortes. Las mismas 12.000 partículas son un USB, un portátil, el universo de notas, el árbol del vault y otra vez el USB. Las formas salen de `cerebro/main.js` mediante `scripts/formas.py`, así que el vídeo y la portada de la web dibujan lo mismo que el plugin.
+
+| Paso | Herramienta | Resultado |
+|---|---|---|
+| Narración | PouchVoice con `narracion/guion.txt` | `narracion/l1.wav` … `l10.wav` |
+| Tiempos por palabra | PouchScribe | `narracion/tr/*.json` |
+| Línea de tiempo, música, efectos y subtítulos | `preparar.py` | `linea.js`, `audio/*.wav`, `docs/Cerebro-video.vtt` |
+| Imagen y mezcla | PouchFrames y PouchMix, con `web.html` y `reel.html` | `salida/*.mp4` |
+| Copia para la web | ffmpeg: sin grano, BT.709, dos pasadas | `docs/*.mp4` |
+
+- **Imagen.** `escenas.js` dirige y `docs/universo.js` dibuja. El diario y el asistente son capturas reales del plugin, con los datos personales tapados. El vault del vídeo es de ejemplo, con las cifras del informe: 39 notas, 183 enlaces y 21.559 archivos.
+- **Música.** Sintetizada en `preparar.py`, sin muestras: si menor, 84 pulsos por minuto.
+- **Efectos.** Los WAV de `sonidos/` están hechos en local con earshot. Cada uno tiene su causa en pantalla.
+- **Voz.** Es la misma voz clonada de la versión 2 y se aplica la misma condición: no la reutilices. Borra `video/v3/narracion/*.wav` y `narracion/tr/` y genera la tuya con `VOZ=<tu voz> bash video/v3/generar.sh`.
+- **Tipografía.** National Park, licencia SIL OFL (`docs/fuentes/NationalPark-OFL.txt`).
+
+## Versión 1, sin narración
+
+El primer vídeo (1920 × 1080, 30 fps, H.264 + AAC estéreo a 48 kHz, unos 56 s) se generaba con `bash video/generar.sh` en un Mac con las herramientas de Xcode. El script compila `cerebrovideo.swift`, escribe el MP4 y el póster, y ejecuta `scripts/portada.py` para poner el reproductor en la cabecera de `docs/index.html`.
+
+### Qué cuenta
 
 1. Obsidian portable + Cerebro: tus notas, en un universo.
 2. Se abre desde un USB exFAT en Linux (probado), Windows y macOS (preparados).
@@ -15,7 +37,7 @@
 
 Las cifras salen del informe (apartado 4). Las carpetas, notas y tareas que se ven son de ejemplo, no de un vault real.
 
-## Origen de cada recurso
+### Origen de cada recurso
 
 | Recurso | Origen |
 |---|---|
@@ -29,7 +51,7 @@ El vídeo no lleva narración: lo explican los textos en pantalla. La música y 
 
 ## Versión 2, con narración (`video/v2/`)
 
-`docs/Cerebro-video-v2.mp4` (1920 × 1080, unos 80 s) y `docs/Cerebro-reel.mp4` (1080 × 1920, para Reels y TikTok) son una segunda versión con voz en off, subtítulos palabra a palabra y planos con movimiento de cámara. Se generan con `bash video/v2/generar.sh` en un Mac con las herramientas locales PouchVoice, PouchScribe, PouchCine y PouchFrames. Nada se envía a servicios en la nube.
+`docs/Cerebro-video-v2.mp4` (1920 × 1080, unos 80 s) y su versión vertical son una segunda versión con voz en off, subtítulos palabra a palabra y planos con movimiento de cámara. Se generan con `bash video/v2/generar.sh` en un Mac con las herramientas locales PouchVoice, PouchScribe, PouchCine y PouchFrames. Nada se envía a servicios en la nube.
 
 | Paso | Herramienta | Resultado |
 |---|---|---|
