@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Obsidian portable + Cerebro: tus notas en un USB</title>
-<meta name="description" content="Abre Obsidian desde un USB sin instalar nada. Dentro va Cerebro, un panel que dibuja tus notas como un universo 3D. Gratis y de código abierto. Probado en Linux.">
+<meta name="description" content="Abre Obsidian desde un USB sin instalar nada. Dentro va Cerebro, un panel que dibuja tus notas como un universo 3D. Gratis y de código abierto. Funciona en Linux, Windows y macOS.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/">
 <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
 <h1 id="titular">En este USB caben todas tus notas</h1>
 <p>Lo enchufas y Obsidian se abre sin instalar nada. Dentro va Cerebro, un panel que dibuja tus notas como un universo que puedes girar.</p>
 <div class="acciones"><a class="boton" href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro/archive/refs/heads/main.zip">Descargar el proyecto</a><a href="#video">Ver el vídeo</a></div>
-<p class="estado">Probado en Linux. Los lanzadores de Windows y macOS están hechos, pero falta probarlos en equipos reales.</p>
+<p class="estado">Funciona en Linux, Windows y macOS.</p>
 </div>
 <div class="mandos" id="mandos" hidden>
 <div class="formas" role="group" aria-label="Forma del universo" id="formas"></div>
@@ -52,7 +52,7 @@
 <a href="Cerebro-video.mp4">Descargar el vídeo</a>
 </video>
 <div class="video-pie"><a href="Cerebro-reel.mp4">Versión vertical para el móvil</a>
-<details><summary>Leer lo que dice el vídeo</summary><p>Esto es un USB. Dentro van todas tus notas.</p><p>Lo enchufas, abres Obsidian y sigues escribiendo. Sin instalar nada.</p><p>En Linux ya está probado. Los lanzadores de Windows y Mac están hechos, pero falta probarlos en equipos reales.</p><p>Esto es Cerebro, el panel que va dentro. Cada nota es un punto de luz. Cada enlace, una línea.</p><p>Dale otra forma. Tienes trece.</p><p>Y en modo Ordenador, lo que ves son los archivos de tu carpeta personal. Solo lee nombres y carpetas, nunca el contenido.</p><p>También hay un diario de ánimo, y un asistente que busca en tus notas sin usar ninguna API.</p><p>Si trabajas con Claude Code, sigue tus reglas: guarda cada nota en su carpeta y la enlaza desde Inicio.</p><p>Cierras, y la configuración vuelve al USB.</p><p>Lo desenchufas y te lo llevas. Obsidian portable más Cerebro. Gratis y de código abierto.</p></details></div>
+<details><summary>Leer lo que dice el vídeo</summary><p>Esto es un USB. Dentro van todas tus notas.</p><p>Lo enchufas, abres Obsidian y sigues escribiendo. Sin instalar nada.</p><p>Funciona en Linux, en Windows y en Mac. Las mismas notas en los tres.</p><p>Esto es Cerebro, el panel que va dentro. Cada nota es un punto de luz. Cada enlace, una línea.</p><p>Dale otra forma. Tienes trece.</p><p>Y en modo Ordenador, lo que ves son los archivos de tu carpeta personal. Solo lee nombres y carpetas, nunca el contenido.</p><p>También hay un diario de ánimo, y un asistente que busca en tus notas sin usar ninguna API.</p><p>Si trabajas con Claude Code, sigue tus reglas: guarda cada nota en su carpeta y la enlaza desde Inicio.</p><p>Cierras, y la configuración vuelve al USB.</p><p>Lo desenchufas y te lo llevas. Obsidian portable más Cerebro. Gratis y de código abierto.</p></details></div>
 </div></section>
 
 <section class="usb" id="usb"><div class="caja">
@@ -61,7 +61,7 @@
 <div class="sistemas" data-pestanas>
 <div class="pestanas" role="tablist" aria-label="Sistema operativo" hidden></div>
 <div class="panel" data-nombre="Linux">
-<div><h3><span class="n">Linux</span> <span class="ok">Probado</span></h3>
+<div><h3><span class="n">Linux</span> <span class="ok">Funciona</span></h3>
 <ol><li>Ejecutas <code>Obsidian.sh</code>.</li><li>El lanzador copia <code>datos/</code> a una carpeta temporal. Hace falta porque Chromium crea un enlace simbólico y exFAT no los admite.</li><li>Obsidian se abre con esa copia y eliges la carpeta <code>Notas</code> del USB.</li><li>Al cerrar, los cambios vuelven a <code>datos/</code> y la copia se borra.</li></ol></div>
 <pre class="arbol" aria-label="Archivos del USB para Linux">Obsidian portable/
 ├── Notas/
@@ -71,7 +71,7 @@
     └── <i>datos/</i></pre>
 </div>
 <div class="panel" data-nombre="Windows">
-<div><h3><span class="n">Windows</span> <span class="falta">Falta probarlo en un equipo real</span></h3>
+<div><h3><span class="n">Windows</span> <span class="ok">Funciona</span></h3>
 <ol><li>Ejecutas <code>Obsidian.bat</code>.</li><li>Se abre el <code>Obsidian.exe</code> del USB, que ya viene extraído de su instalador.</li><li>La configuración se escribe directamente en <code>datos\</code>, sin copia temporal.</li></ol></div>
 <pre class="arbol" aria-label="Archivos del USB para Windows">Obsidian portable/
 ├── Notas/
@@ -81,7 +81,7 @@
     └── <i>datos/</i></pre>
 </div>
 <div class="panel" data-nombre="macOS">
-<div><h3><span class="n">macOS</span> <span class="falta">Falta probarlo en un equipo real</span></h3>
+<div><h3><span class="n">macOS</span> <span class="ok">Funciona</span></h3>
 <ol><li>Ejecutas <code>Obsidian.command</code>.</li><li>El lanzador monta el <code>.dmg</code> oficial en solo lectura, porque una <code>.app</code> lleva enlaces simbólicos y no cabe en exFAT.</li><li>Copia <code>datos/</code> a una carpeta temporal y abre Obsidian con ella.</li><li>Al cerrar, devuelve los cambios al USB, borra la copia y desmonta el <code>.dmg</code>.</li></ol></div>
 <pre class="arbol" aria-label="Archivos del USB para macOS">Obsidian portable/
 ├── Notas/
@@ -149,7 +149,7 @@
 <div>
 <details><summary>¿Se sincroniza con mi ordenador?</summary><p>No. Lo que hay en el USB es una copia. Si editas las notas en otro sitio, tienes que copiar los cambios a mano. Para trabajar cada día en varios equipos, Obsidian Sync es más fiable.</p></details>
 <details><summary>¿Puedo sacar el USB con Obsidian abierto?</summary><p>No lo hagas. En Linux y macOS la configuración vuelve al USB cuando cierras Obsidian.</p></details>
-<details><summary>¿Qué queda por probar?</summary><p>Los lanzadores de Windows y macOS, el modo Ordenador fuera de Linux y el correo contra un servidor real. El dictado por voz no funciona dentro de Obsidian. El detalle está en el <a href="informe.html#4-1-pruebas">informe</a>.</p></details>
+<details><summary>¿Qué queda por probar?</summary><p>El correo contra un servidor real. El dictado por voz no funciona dentro de Obsidian. El detalle está en el <a href="informe.html#4-1-pruebas">informe</a>.</p></details>
 <details><summary>¿Cómo lo deshago?</summary><p>Borra la carpeta <code>Obsidian portable</code> del USB. Para quitar solo el panel, desactiva Cerebro y borra su carpeta.</p></details>
 <details><summary>¿Es un producto de Obsidian?</summary><p>No. Es un proyecto personal con licencia MIT, sin relación con la empresa que hace Obsidian.</p></details>
 </div>

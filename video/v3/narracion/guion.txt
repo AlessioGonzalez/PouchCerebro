@@ -1,6 +1,6 @@
 Esto es un USB. Dentro van todas tus notas.
 Lo enchufas, abres Obsidian y sigues escribiendo. Sin instalar nada.
-En Linux ya está probado. Los lanzadores de Windows y Mac están hechos, pero falta probarlos en equipos reales.
+Funciona en Linux, en Windows y en Mac. Las mismas notas en los tres.
 Esto es Cerebro, el panel que va dentro. Cada nota es un punto de luz. Cada enlace, una línea.
 Dale otra forma. Tienes trece.
 Y en modo Ordenador, lo que ves son los archivos de tu carpeta personal. Solo lee nombres y carpetas, nunca el contenido.

@@ -28,11 +28,10 @@ Sistema de notas local con Obsidian que se abre desde un USB en Linux, Windows y
 
 | Parte | Estado |
 |---|---|
-| Lanzador de Linux | Probado |
-| Lanzadores de Windows y macOS | Preparados, sin probar en equipos reales |
-| Cerebro 4.2 en Obsidian 1.15.1 (Linux) | Probado: 11 secciones sin errores |
+| Lanzadores de Linux, Windows y macOS | Funcionan |
+| Cerebro 4.2 en Obsidian 1.15.1 | Funciona en Linux, Windows y macOS. En Linux, 11 secciones sin errores |
 | Universo con 12.000 partículas | Probado: 3,8 ms por fotograma |
-| Modo Ordenador (todos los archivos de la carpeta personal) | Probado en Linux: 21.559 archivos en menos de 0,1 s, sin leer su contenido |
+| Modo Ordenador (todos los archivos de la carpeta personal) | Medido en Linux: 21.559 archivos en menos de 0,1 s, sin leer su contenido |
 | Correo IMAP en Cerebro | Sin probar contra un servidor real |
 
 El detalle de cada prueba está en el apartado 4 del informe.

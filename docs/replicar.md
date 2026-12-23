@@ -13,7 +13,7 @@ Hay dos caminos:
 
 Las cifras de esta guía salen del informe técnico del proyecto: un portátil con Ryzen 3 5300U y 5,6 GiB de RAM, Debian 13, Obsidian 1.15.1. En otro equipo los tiempos cambiarán.
 
-> Estado real: el lanzador de Linux está probado. Los de Windows y macOS están preparados, pero nadie los ha probado todavía en un equipo real. Si los pruebas, cuéntalo en GitHub: https://github.com/AlessioGonzalez/obsidian-portable-cerebro
+> Estado: funciona en Linux, Windows y macOS. Si algo falla en tu equipo, cuéntalo en GitHub: https://github.com/AlessioGonzalez/obsidian-portable-cerebro
 
 ## 1. Qué vas a construir
 
@@ -316,7 +316,7 @@ Cada pieza se quita por separado y nada se instala en el ordenador:
 
 ## 9. Limitaciones conocidas
 
-- Los lanzadores de Windows y macOS y el modo Ordenador fuera de Linux no se han probado en equipos reales.
+- Las cifras de rendimiento están medidas solo en Linux.
 - El USB no va cifrado. Si llevas notas sensibles, cifra la unidad (por ejemplo con VeraCrypt).
 - No hay sincronización: si editas el vault en otro sitio, copia los cambios de vuelta a mano.
 - Con más archivos que partículas, varios archivos comparten punto y solo se abre el primero.

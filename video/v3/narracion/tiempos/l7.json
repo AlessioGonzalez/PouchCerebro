@@ -1,0 +1,120 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.15,
+   "end": 4.79,
+   "text": "También hay un diario de ánimo y un asistente que busca en tus notas sin usar ninguna API.",
+   "words": [
+    {
+     "word": "También",
+     "start": 0.15,
+     "end": 0.57,
+     "score": 0.967
+    },
+    {
+     "word": "hay",
+     "start": 0.57,
+     "end": 0.75,
+     "score": 1.0
+    },
+    {
+     "word": "un",
+     "start": 0.75,
+     "end": 0.87,
+     "score": 1.0
+    },
+    {
+     "word": "diario",
+     "start": 0.87,
+     "end": 1.24,
+     "score": 0.999
+    },
+    {
+     "word": "de",
+     "start": 1.24,
+     "end": 1.36,
+     "score": 0.999
+    },
+    {
+     "word": "ánimo",
+     "start": 1.36,
+     "end": 1.71,
+     "score": 0.999
+    },
+    {
+     "word": "y",
+     "start": 1.71,
+     "end": 1.93,
+     "score": 0.86
+    },
+    {
+     "word": "un",
+     "start": 1.93,
+     "end": 2.05,
+     "score": 0.999
+    },
+    {
+     "word": "asistente",
+     "start": 2.05,
+     "end": 2.65,
+     "score": 1.0
+    },
+    {
+     "word": "que",
+     "start": 2.65,
+     "end": 2.82,
+     "score": 0.985
+    },
+    {
+     "word": "busca",
+     "start": 2.82,
+     "end": 3.1,
+     "score": 0.999
+    },
+    {
+     "word": "en",
+     "start": 3.1,
+     "end": 3.24,
+     "score": 0.997
+    },
+    {
+     "word": "tus",
+     "start": 3.24,
+     "end": 3.38,
+     "score": 0.998
+    },
+    {
+     "word": "notas",
+     "start": 3.38,
+     "end": 3.66,
+     "score": 0.998
+    },
+    {
+     "word": "sin",
+     "start": 3.66,
+     "end": 3.83,
+     "score": 0.982
+    },
+    {
+     "word": "usar",
+     "start": 3.83,
+     "end": 4.05,
+     "score": 0.998
+    },
+    {
+     "word": "ninguna",
+     "start": 4.05,
+     "end": 4.44,
+     "score": 0.996
+    },
+    {
+     "word": "API.",
+     "start": 4.44,
+     "end": 4.79,
+     "score": 0.987
+    }
+   ]
+  }
+ ]
+}

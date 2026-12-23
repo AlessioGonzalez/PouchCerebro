@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Vídeo v2 de Obsidian portable + Cerebro, con narración, solo con herramientas locales:
-#   PouchVoice (narración con la voz "grafito", clonada con permiso de su dueño),
+#   PouchVoice (narración con la voz "voz-proyecto-costan", clonada con permiso; el vídeo publicado usó "grafito"),
 #   PouchScribe (tiempos de cada palabra para los subtítulos),
 #   PouchCine (movimientos de cámara sobre las capturas y la imagen del USB),
 #   preparar.py (línea de tiempo, música y efectos sintetizados por código) y
@@ -13,7 +13,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:$PATH"
 PY="${POUCHFRAMES_HOME:-$HOME/.local/share/pouchframes}/venv/bin/python"
-VOZ="${VOZ:-grafito}"
+VOZ="${VOZ:-voz-proyecto-costan}"
 mkdir -p narracion/tr planos audio salida
 
 # 1. Narración: una línea del guion = un audio. Se corrige la pronunciación solo para la voz.
