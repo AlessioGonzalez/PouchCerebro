@@ -70,3 +70,14 @@
   // El USB se abre solo una vez, si nadie ha tocado nada
   if (!quieto.matches) setTimeout(() => { if (!tocado) pasa('galaxia'); }, 2600);
 })();
+
+/* El vídeo enseña su carátula limpia con un botón. Los controles del navegador salen al reproducir. */
+for (const v of document.querySelectorAll('video[controls]')) {
+  const m = document.createElement('div'), b = document.createElement('button');
+  m.className = 'marco'; b.type = 'button'; b.className = 'ver'; b.setAttribute('aria-label', 'Reproducir el vídeo');
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l14 8-14 8z"/></svg>';
+  v.replaceWith(m); m.append(v, b); v.controls = false;
+  const abre = () => { v.controls = true; b.remove(); };
+  b.onclick = () => { abre(); v.focus(); v.play().catch(() => {}); };
+  v.addEventListener('play', abre, {once: true});
+}
