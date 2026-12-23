@@ -16,11 +16,11 @@
   // ---------- figuras y cámaras ----------
   const F = {
     usb: usb(NP), uno: portatiles(NP, [{ x: 0, e: 1.25, lleno: 1 }]),
-    tres: portatiles(NP, S([{ x: -1.75, e: 0.86, lleno: 1 }, { x: 0, e: 0.86 }, { x: 1.75, e: 0.86 }], [{ x: 0, e: 1, lleno: 1 }, { x: 0, e: 1 }, { x: 0, e: 1 }])),
+    tres: portatiles(NP, S([{ x: -1.75, e: 0.86, lleno: 1 }, { x: 0, e: 0.86, lleno: 1 }, { x: 1.75, e: 0.86, lleno: 1 }], [{ x: 0, e: 1, lleno: 1 }, { x: 0, e: 1, lleno: 1 }, { x: 0, e: 1, lleno: 1 }])),
     pc: forma('galaxia', NP, [90, 60, 40, 34, 30, 26, 22, 20, 16, 12, 9]), esfera: forma('esfera', NP, V.pesos), arbol: forma('arbol', NP, V.pesos),
   };
   if (REEL) { // en vertical los tres portátiles van uno encima de otro
-    for (let i = 0; i < NP; i++) F.tres.P[i * 3 + 1] += (1 - (i % 3)) * 1.42;
+    for (let i = 0; i < NP; i++) F.tres.P[i * 3 + 1] += (1 - ((i + Math.floor(i / 12)) % 3)) * 1.42; // mismo reparto que portatiles()
   }
   const orden = ['cerebro', 'barrada', 'anillo', 'supernova', 'atomo', 'sombrero', 'cinta', 'remolino', 'nebulosa', 'eliptica'];
   for (const k of orden.concat('galaxia')) F[k] = forma(k, NP, V.pesos);
@@ -72,7 +72,7 @@
     let c = ''; [...txt].forEach((ch, k) => { const q = GLYPH[ch] || GLYPH[' ']; for (let i = 0; i < 35; i++) c += `<circle cx="${(k * 6 + i % 5) * 10 + 5}" cy="${Math.floor(i / 5) * 10 + 5}" r="3.9" opacity="${q[i] === '1' ? 1 : 0.13}"/>`; });
     return `<svg width="${txt.length * 60 * r}" height="${70 * r}" viewBox="0 0 ${txt.length * 60} 70" fill="#fff">${c}</svg>`;
   };
-  const sis = ['Linux', 'Windows', 'macOS'].map((s, k) => nodo(`<div class="lab capa ${k ? '' : 'ok'}" style="inset:auto;width:auto;height:auto;${S('transform:translateX(-50%);text-align:center', '')}"><b>${s}</b><span>${k ? 'Falta probarlo' : 'Probado'}</span></div>`));
+  const sis = ['Linux', 'Windows', 'macOS'].map((s, k) => nodo(`<div class="lab capa ok" style="inset:auto;width:auto;height:auto;${S('transform:translateX(-50%);text-align:center', '')}"><b>${s}</b><span>Funciona</span></div>`));
   const cifras = [['39', 'notas', ev.rotulos[3]], ['183', 'enlaces', ev.rotulos[4]]].map(([n, q, t], k) => Object.assign(nodo(`<div class="cifra capa" style="inset:auto;width:auto;height:auto;left:${S(150, 100 + k * 400)}px;top:${S(270 + k * 260, 230)}px">${cifra(n, S(2.1, 1.7))}<small>${q}</small></div>`), { t0: t }));
   const lista = nodo(`<ul id="lista" class="capa" style="width:auto;height:auto;bottom:auto">${SHAPES.map(([k, n]) => `<li data-k="${k}">${n}</li>`).join('')}</ul>`), lis = [...lista.children];
   const pc = nodo(`<div class="cifra capa" style="inset:auto;width:auto;height:auto;left:${S(150, 100)}px;top:${S(270, 210)}px"><div class="n"></div><small>archivos</small></div>`), pcN = pc.querySelector('.n');

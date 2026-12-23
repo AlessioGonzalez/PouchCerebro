@@ -1,6 +1,6 @@
 """Prepara el vídeo v3: línea de tiempo, palabras, música y efectos.
 
-Lee narracion/l1..l10.wav y narracion/tr/l*.json. Escribe linea.js y audio/{musica,efectos}.wav.
+Lee narracion/l1..l10.wav y narracion/tiempos/l*.json. Escribe linea.js y audio/{musica,efectos}.wav.
 La música se sintetiza aquí, sin muestras. Los efectos son los de sonidos/, hechos con earshot.
 Uso: <python con numpy, scipy y soundfile> -I preparar.py
 """
@@ -40,10 +40,42 @@ def voz(i: int) -> tuple[np.ndarray, float]:
     return x.mean(axis=1), sr
 
 
+def afina(t: list, x: np.ndarray, sr: float, guion: list[str]) -> list:
+    """PouchScribe retrasa el arranque tras una pausa y a veces deja palabras sin duración.
+    La primera palabra empieza donde de verdad vuelve la voz; las que duran menos de 90 ms se reparten
+    con su vecina el tramo de las dos, según las letras."""
+    v = int(sr * 0.02)
+    callado = 10 * np.log10(np.convolve(x ** 2, np.ones(v) / v, 'same') + 1e-12) < -45
+    b = np.flatnonzero(np.diff(np.concatenate([[0], callado, [0]]).astype(int))) / sr
+    t = [list(w) for w in t]
+    corte = {0}  # palabras que van detrás de una pausa
+    for a, z in zip(b[::2], b[1::2]):
+        if z - a < 0.16:  # más corto es la oclusión de una consonante, no una pausa
+            continue
+        k = next((k for k, w in enumerate(t) if w[0] >= a - 0.05), None)
+        if k is not None and abs(t[k][0] - z) < 0.45:
+            t[k][0] = float(z)
+            corte.add(k)
+            if k:
+                t[k - 1][1] = min(t[k - 1][1], float(a) + 0.05)
+    for _ in range(12):
+        for k in range(len(t)):
+            sig = k + 1 < len(t) and k + 1 not in corte
+            if (t[k + 1][0] if sig else t[k][1]) - t[k][0] >= 0.09:
+                continue
+            j = k if sig else k - 1  # se reparte con la siguiente, o con la anterior si cierra la frase
+            if j < 0 or j + 1 in corte:
+                continue
+            a, z = t[j][0], t[j + 1][1]
+            n = [len(norm(guion[m])) + 4 for m in (j, j + 1)]
+            t[j][1] = t[j + 1][0] = a + (z - a) * n[0] / sum(n)
+    return t
+
+
 def palabras(i: int, inicio: float, fin: float) -> tuple[list[dict], int]:
     """Palabras del guion con los tiempos oídos. Devuelve también cuántas hubo que interpolar."""
     guion = GUION[i - 1].split()
-    tr = json.loads((AQUI / f'narracion/tr/l{i}.json').read_text(encoding='utf-8'))
+    tr = json.loads((AQUI / f'narracion/tiempos/l{i}.json').read_text(encoding='utf-8'))
     oidas = [w for s in tr['segments'] for w in s.get('words', []) if norm(w['word'])]
     a, b = [norm(x) for x in guion], [norm(w['word']) for w in oidas]
     t: list = [None] * len(guion)
@@ -62,6 +94,8 @@ def palabras(i: int, inicio: float, fin: float) -> tuple[list[dict], int]:
             antes = t[j - 1][1] if j else 0.0
             sig = next((y[0] for y in t[j + 1:] if y), fin)
             t[j] = (antes, min(sig, antes + 0.35) if sig > antes else antes + 0.05)
+    onda, sr = voz(i)
+    t = afina(t, onda, sr, guion)
     return [{'w': w, 's': round(inicio + x[0], 3), 'e': round(inicio + x[1], 3)} for w, x in zip(guion, t)], faltan
 
 

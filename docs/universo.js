@@ -41,7 +41,8 @@
   function portatiles(n, lista) {
     const r = rng(77), P = new Float32Array(n * 3), C = new Uint8Array(n);
     for (let i = 0; i < n; i++) {
-      const L = lista[i % lista.length], q = r(); let p, c = iB;
+      const L = lista[(i + Math.floor(i / 12)) % lista.length], q = r(); // el halo va en 1 de cada 12 partículas: así toca a todos
+      let p, c = iB;
       const borde = (a, b) => { const k = r() * (a + b); return k < a ? [(r() * 2 - 1) * a, (r() < 0.5 ? -1 : 1) * b] : [(r() < 0.5 ? -1 : 1) * a, (r() * 2 - 1) * b]; };
       if (q < 0.26) { const b = borde(0.8, 0.5); p = [b[0], 0.52 + b[1], -0.02 + gauss(r) * 0.006]; }
       else if (q < 0.42) { const b = borde(0.86, 0.36); p = [b[0], -0.02 + gauss(r) * 0.006, 0.38 + b[1]]; }

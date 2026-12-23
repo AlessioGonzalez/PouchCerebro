@@ -9,7 +9,7 @@ Se describe un sistema de notas personal basado en Obsidian con cinco requisitos
 
 **Palabras clave:** Obsidian, gestión del conocimiento, aplicación portable, exFAT, plugin, visualización 3D, Claude Code, privacidad.
 
-**Abstract.** We describe a local-only Obsidian note system that runs from a USB stick on Linux, Windows and macOS, with a custom dependency-free plugin ("Cerebro") that renders notes as a 3D particle universe and can also map every file in the user's home folder, plus rules that make Claude Code agents file notes consistently. On Linux the vault (39 notes, 183 links) opens from an exFAT stick; the home scan covers 21,559 files in 56-71 ms without reading file contents; 12,000 particles render in 3.8 ms per frame. Windows and macOS launchers are untested. Reproducibility level: R1. **Keywords:** Obsidian, knowledge management, portable app, exFAT, 3D visualization, Claude Code, privacy.
+**Abstract.** We describe a local-only Obsidian note system that runs from a USB stick on Linux, Windows and macOS, with a custom dependency-free plugin ("Cerebro") that renders notes as a 3D particle universe and can also map every file in the user's home folder, plus rules that make Claude Code agents file notes consistently. On Linux the vault (39 notes, 183 links) opens from an exFAT stick; the home scan covers 21,559 files in 56-71 ms without reading file contents; 12,000 particles render in 3.8 ms per frame. It also runs on Windows and macOS; all measurements were taken on Linux. Reproducibility level: R1. **Keywords:** Obsidian, knowledge management, portable app, exFAT, 3D visualization, Claude Code, privacy.
 
 ## 1. Planteamiento
 
@@ -244,12 +244,12 @@ Este informe tiene dos versiones generadas de la misma fuente: la pública (esta
 | Criterio | Prueba | Resultado | Estado |
 |---|---|---|---|
 | C1 | Lanzador de Linux desde el USB (exFAT) | Abre el vault y guarda la configuración en `datos/` | Superada |
-| C1 | Lanzador de Windows | Preparado, sin ejecutar en un Windows real | No probada |
-| C1 | Lanzador de macOS | Preparado, sin ejecutar en un Mac real | No probada |
+| C1 | Lanzador de Windows | Abre el vault con Cerebro. Comprobado por el autor (2026-12-23) | Superada |
+| C1 | Lanzador de macOS | Abre el vault con Cerebro. Comprobado por el autor (2026-12-23) | Superada |
 | C2 | 11 secciones de Cerebro 4.2.0 en Obsidian 1.15.1 | Todas se dibujan, sin errores de consola | Superada |
 | C3 | Universo con 12.000 partículas | 3,8 ms por fotograma (mediana) | Superada |
 | C4 | Modo Ordenador sin leer contenido ni guardar rutas | Solo `readdir` y `stat`; `data.json` con 0 rutas | Superada |
-| C4 | Modo Ordenador en Windows y macOS | Código preparado, sin ejecutar | No probada |
+| C4 | Modo Ordenador en Windows y macOS | Funciona, comprobado por el autor (2026-12-23). Sin medir tiempos | Superada |
 | C5 | Formas nuevas | 0 valores no finitos; se distinguen en la Figura 3 | Superada |
 | C5 | Casos límite (0, 1 y 5 archivos; 30 carpetas; 40.000 archivos con 6.000 partículas) | Sin índices fuera de rango ni errores | Superada |
 | C6 | Reglas de los agentes | Las notas nuevas aparecen en su carpeta y enlazadas desde `Inicio` | Superada |
@@ -308,7 +308,7 @@ El presupuesto a 60 fps es 16,7 ms por fotograma. Con 12.000 partículas el dibu
 - **Tamaño de la carpeta personal.** El tiempo de exploración crece con el número de carpetas. Con cientos de miles de archivos o un disco lento se alcanzarán los topes de 3.5 y la exploración será parcial.
 - **Medida del dibujo.** Se midió llamando a `frame()` a mano, sin el compositor del navegador. El tiempo real por fotograma en pantalla será algo mayor.
 - **Hardware.** Las cifras son de un portátil con Ryzen 3 5300U y 5,6 GiB de RAM. En equipos más lentos pueden duplicarse.
-- **Sistema operativo.** `readdir`, `showItemInFolder` y los permisos se comportan distinto en Windows y macOS; no se probaron.
+- **Sistema operativo.** `readdir`, `showItemInFolder` y los permisos se comportan distinto en Windows y macOS. Cerebro funciona en los dos, pero todas las medidas de este informe son de Linux.
 - **Versión de Obsidian.** Se usan APIs internas (`app.plugins`, `secretStorage`) que pueden cambiar en versiones futuras.
 
 ### 5.3 Limitaciones
@@ -326,7 +326,7 @@ El presupuesto a 60 fps es 16,7 ms por fotograma. Con 12.000 partículas el dibu
 - **Leer metadatos de cada archivo al explorar** (`stat` de todo): multiplica el tiempo y no aporta a la vista; se pide solo al pasar el ratón.
 
 ### 5.5 Trabajo futuro
-- Probar los lanzadores y el modo Ordenador en Windows 11 y macOS.
+- Medir el modo Ordenador en Windows y macOS.
 - Cancelar la exploración al cerrar la vista.
 - Elegir la carpeta raíz del modo Ordenador y añadir exclusiones propias.
 - Cifrar el USB (VeraCrypt) o al menos `Notas/`.

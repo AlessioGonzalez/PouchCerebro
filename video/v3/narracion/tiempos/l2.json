@@ -1,0 +1,72 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.14,
+   "end": 4.54,
+   "text": "Lo enchufas, abres Obsidian y sigues escribiendo, sin instalar nada.",
+   "words": [
+    {
+     "word": "Lo",
+     "start": 0.14,
+     "end": 0.23,
+     "score": 0.834
+    },
+    {
+     "word": "enchufas,",
+     "start": 0.23,
+     "end": 0.88,
+     "score": 0.994
+    },
+    {
+     "word": "abres",
+     "start": 0.88,
+     "end": 1.24,
+     "score": 0.991
+    },
+    {
+     "word": "Obsidian",
+     "start": 1.24,
+     "end": 1.84,
+     "score": 0.958
+    },
+    {
+     "word": "y",
+     "start": 1.84,
+     "end": 1.9,
+     "score": 0.936
+    },
+    {
+     "word": "sigues",
+     "start": 1.9,
+     "end": 2.29,
+     "score": 0.998
+    },
+    {
+     "word": "escribiendo,",
+     "start": 2.29,
+     "end": 3.44,
+     "score": 0.836
+    },
+    {
+     "word": "sin",
+     "start": 3.44,
+     "end": 3.63,
+     "score": 0.928
+    },
+    {
+     "word": "instalar",
+     "start": 3.63,
+     "end": 4.04,
+     "score": 0.999
+    },
+    {
+     "word": "nada.",
+     "start": 4.04,
+     "end": 4.54,
+     "score": 0.994
+    }
+   ]
+  }
+ ]
+}

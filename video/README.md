@@ -8,8 +8,8 @@ No hay cortes. Las mismas 12.000 partículas son un USB, un portátil, el univer
 
 | Paso | Herramienta | Resultado |
 |---|---|---|
-| Narración | PouchVoice con `narracion/guion.txt` | `narracion/l1.wav` … `l10.wav` |
-| Tiempos por palabra | PouchScribe | `narracion/tr/*.json` |
+| Narración en una toma, limpieza y corte | PouchVoice con `narracion/guion.txt`, PouchMix y `cortar.py` | `narracion/l1.wav` … `l10.wav` |
+| Tiempos por palabra | PouchScribe | `narracion/tiempos/*.json` |
 | Línea de tiempo, música, efectos y subtítulos | `preparar.py` | `linea.js`, `audio/*.wav`, `docs/Cerebro-video.vtt` |
 | Imagen y mezcla | PouchFrames y PouchMix, con `web.html` y `reel.html` | `salida/*.mp4` |
 | Copia para la web | ffmpeg: sin grano, BT.709, dos pasadas | `docs/*.mp4` |
@@ -17,7 +17,7 @@ No hay cortes. Las mismas 12.000 partículas son un USB, un portátil, el univer
 - **Imagen.** `escenas.js` dirige y `docs/universo.js` dibuja. El diario y el asistente son capturas reales del plugin, con los datos personales tapados. El vault del vídeo es de ejemplo, con las cifras del informe: 39 notas, 183 enlaces y 21.559 archivos.
 - **Música.** Sintetizada en `preparar.py`, sin muestras: si menor, 84 pulsos por minuto.
 - **Efectos.** Los WAV de `sonidos/` están hechos en local con earshot. Cada uno tiene su causa en pantalla.
-- **Voz.** Es la misma voz clonada de la versión 2 y se aplica la misma condición: no la reutilices. Borra `video/v3/narracion/*.wav` y `narracion/tr/` y genera la tuya con `VOZ=<tu voz> bash video/v3/generar.sh`.
+- **Voz.** `voz-proyecto-costan`, la voz predeterminada de los vídeos de este proyecto. Es una voz clonada con el permiso del creador, anotado en su perfil de PouchVoice. No la reutilices: borra `video/v3/salida/toma-*` y genera la tuya con `VOZ=<tu voz> bash video/v3/generar.sh`. El guion se lee entero en una sola toma, para que el tono no cambie entre frases, y `cortar.py` la separa por líneas.
 - **Tipografía.** National Park, licencia SIL OFL (`docs/fuentes/NationalPark-OFL.txt`).
 
 ## Versión 1, sin narración

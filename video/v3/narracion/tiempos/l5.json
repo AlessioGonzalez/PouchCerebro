@@ -1,0 +1,49 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.15,
+   "end": 0.91,
+   "text": "Dale otra forma.",
+   "words": [
+    {
+     "word": "Dale",
+     "start": 0.15,
+     "end": 0.32,
+     "score": 0.722
+    },
+    {
+     "word": "otra",
+     "start": 0.32,
+     "end": 0.51,
+     "score": 0.999
+    },
+    {
+     "word": "forma.",
+     "start": 0.51,
+     "end": 0.91,
+     "score": 0.887
+    }
+   ]
+  },
+  {
+   "start": 1.45,
+   "end": 2.13,
+   "text": "Tienes trece.",
+   "words": [
+    {
+     "word": "Tienes",
+     "start": 1.45,
+     "end": 1.59,
+     "score": 0.955
+    },
+    {
+     "word": "trece.",
+     "start": 1.59,
+     "end": 2.13,
+     "score": 0.746
+    }
+   ]
+  }
+ ]
+}

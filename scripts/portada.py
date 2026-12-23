@@ -43,7 +43,7 @@ intro = f'''<!-- portada:inicio -->
 <a class="download" href="{repo}/archive/refs/heads/main.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Descargar el proyecto</a>
 <a class="ghost" href="{repo}">Ver el código en GitHub</a>
 </div>
-<p class="package">Cerebro {version} · Para Obsidian 1.15.1, que se descarga aparte desde su web oficial · ZIP del repositorio<br>Probado en Linux. Los lanzadores de Windows y macOS están preparados, sin probar en equipos reales.</p>
+<p class="package">Cerebro {version} · Para Obsidian 1.15.1, que se descarga aparte desde su web oficial · ZIP del repositorio<br>Funciona en Linux, Windows y macOS.</p>
 <details class="install" open><summary>Empezar en 3 pasos</summary>
 <ol><li>Descarga Obsidian 1.15.1 desde las <a href="https://github.com/obsidianmd/obsidian-releases/releases">versiones oficiales</a> y comprueba la suma SHA-256 del <a href="#2-materiales">apartado 2</a>. Obsidian no se incluye en el proyecto.</li>
 <li>Copia el lanzador de tu sistema junto a Obsidian en el USB, como explica el <a href="#3-3-obsidian-portable-en-el-usb">apartado 3.3</a>.</li>

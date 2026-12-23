@@ -1,0 +1,102 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.13,
+   "end": 5.3,
+   "text": "lo desenchufas y te lo llevas Obsidian portable más cerebro gratis y de código abierto",
+   "words": [
+    {
+     "word": "lo",
+     "start": 0.13,
+     "end": 0.24,
+     "score": 0.418
+    },
+    {
+     "word": "desenchufas",
+     "start": 0.24,
+     "end": 0.89,
+     "score": 0.991
+    },
+    {
+     "word": "y",
+     "start": 0.89,
+     "end": 0.94,
+     "score": 0.954
+    },
+    {
+     "word": "te",
+     "start": 0.94,
+     "end": 1.05,
+     "score": 0.998
+    },
+    {
+     "word": "lo",
+     "start": 1.05,
+     "end": 1.16,
+     "score": 1.0
+    },
+    {
+     "word": "llevas",
+     "start": 1.16,
+     "end": 1.51,
+     "score": 1.0
+    },
+    {
+     "word": "Obsidian",
+     "start": 1.51,
+     "end": 2.14,
+     "score": 0.937
+    },
+    {
+     "word": "portable",
+     "start": 2.14,
+     "end": 2.76,
+     "score": 0.399
+    },
+    {
+     "word": "más",
+     "start": 2.76,
+     "end": 3.26,
+     "score": 0.916
+    },
+    {
+     "word": "cerebro",
+     "start": 3.26,
+     "end": 3.59,
+     "score": 0.928
+    },
+    {
+     "word": "gratis",
+     "start": 3.59,
+     "end": 4.07,
+     "score": 0.972
+    },
+    {
+     "word": "y",
+     "start": 4.07,
+     "end": 4.14,
+     "score": 0.999
+    },
+    {
+     "word": "de",
+     "start": 4.14,
+     "end": 4.29,
+     "score": 1.0
+    },
+    {
+     "word": "código",
+     "start": 4.29,
+     "end": 4.75,
+     "score": 1.0
+    },
+    {
+     "word": "abierto",
+     "start": 4.75,
+     "end": 5.3,
+     "score": 1.0
+    }
+   ]
+  }
+ ]
+}

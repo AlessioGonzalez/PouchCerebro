@@ -53,7 +53,7 @@
 <p>Hay dos caminos:</p>
 <ul><li><strong>Camino rápido</strong> (apartado 3): descargas el proyecto, copias tres cosas al USB y activas el plugin. Unos 30 minutos, casi todos de descargas.</li><li><strong>Desde cero</strong> (apartado 4): creas tú cada carpeta y cada lanzador, y entiendes por qué está. Los archivos cortos van completos en el apéndice, listos para copiar.</li></ul>
 <p>Las cifras de esta guía salen del informe técnico del proyecto: un portátil con Ryzen 3 5300U y 5,6 GiB de RAM, Debian 13, Obsidian 1.15.1. En otro equipo los tiempos cambiarán.</p>
-<aside class="aviso">Estado real: el lanzador de Linux está probado. Los de Windows y macOS están preparados, pero nadie los ha probado todavía en un equipo real. Si los pruebas, cuéntalo en GitHub: <a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">https://github.com/AlessioGonzalez/obsidian-portable-cerebro</a></aside>
+<aside class="aviso">Estado: funciona en Linux, Windows y macOS. Si algo falla en tu equipo, cuéntalo en GitHub: <a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">https://github.com/AlessioGonzalez/obsidian-portable-cerebro</a></aside>
 </section><section id="1-que-vas-a-construir">
 <h2 id="h-1-que-vas-a-construir">1. Qué vas a construir</h2>
 <p>Tres piezas que funcionan por separado: el USB con Obsidian, el plugin Cerebro dentro del vault y, aparte, las reglas para los agentes.</p>
@@ -176,7 +176,7 @@ v.go(&#x27;universe&#x27;);</code></pre>
 <ul><li><strong>El USB:</strong> borra la carpeta <code>Obsidian portable</code>.</li><li><strong>Cerebro:</strong> desactívalo en Complementos de la comunidad y borra <code>Notas/.obsidian/plugins/cerebro/</code>.</li><li><strong>Las reglas de los agentes:</strong> quita el bloque de <code>~/.claude/CLAUDE.md</code>.</li><li><strong>El modo Ordenador:</strong> vuelve a «Vault». La lista de archivos solo vive en memoria y desaparece al cerrar Obsidian.</li></ul>
 </section><section id="9-limitaciones-conocidas">
 <h2 id="h-9-limitaciones-conocidas">9. Limitaciones conocidas</h2>
-<ul><li>Los lanzadores de Windows y macOS y el modo Ordenador fuera de Linux no se han probado en equipos reales.</li><li>El USB no va cifrado. Si llevas notas sensibles, cifra la unidad (por ejemplo con VeraCrypt).</li><li>No hay sincronización: si editas el vault en otro sitio, copia los cambios de vuelta a mano.</li><li>Con más archivos que partículas, varios archivos comparten punto y solo se abre el primero.</li><li>El control de música solo funciona en Linux, y el correo IMAP no se ha probado contra un servidor real.</li></ul>
+<ul><li>Las cifras de rendimiento están medidas solo en Linux.</li><li>El USB no va cifrado. Si llevas notas sensibles, cifra la unidad (por ejemplo con VeraCrypt).</li><li>No hay sincronización: si editas el vault en otro sitio, copia los cambios de vuelta a mano.</li><li>Con más archivos que partículas, varios archivos comparten punto y solo se abre el primero.</li><li>El control de música solo funciona en Linux, y el correo IMAP no se ha probado contra un servidor real.</li></ul>
 <p>Todo el detalle, con métodos, métricas y amenazas a la validez, está en el informe técnico: <a href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/informe.html">https://alessiogonzalez.github.io/obsidian-portable-cerebro/informe.html</a></p>
 </section><section id="apendice-a-codigo">
 <h2 id="h-apendice-a-codigo">Apéndice A. Código</h2>
