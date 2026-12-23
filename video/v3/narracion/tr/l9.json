@@ -1,0 +1,54 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.4,
+   "end": 2.65,
+   "text": "Cierras y la configuración vuelve al USB.",
+   "words": [
+    {
+     "word": "Cierras",
+     "start": 0.4,
+     "end": 0.78,
+     "score": 0.817
+    },
+    {
+     "word": "y",
+     "start": 0.78,
+     "end": 0.99,
+     "score": 0.951
+    },
+    {
+     "word": "la",
+     "start": 0.99,
+     "end": 1.02,
+     "score": 1.0
+    },
+    {
+     "word": "configuración",
+     "start": 1.02,
+     "end": 1.89,
+     "score": 1.0
+    },
+    {
+     "word": "vuelve",
+     "start": 1.89,
+     "end": 2.27,
+     "score": 1.0
+    },
+    {
+     "word": "al",
+     "start": 2.27,
+     "end": 2.4,
+     "score": 0.999
+    },
+    {
+     "word": "USB.",
+     "start": 2.4,
+     "end": 2.65,
+     "score": 0.991
+    }
+   ]
+  }
+ ]
+}

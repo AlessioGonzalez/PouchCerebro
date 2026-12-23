@@ -1,0 +1,79 @@
+/* Estilo común de index.html, replicar.html e informe.html.
+   Negro: dentro del USB (el universo). Aluminio: fuera, el ordenador. Azul: la lengüeta de un puerto USB 3. */
+@font-face{font-family:'National Park';src:url(fuentes/NationalPark-Regular.ttf) format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'National Park';src:url(fuentes/NationalPark-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+:root{--alu:#e4e8ec;--claro:#f5f7f9;--tinta:#0d141c;--gris:#4a5663;--linea:#bcc5ce;--azul:#0053cf;--azul-osc:#003f9f;--cielo:#8dbcff;
+--sobre:#eef3f8;--sobre-gris:#a7b3c0;--sobre-linea:#2b3641;--ok:#0b6b38;--falta:#8a4300;
+--texto:'National Park',ui-rounded,system-ui,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;--ancho:76rem;--margen:clamp(1.15rem,4vw,3.5rem)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;background:var(--alu);color:var(--tinta);font:400 1.125rem/1.55 var(--texto);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;line-height:1.05;letter-spacing:-.018em;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:var(--azul);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:3px}
+code{font:.86em var(--mono);overflow-wrap:anywhere;font-variant-ligatures:none}
+img,video{max-width:100%;height:auto}
+.caja{max-width:var(--ancho);margin:0 auto;padding-inline:var(--margen)}
+.salta{position:absolute;left:1rem;top:-5rem;background:#fff;color:#000;padding:.7rem 1rem;z-index:20}
+.salta:focus{top:1rem}
+.negro{background:#000;color:var(--sobre)}
+.negro a{color:var(--cielo)}.negro :focus-visible{outline-color:var(--cielo)}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.6rem 1.35rem;border-radius:.45rem;background:var(--azul);color:#fff;font-weight:700;text-decoration:none;border:0;font-family:inherit;font-size:1.06rem;cursor:pointer}
+.boton:hover{background:var(--azul-osc)}
+.negro .boton{color:#fff}
+.barra{background:#000;color:var(--sobre)}
+.barra .caja{display:flex;align-items:center;gap:.4rem 1.6rem;min-height:4.2rem;flex-wrap:wrap;max-width:none}
+.barra a{color:var(--sobre);text-decoration:none;min-height:2.75rem;display:inline-flex;align-items:center}
+.barra a:hover{text-decoration:underline}
+.barra :focus-visible{outline-color:var(--cielo)}
+.marca{font-weight:700;font-size:1.12rem;gap:.6rem;margin-right:auto}
+.marca img{width:30px;height:30px;border-radius:6px}
+.barra [aria-current]{color:var(--sobre-gris)}
+footer{background:#000;color:var(--sobre-gris);font-size:1rem}
+footer .caja{padding-block:3rem;display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:.2rem 1.5rem}
+footer a{color:var(--sobre);min-height:1.9rem}
+footer :focus-visible{outline-color:var(--cielo)}
+
+/* páginas de lectura: guía e informe */
+.portadilla{background:#000;color:var(--sobre)}
+.portadilla .caja{padding-block:clamp(2.5rem,7vw,5.5rem)}
+.portadilla h1{font-size:clamp(2.3rem,5.6vw,4.4rem);max-width:19ch}
+.portadilla p{color:var(--sobre-gris);max-width:62ch;margin-top:1.4rem;font-size:1.15rem}
+.portadilla .acciones{display:flex;flex-wrap:wrap;gap:.8rem 1.6rem;align-items:center;margin-top:2rem}
+.portadilla .acciones a:not(.boton){color:var(--cielo)}
+.lectura{max-width:var(--ancho);margin:0 auto;padding:3rem var(--margen) 6rem;display:grid;grid-template-columns:15.5rem minmax(0,46rem);gap:4rem;justify-content:space-between}
+.indice{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;font-size:1rem;line-height:1.35}
+.indice summary{font-weight:700;cursor:pointer;padding:.4rem 0}
+.lectura .indice ol{list-style:none;margin:.3rem 0 0;padding:0}.lectura .indice li{margin:0}
+.indice a{display:block;padding:.32rem 0;color:var(--gris);text-decoration:none}
+.indice .n3 a{padding-left:1rem;font-size:.94rem}
+.indice a:hover,.indice a.on{color:var(--azul)}.indice a.on{font-weight:700}
+.lectura main{min-width:0}
+.lectura h2{font-size:clamp(1.75rem,3.4vw,2.4rem);margin:4rem 0 1.1rem}
+.lectura section:first-child h2{margin-top:0}
+.lectura h3{font-size:1.4rem;line-height:1.2;margin:2.5rem 0 .7rem}
+.lectura h3.ap span{font-weight:400;font-size:.95rem;color:var(--gris);margin-left:.5rem;letter-spacing:0}
+.lectura p,.lectura ul,.lectura ol{margin:0 0 1.05rem}
+.lectura ul,.lectura ol{padding-left:1.4rem}.lectura li{margin:.35rem 0;text-wrap:pretty}
+.lectura main code{background:#d5dbe1;border-radius:.2rem;padding:.06em .3em}
+.lectura pre{position:relative;background:#0b1118;color:#e3eaf1;border-radius:.45rem;padding:1.1rem 1.2rem;overflow:auto;margin:0 0 1.4rem;font:.86rem/1.6 var(--mono);tab-size:4}
+.lectura main pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
+.lectura pre.fuente{max-height:38rem;font-size:.8rem}
+.copiar{position:absolute;top:.5rem;right:.5rem;min-height:2rem;padding:.2rem .7rem;font:700 .85rem var(--texto);background:#26323e;color:#fff;border:0;border-radius:.3rem;cursor:pointer}
+.copiar:hover{background:#3a4a5a}
+.lectura pre:has(.copiar){padding-top:2.9rem}
+.tw{overflow-x:auto;margin:0 0 1.6rem}
+.tw table{border-collapse:collapse;width:100%;font-size:1rem;line-height:1.4}
+.tw th,.tw td{text-align:left;vertical-align:top;padding:.65rem .9rem .65rem 0;border-bottom:1px solid var(--linea)}
+.tw th{border-bottom:2px solid var(--tinta)}
+.ok{color:var(--ok);font-weight:700}.falta{color:var(--falta);font-weight:700}
+.aviso{background:#fff;padding:1.1rem 1.3rem;border-radius:.45rem;margin:0 0 1.5rem}
+.lectura figure{margin:2.2rem 0}.lectura figure img{display:block;border-radius:.45rem;background:#000}
+.lectura figcaption{color:var(--gris);font-size:1rem;margin-top:.7rem}
+.solo-papel{display:none}
+@media (max-width:960px){.lectura{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:1.5rem}.indice{position:static;max-height:none;border-bottom:1px solid var(--linea);padding-bottom:1rem}}
+@media (max-width:640px){body{font-size:1.06rem}.barra .caja{padding-block:.5rem;gap:0 1.1rem}.barra .marca{width:100%}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}

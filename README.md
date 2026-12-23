@@ -4,7 +4,7 @@ Sistema de notas local con Obsidian que se abre desde un USB en Linux, Windows y
 
 ![Universo 3D de Cerebro: cada punto es una nota y las líneas son sus enlaces](docs/universo.gif)
 
-**[Web del proyecto](https://alessiogonzalez.github.io/obsidian-portable-cerebro/)** · [informe completo](docs/informe.md) ([versión web](https://alessiogonzalez.github.io/obsidian-portable-cerebro/informe.html)) · [replicarlo desde cero](https://alessiogonzalez.github.io/obsidian-portable-cerebro/replicar.html) ([PDF](docs/Obsidian-portable-Cerebro-replicar-desde-cero.pdf)) · [vídeo narrado](docs/Cerebro-video-v2.mp4) · [versión vertical](docs/Cerebro-reel.mp4)
+**[Web del proyecto](https://alessiogonzalez.github.io/obsidian-portable-cerebro/)** · [informe completo](docs/informe.md) ([versión web](https://alessiogonzalez.github.io/obsidian-portable-cerebro/informe.html)) · [replicarlo desde cero](https://alessiogonzalez.github.io/obsidian-portable-cerebro/replicar.html) ([PDF](docs/Obsidian-portable-Cerebro-replicar-desde-cero.pdf)) · [vídeo narrado](docs/Cerebro-video.mp4) · [versión vertical](docs/Cerebro-reel.mp4)
 
 ## Qué hay aquí
 
@@ -14,9 +14,9 @@ Sistema de notas local con Obsidian que se abre desde un USB en Linux, Windows y
 | [`lanzadores/`](lanzadores/) | `Obsidian.sh` (Linux), `Obsidian.command` (macOS) y `Obsidian.bat` (Windows) para usar Obsidian desde un USB exFAT |
 | [`cerebro/`](cerebro/) | El plugin Cerebro: `main.js`, `styles.css` y `manifest.json`, sin dependencias ni compilación |
 | [`agentes/`](agentes/) | Reglas para que Claude Code escriba en el vault con orden |
-| [`scripts/`](scripts/) | `replicar.py`: genera la guía para replicarlo (`docs/replicar.html` y el PDF) desde `docs/replicar.md`. `buscar-datos-privados.sh`: comprueba que un vault no tiene correos, IP, IDs ni contraseñas antes de enseñarlo. `portada.py`: pone los botones de descarga y el vídeo en la cabecera de la versión web |
+| [`scripts/`](scripts/) | `replicar.py`: genera la guía para replicarlo (`docs/replicar.html` y el PDF) desde `docs/replicar.md`. `buscar-datos-privados.sh`: comprueba que un vault no tiene correos, IP, IDs ni contraseñas antes de enseñarlo. `informe.py`: genera `docs/informe.html` desde `docs/informe.md`. `formas.py`: copia las formas del plugin en `docs/formas.js`, que usan la web y el vídeo |
 | [`plantilla-vault/`](plantilla-vault/) | `Inicio.md` y una nota de privacidad para empezar |
-| [`video/`](video/) | Los programas que generan los vídeos: el primero, todo por código; el narrado (`video/v2/`), con voz, capturas reales, efectos de earshot y mezcla de PouchMix |
+| [`video/`](video/) | Los programas que generan los vídeos: el primero, todo por código; el narrado anterior (`video/v2/`) y el actual (`video/v3/`), una sola toma con las formas reales del plugin |
 
 ## Empezar en 3 pasos
 
@@ -55,4 +55,4 @@ Código y documentación bajo licencia [MIT](LICENSE). Obsidian es software de t
 
 ## English summary
 
-A local-only Obsidian setup that runs from a USB stick on Linux, Windows and macOS without installing anything. It includes **Cerebro**, a dependency-free Obsidian plugin with a 3D "universe" of your notes (or of every file in your home folder, up to 12,000 particles and 13 shapes), a mood journal and an offline assistant, plus rules that let Claude Code agents write and file notes consistently. The launchers work around exFAT's lack of symlinks, which Chromium needs, by running Obsidian on a temporary copy of its data folder. A privacy procedure and script keep personal data out of the vault. Everything is written up as a replicable report in Spanish: [docs/informe.md](docs/informe.md).
+A local-first Obsidian setup that runs from a USB stick on Linux, Windows and macOS without installing anything. It includes **Cerebro**, a dependency-free Obsidian plugin with a 3D "universe" of your notes (or of every file in your home folder, up to 12,000 particles and 13 shapes), a mood journal and an offline assistant, plus rules that let Claude Code agents write and file notes consistently. The launchers work around exFAT's lack of symlinks, which Chromium needs, by running Obsidian on a temporary copy of its data folder. A privacy procedure and script keep personal data out of the vault. Everything is written up as a replicable report in Spanish: [docs/informe.md](docs/informe.md).

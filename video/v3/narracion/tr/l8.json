@@ -1,0 +1,126 @@
+{
+ "language": "es",
+ "segments": [
+  {
+   "start": 0.16,
+   "end": 5.41,
+   "text": "Si trabajas con Cloud Code, sigue tus reglas, guarda cada nota en su carpeta y la enlaza desde inicio.",
+   "words": [
+    {
+     "word": "Si",
+     "start": 0.16,
+     "end": 0.24,
+     "score": 0.997
+    },
+    {
+     "word": "trabajas",
+     "start": 0.24,
+     "end": 0.77,
+     "score": 1.0
+    },
+    {
+     "word": "con",
+     "start": 0.77,
+     "end": 0.86,
+     "score": 1.0
+    },
+    {
+     "word": "Cloud",
+     "start": 0.86,
+     "end": 1.16,
+     "score": 0.978
+    },
+    {
+     "word": "Code,",
+     "start": 1.16,
+     "end": 1.6,
+     "score": 0.789
+    },
+    {
+     "word": "sigue",
+     "start": 1.6,
+     "end": 1.75,
+     "score": 0.996
+    },
+    {
+     "word": "tus",
+     "start": 1.75,
+     "end": 1.92,
+     "score": 0.999
+    },
+    {
+     "word": "reglas,",
+     "start": 1.92,
+     "end": 2.69,
+     "score": 0.81
+    },
+    {
+     "word": "guarda",
+     "start": 2.69,
+     "end": 2.81,
+     "score": 0.901
+    },
+    {
+     "word": "cada",
+     "start": 2.81,
+     "end": 3.09,
+     "score": 0.995
+    },
+    {
+     "word": "nota",
+     "start": 3.09,
+     "end": 3.35,
+     "score": 0.996
+    },
+    {
+     "word": "en",
+     "start": 3.35,
+     "end": 3.48,
+     "score": 0.995
+    },
+    {
+     "word": "su",
+     "start": 3.48,
+     "end": 3.62,
+     "score": 0.998
+    },
+    {
+     "word": "carpeta",
+     "start": 3.62,
+     "end": 4.19,
+     "score": 0.997
+    },
+    {
+     "word": "y",
+     "start": 4.19,
+     "end": 4.2,
+     "score": 0.971
+    },
+    {
+     "word": "la",
+     "start": 4.2,
+     "end": 4.32,
+     "score": 0.999
+    },
+    {
+     "word": "enlaza",
+     "start": 4.32,
+     "end": 4.73,
+     "score": 0.999
+    },
+    {
+     "word": "desde",
+     "start": 4.73,
+     "end": 4.98,
+     "score": 0.96
+    },
+    {
+     "word": "inicio.",
+     "start": 4.98,
+     "end": 5.41,
+     "score": 0.983
+    }
+   ]
+  }
+ ]
+}
