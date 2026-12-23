@@ -41,9 +41,9 @@ El detalle de cada prueba está en el apartado 4 del informe.
 
 | Modo Ordenador | Inicio |
 |---|---|
-| ![Universo en modo Ordenador](docs/figuras/obsidian-ordenador.png) | ![Inicio de Cerebro](docs/figuras/obsidian-inicio.png) |
+| ![Universo en modo Ordenador](docs/figuras/obsidian-ordenador.webp) | ![Inicio de Cerebro](docs/figuras/obsidian-inicio.webp) |
 
-![Formas nuevas: espiral barrada, elíptica, anillo, remolino y sombrero](docs/figuras/obsidian-formas.png)
+![Formas nuevas: espiral barrada, elíptica, anillo, remolino y sombrero](docs/figuras/obsidian-formas.webp)
 
 Las tareas, la leyenda de carpetas y los títulos de las pestañas están tapados a propósito.
 
