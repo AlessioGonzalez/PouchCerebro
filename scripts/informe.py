@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from replicar import BLOQUE, docs, documento, tabla  # noqa: E402
 import replicar  # noqa: E402
 
-REPO = 'https://github.com/AlessioGonzalez/obsidian-portable-cerebro'
+REPO = 'https://github.com/AlessioGonzalez/PouchCerebro'
 ESTADOS = {'Superada': 'ok', 'No probada': 'falta', 'Fallida': 'falta'}
 
 
@@ -140,7 +140,7 @@ if __name__ == '__main__':
     indice = ''.join(f'<li class="n{n}"><a href="#{i}">{t}</a></li>' for n, i, t in toc)
     salida = docs / 'informe.html'
     salida.write_text(documento(
-        'Informe técnico: Obsidian portable + Cerebro',
+        'Informe técnico: PouchCerebro',
         'Cómo se hizo y se midió un sistema de notas local con Obsidian en un USB, un panel propio y reglas para agentes de IA.',
         'Informe técnico', f'<p>{html.escape(titulo)}</p><p>{meta}</p>',
         '<a class="boton" href="replicar.html">Seguir la guía paso a paso</a><a href="informe.md">Leer en Markdown</a>',

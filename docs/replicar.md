@@ -1,10 +1,10 @@
-# Replicar Obsidian portable + Cerebro desde cero
+# Replicar PouchCerebro desde cero
 
 Guía para montar en un USB un sistema de notas con Obsidian que se abre en Linux, Windows y macOS sin instalar nada, con el panel Cerebro y reglas para agentes de IA · Versión 1.0 · 2026-12-14 · Licencia MIT
 
 ## Antes de empezar
 
-Esta guía explica cómo montar Obsidian portable + Cerebro en tu propio USB, pieza a pieza. Al terminar tendrás un USB que abre tu vault en cualquier ordenador, el panel Cerebro con su universo de partículas y, si quieres, unas reglas para que los agentes de Claude Code ordenen lo que escriben. También sabrás qué hace cada archivo, cómo comprobar que funciona y cómo deshacerlo.
+Esta guía explica cómo montar PouchCerebro en tu propio USB, pieza a pieza. Al terminar tendrás un USB que abre tu vault en cualquier ordenador, el panel Cerebro con su universo de partículas y, si quieres, unas reglas para que los agentes de Claude Code ordenen lo que escriben. También sabrás qué hace cada archivo, cómo comprobar que funciona y cómo deshacerlo.
 
 Hay dos caminos:
 
@@ -13,7 +13,7 @@ Hay dos caminos:
 
 Las cifras de esta guía salen del informe técnico del proyecto: un portátil con Ryzen 3 5300U y 5,6 GiB de RAM, Debian 13, Obsidian 1.15.1. En otro equipo los tiempos cambiarán.
 
-> Estado: funciona en Linux, Windows y macOS. Si algo falla en tu equipo, cuéntalo en GitHub: https://github.com/AlessioGonzalez/obsidian-portable-cerebro
+> Estado: funciona en Linux, Windows y macOS. Si algo falla en tu equipo, cuéntalo en GitHub: https://github.com/AlessioGonzalez/PouchCerebro
 
 ## 1. Qué vas a construir
 
@@ -62,7 +62,7 @@ Conocimientos: abrir una terminal y pegar órdenes. No hace falta programar.
 Descarga el ZIP del repositorio y descomprímelo:
 
 ```text
-https://github.com/AlessioGonzalez/obsidian-portable-cerebro/archive/refs/heads/main.zip
+https://github.com/AlessioGonzalez/PouchCerebro/archive/refs/heads/main.zip
 ```
 
 Dentro están `lanzadores/`, `cerebro/`, `plantilla-vault/`, `agentes/` y `scripts/`.
@@ -322,7 +322,7 @@ Cada pieza se quita por separado y nada se instala en el ordenador:
 - Con más archivos que partículas, varios archivos comparten punto y solo se abre el primero.
 - El control de música solo funciona en Linux, y el correo IMAP no se ha probado contra un servidor real.
 
-Todo el detalle, con métodos, métricas y amenazas a la validez, está en el informe técnico: https://alessiogonzalez.github.io/obsidian-portable-cerebro/informe.html
+Todo el detalle, con métodos, métricas y amenazas a la validez, está en el informe técnico: https://alessiogonzalez.github.io/PouchCerebro/informe.html
 
 ## Apéndice A. Código
 
