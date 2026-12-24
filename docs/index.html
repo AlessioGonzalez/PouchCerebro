@@ -20,7 +20,7 @@
 <link rel="preload" href="fuentes/NationalPark-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="web.css">
 <link rel="stylesheet" href="inicio.css">
-<noscript><style>#cielo,.hero::before{display:none}.hero{min-height:0;grid-template-rows:auto}</style></noscript>
+<noscript><style>#cielo,.hero::before{display:none}.mandos[hidden]{display:none}.hero{min-height:0;grid-template-rows:auto}</style></noscript>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Obsidian portable + Cerebro","description":"Obsidian desde un USB, con un panel 3D de tus notas y reglas para agentes de IA.","codeRepository":"https://github.com/AlessioGonzalez/obsidian-portable-cerebro","license":"https://opensource.org/license/mit","programmingLanguage":"JavaScript","inLanguage":"es","author":{"@type":"Person","name":"Alessio Gonzalez"}}</script>
 <link rel="stylesheet" href="familia.css">
 </head>
@@ -103,20 +103,23 @@
 </div>
 </div></section>
 
-<section class="cerebro negro" id="cerebro"><div class="caja">
+<section class="cerebro negro" id="cerebro">
+<div class="pista"><div class="escenario"><div class="caja">
 <h2>Cerebro, el panel que va dentro</h2>
 <p class="entrada">Es un plugin de Obsidian sin dependencias. Estas son capturas reales, con los datos personales tapados.</p>
 <div class="vistas" data-pestanas>
 <div class="pestanas" role="tablist" aria-label="Secciones de Cerebro" hidden></div>
-<figure class="panel" data-nombre="Universo"><picture><source media="(max-width:700px)" srcset="figuras/movil-universo.webp" width="760" height="720"><img src="figuras/obsidian-universo.webp" width="1600" height="863" loading="lazy" alt="Universo de Cerebro con forma de átomo: anillos de partículas verdes, amarillas y azules"></picture><figcaption>Cada nota es un punto y cada enlace, una línea. Las partículas toman el color de la carpeta. Un clic en un punto abre la nota.</figcaption></figure>
-<figure class="panel" data-nombre="Ordenador"><picture><source media="(max-width:700px)" srcset="figuras/movil-ordenador.webp" width="760" height="567"><img src="figuras/obsidian-ordenador.webp" width="1600" height="863" loading="lazy" alt="Modo Ordenador: una galaxia espiral con un color por carpeta"></picture><figcaption>El mismo universo con los archivos de tu carpeta personal. Solo lee nombres y carpetas, y olvida la lista al cerrar Obsidian.</figcaption></figure>
-<figure class="panel" data-nombre="Inicio"><picture><source media="(max-width:700px)" srcset="figuras/movil-inicio.webp" width="760" height="526"><img src="figuras/obsidian-inicio.webp" width="1600" height="863" loading="lazy" alt="Inicio de Cerebro con contadores, notas recientes y carpetas"></picture><figcaption>Contadores, notas recientes, tareas pendientes y carpetas.</figcaption></figure>
-<figure class="panel" data-nombre="Diario"><picture><source media="(max-width:700px)" srcset="figuras/movil-diario.webp" width="760" height="641"><img src="figuras/obsidian-diario.webp" width="1600" height="863" loading="lazy" alt="Diario: una escala de ánimo y listas de emociones e influencias"></picture><figcaption>Apuntas cómo ha ido el día y se guarda en la nota de esa fecha, en Markdown.</figcaption></figure>
-<figure class="panel" data-nombre="Asistente"><picture><source media="(max-width:700px)" srcset="figuras/movil-ia.webp" width="760" height="416"><img src="figuras/obsidian-ia.webp" width="1600" height="863" loading="lazy" alt="Asistente: una esfera de partículas con accesos alrededor y un campo para preguntar"></picture><figcaption>Reconoce lo que pides y busca en tus notas. No se conecta a ningún modelo de IA.</figcaption></figure>
+<figure class="panel" data-nombre="Universo"><picture><source media="(max-width:700px)" srcset="figuras/movil-universo.webp" width="760" height="720"><img src="figuras/obsidian-universo.webp" width="1600" height="863" loading="lazy" alt="Universo de Cerebro con forma de átomo: anillos de partículas verdes, amarillas y azules"></picture><figcaption><h3>Universo</h3><p>Cada nota es un punto y cada enlace, una línea. Las partículas toman el color de la carpeta. Un clic en un punto abre la nota.</p></figcaption></figure>
+<figure class="panel" data-nombre="Ordenador"><picture><source media="(max-width:700px)" srcset="figuras/movil-ordenador.webp" width="760" height="567"><img src="figuras/obsidian-ordenador.webp" width="1600" height="863" loading="lazy" alt="Modo Ordenador: una galaxia espiral con un color por carpeta"></picture><figcaption><h3>Ordenador</h3><p>El mismo universo con los archivos de tu carpeta personal. Solo lee nombres y carpetas, y olvida la lista al cerrar Obsidian.</p></figcaption></figure>
+<figure class="panel" data-nombre="Inicio"><picture><source media="(max-width:700px)" srcset="figuras/movil-inicio.webp" width="760" height="526"><img src="figuras/obsidian-inicio.webp" width="1600" height="863" loading="lazy" alt="Inicio de Cerebro con contadores, notas recientes y carpetas"></picture><figcaption><h3>Inicio</h3><p>Contadores, notas recientes, tareas pendientes y carpetas.</p></figcaption></figure>
+<figure class="panel" data-nombre="Diario"><picture><source media="(max-width:700px)" srcset="figuras/movil-diario.webp" width="760" height="641"><img src="figuras/obsidian-diario.webp" width="1600" height="863" loading="lazy" alt="Diario: una escala de ánimo y listas de emociones e influencias"></picture><figcaption><h3>Diario</h3><p>Apuntas cómo ha ido el día y se guarda en la nota de esa fecha, en Markdown.</p></figcaption></figure>
+<figure class="panel" data-nombre="Asistente"><picture><source media="(max-width:700px)" srcset="figuras/movil-ia.webp" width="760" height="416"><img src="figuras/obsidian-ia.webp" width="1600" height="863" loading="lazy" alt="Asistente: una esfera de partículas con accesos alrededor y un campo para preguntar"></picture><figcaption><h3>Asistente</h3><p>Reconoce lo que pides y busca en tus notas. No se conecta a ningún modelo de IA.</p></figcaption></figure>
 </div>
+</div></div></div>
+<div class="caja">
 <div class="medidas">
-<div class="medida"><div class="puntos" data-puntos="21.559">21.559</div><p>archivos recorridos en modo Ordenador, en 71 ms como mucho con la caché caliente. La primera vez tardó 289 ms.</p></div>
-<div class="medida"><div class="puntos" data-puntos="12.000">12.000</div><p>partículas dibujadas en 3,8 ms por fotograma. Para ir a 60 fps hay 16,7 ms.</p>
+<div class="medida"><div class="puntos" data-puntos="21.559">21.559</div><p>archivos recorridos en modo Ordenador, en 71&nbsp;ms como mucho con la caché caliente. La primera vez tardó 289&nbsp;ms.</p></div>
+<div class="medida"><div class="puntos" data-puntos="12.000">12.000</div><p>partículas dibujadas en 3,8&nbsp;ms por fotograma. Para ir a 60&nbsp;fps hay 16,7&nbsp;ms.</p>
 <div class="regla" role="img" aria-label="3,8 de 16,7 milisegundos: el 23 %"><i></i></div></div>
 </div>
 <p class="nota">Medido en un portátil con Ryzen 3 5300U y Debian 13. <a href="informe.html#4-2-métricas">Cómo se midió</a></p>

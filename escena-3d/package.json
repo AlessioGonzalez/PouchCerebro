@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/cerebro.js --bundle --minify --format=esm --target=es2022 --legal-comments=inline --outfile=../docs/escena.js && esbuild src/familia-escena.js --bundle --minify --format=esm --target=es2022 --legal-comments=inline --outfile=../docs/familia-escena.js && esbuild src/familia.js --minify --format=esm --target=es2022 --legal-comments=inline --outfile=../docs/familia.js"
+    "build": "esbuild escena=src/cerebro.js familia-escena=src/familia-escena.js familia=src/familia.js galeria=src/galeria.js --bundle --splitting --minify --format=esm --target=es2022 --legal-comments=inline --chunk-names=trozo-[hash] --outdir=../docs"
   },
   "dependencies": {
     "three": "0.188.0"
