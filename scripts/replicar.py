@@ -1,9 +1,9 @@
-"""Genera la guía «Replicar Obsidian portable + Cerebro desde cero» en HTML y en PDF.
+"""Genera la guía «Replicar PouchCerebro desde cero» en HTML y en PDF.
 
 Uso:
   python3 -I scripts/replicar.py            docs/replicar.html (solo la biblioteca estándar)
   <python con playwright> -I scripts/replicar.py --pdf
-                                            además docs/Obsidian-portable-Cerebro-replicar-desde-cero.pdf
+                                            además docs/PouchCerebro-replicar-desde-cero.pdf
 
 La fuente es docs/replicar.md. El apéndice con el código se añade solo, leyendo los archivos del
 repositorio, así la guía nunca se queda atrás respecto al código. Para el PDF hace falta Playwright con
@@ -18,7 +18,7 @@ root = Path(__file__).resolve().parents[1]
 docs = root / 'docs'
 fuente = docs / 'replicar.md'
 salida_html = docs / 'replicar.html'
-salida_pdf = docs / 'Obsidian-portable-Cerebro-replicar-desde-cero.pdf'
+salida_pdf = docs / 'PouchCerebro-replicar-desde-cero.pdf'
 apendice = [  # (título, archivo, lenguaje)
     ('A.1 Lanzador de Linux: lanzadores/Obsidian.sh', 'lanzadores/Obsidian.sh', 'bash'),
     ('A.2 Lanzador de macOS: lanzadores/Obsidian.command', 'lanzadores/Obsidian.command', 'bash'),
@@ -172,17 +172,17 @@ def documento(titulo: str, descripcion: str, h1: str, entrada: str, acciones: st
 <title>{html.escape(titulo)}</title>
 <meta name="description" content="{html.escape(descripcion)}">
 <meta name="theme-color" content="#000000">
-<link rel="canonical" href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/{actual}">
+<link rel="canonical" href="https://alessiogonzalez.github.io/PouchCerebro/{actual}">
 <meta property="og:title" content="{html.escape(titulo)}">
 <meta property="og:description" content="{html.escape(descripcion)}">
-<meta property="og:image" content="https://alessiogonzalez.github.io/obsidian-portable-cerebro/Cerebro-og.jpg">
+<meta property="og:image" content="https://alessiogonzalez.github.io/PouchCerebro/Cerebro-og.jpg">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="web.css">
 <style>{CSS}</style>
 </head>
 <body>
 <a class="salta" href="#texto">Saltar al contenido</a>
-<header class="barra"><div class="caja"><a class="marca" href="./"><img src="logo.svg" width="48" height="48" alt="">Obsidian portable</a><a href="./#video">Vídeo</a><a href="replicar.html"{aqui('replicar.html')}>Guía</a><a href="informe.html"{aqui('informe.html')}>Informe</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">GitHub</a></div></header>
+<header class="barra"><div class="caja"><a class="marca" href="./"><img src="logo.svg" width="48" height="48" alt="">PouchCerebro</a><a href="./#video">Vídeo</a><a href="replicar.html"{aqui('replicar.html')}>Guía</a><a href="informe.html"{aqui('informe.html')}>Informe</a><a href="https://github.com/AlessioGonzalez/PouchCerebro">GitHub</a></div></header>
 <div class="portadilla"><div class="caja"><h1>{h1}</h1>{entrada}<div class="acciones">{acciones}</div></div></div>
 <div class="lectura">
 <details class="indice" open><summary>Índice</summary><ol>{indice}</ol></details>
@@ -190,7 +190,7 @@ def documento(titulo: str, descripcion: str, h1: str, entrada: str, acciones: st
 {cuerpo}
 </main>
 </div>
-<footer><div class="caja"><span>Hecho por Alessio Gonzalez. Licencia MIT.</span><nav aria-label="Pie"><a href="./">Inicio</a><a href="replicar.html">Guía</a><a href="informe.html">Informe técnico</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">Código en GitHub</a></nav></div></footer>
+<footer><div class="caja"><span>Hecho por Alessio Gonzalez. Licencia MIT.</span><nav aria-label="Pie"><a href="./">Inicio</a><a href="replicar.html">Guía</a><a href="informe.html">Informe técnico</a><a href="https://github.com/AlessioGonzalez/PouchCerebro">Código en GitHub</a></nav></div></footer>
 <script>{LECTURA_JS}</script>
 </body>
 </html>
@@ -199,11 +199,11 @@ def documento(titulo: str, descripcion: str, h1: str, entrada: str, acciones: st
 
 def pagina(titulo: str, meta: str, cuerpo: str, toc: list[tuple[int, str, str]]) -> str:
     indice = ''.join(f'<li class="n{n}"><a href="#h-{i}">{t}</a></li>' for n, i, t in toc)
-    entrada = (f'<p>{inline(meta)}</p><p class="solo-papel">Web: https://alessiogonzalez.github.io/obsidian-portable-cerebro/<br>'
-               'Código: https://github.com/AlessioGonzalez/obsidian-portable-cerebro</p>')
+    entrada = (f'<p>{inline(meta)}</p><p class="solo-papel">Web: https://alessiogonzalez.github.io/PouchCerebro/<br>'
+               'Código: https://github.com/AlessioGonzalez/PouchCerebro</p>')
     return documento(
         titulo + ': guía paso a paso',
-        'Guía para montar Obsidian portable + Cerebro en tu propio USB: requisitos, sumas SHA-256, lanzadores pieza a pieza, '
+        'Guía para montar PouchCerebro en tu propio USB: requisitos, sumas SHA-256, lanzadores pieza a pieza, '
         'el plugin, pruebas, problemas frecuentes y el código de los lanzadores.',
         html.escape(titulo), entrada,
         f'<a class="boton" href="{salida_pdf.name}" download>Descargar en PDF</a>', indice, cuerpo, 'replicar.html')
@@ -215,7 +215,7 @@ def pdf() -> None:
     except ImportError:
         sys.exit('Para el PDF hace falta Playwright. Usa: ~/.local/share/pouchframes/venv/bin/python -I scripts/replicar.py --pdf')
     pie = ('<div style="font:8px ui-sans-serif,system-ui,sans-serif;color:#4a5663;width:100%;padding:0 15mm;'
-           'display:flex;justify-content:space-between"><span>Obsidian portable + Cerebro · Replicar desde cero</span>'
+           'display:flex;justify-content:space-between"><span>PouchCerebro · Replicar desde cero</span>'
            '<span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>')
     with sync_playwright() as p:
         try:
