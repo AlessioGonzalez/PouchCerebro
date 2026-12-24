@@ -1,10 +1,12 @@
-# Obsidian portable + Cerebro
+# PouchCerebro
+
+Obsidian portable en un USB, con el panel Cerebro.
 
 Sistema de notas local con Obsidian que se abre desde un USB en Linux, Windows y macOS sin instalar nada, con un panel de inicio propio (**Cerebro**: universo 3D de las notas o de todos los archivos del ordenador, 13 formas de galaxia y figuras, hasta 12.000 partículas, diario y asistente local) y reglas para que los agentes de IA de Claude Code escriban y ordenen las notas solos. Todo documentado como un informe científico, para que cualquiera pueda replicarlo.
 
 ![Universo 3D de Cerebro: cada punto es una nota y las líneas son sus enlaces](docs/universo.gif)
 
-**[Web del proyecto](https://alessiogonzalez.github.io/obsidian-portable-cerebro/)** · [informe completo](docs/informe.md) ([versión web](https://alessiogonzalez.github.io/obsidian-portable-cerebro/informe.html)) · [replicarlo desde cero](https://alessiogonzalez.github.io/obsidian-portable-cerebro/replicar.html) ([PDF](docs/Obsidian-portable-Cerebro-replicar-desde-cero.pdf)) · [vídeo narrado](docs/Cerebro-video.mp4) · [versión vertical](docs/Cerebro-reel.mp4)
+**[Web del proyecto](https://alessiogonzalez.github.io/PouchCerebro/)** · [informe completo](docs/informe.md) ([versión web](https://alessiogonzalez.github.io/PouchCerebro/informe.html)) · [replicarlo desde cero](https://alessiogonzalez.github.io/PouchCerebro/replicar.html) ([PDF](docs/PouchCerebro-replicar-desde-cero.pdf)) · [vídeo narrado](docs/Cerebro-video.mp4) · [versión vertical](docs/Cerebro-reel.mp4)
 
 ## Qué hay aquí
 

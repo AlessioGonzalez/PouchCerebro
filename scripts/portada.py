@@ -13,7 +13,7 @@ root = Path(__file__).resolve().parents[1]
 page_path = root / 'docs/index.html'
 video = root / 'docs/Cerebro-video.mp4'
 poster = root / 'video/poster.jpg'
-repo = 'https://github.com/AlessioGonzalez/obsidian-portable-cerebro'
+repo = 'https://github.com/AlessioGonzalez/PouchCerebro'
 version = '4.2.0'
 
 page = page_path.read_text(encoding='utf-8')
@@ -59,7 +59,7 @@ if video.exists() and poster.exists():
 <a href="./{video.name}">Descargar el vídeo en MP4</a>
 </video>
 <details class="install" id="film-transcript"><summary>Descripción del vídeo</summary>
-<ol><li>Obsidian portable + Cerebro: tus notas, en un universo.</li>
+<ol><li>PouchCerebro: tus notas, en un universo.</li>
 <li>Se abre desde un USB en Linux, Windows y macOS. La configuración viaja en el USB y no deja rastro en el equipo.</li>
 <li>El universo 3D: cada punto es una nota y las líneas son sus enlaces. Con 12.000 partículas, un fotograma tarda 3,8 ms.</li>
 <li>Cinco de las 13 formas: Galaxia, Anillo, Espiral barrada, Esfera y Elíptica.</li>
@@ -79,7 +79,7 @@ page = page.replace('</style>', style + '</style>', 1)
 head = re.compile(r'(<div class="hero-in"><p class="kicker">[^<]*</p>\n)<h1[^>]*>.*?</h1>(?:<p class="lead">.*?</p>)?\n', re.S)
 if not head.search(page):
     sys.exit('No encuentro la cabecera del informe en docs/index.html')
-page = head.sub(lambda m: m.group(1) + '<h1>Obsidian portable + Cerebro</h1><p class="lead">' + html.escape(title, quote=False) + '</p>\n', page, count=1)
+page = head.sub(lambda m: m.group(1) + '<h1>PouchCerebro</h1><p class="lead">' + html.escape(title, quote=False) + '</p>\n', page, count=1)
 # 3. botones, instalación y vídeo, justo antes de la figura de la cabecera
 page = re.sub(r'<!-- portada:inicio -->.*?<!-- portada:fin -->\n', '', page, flags=re.S)
 anchor = '</p>\n<figure>'

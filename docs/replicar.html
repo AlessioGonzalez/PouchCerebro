@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Replicar Obsidian portable + Cerebro desde cero: guía paso a paso</title>
-<meta name="description" content="Guía para montar Obsidian portable + Cerebro en tu propio USB: requisitos, sumas SHA-256, lanzadores pieza a pieza, el plugin, pruebas, problemas frecuentes y el código de los lanzadores.">
+<title>Replicar PouchCerebro desde cero: guía paso a paso</title>
+<meta name="description" content="Guía para montar PouchCerebro en tu propio USB: requisitos, sumas SHA-256, lanzadores pieza a pieza, el plugin, pruebas, problemas frecuentes y el código de los lanzadores.">
 <meta name="theme-color" content="#000000">
-<link rel="canonical" href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/replicar.html">
-<meta property="og:title" content="Replicar Obsidian portable + Cerebro desde cero: guía paso a paso">
-<meta property="og:description" content="Guía para montar Obsidian portable + Cerebro en tu propio USB: requisitos, sumas SHA-256, lanzadores pieza a pieza, el plugin, pruebas, problemas frecuentes y el código de los lanzadores.">
-<meta property="og:image" content="https://alessiogonzalez.github.io/obsidian-portable-cerebro/Cerebro-og.jpg">
+<link rel="canonical" href="https://alessiogonzalez.github.io/PouchCerebro/replicar.html">
+<meta property="og:title" content="Replicar PouchCerebro desde cero: guía paso a paso">
+<meta property="og:description" content="Guía para montar PouchCerebro en tu propio USB: requisitos, sumas SHA-256, lanzadores pieza a pieza, el plugin, pruebas, problemas frecuentes y el código de los lanzadores.">
+<meta property="og:image" content="https://alessiogonzalez.github.io/PouchCerebro/Cerebro-og.jpg">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="web.css">
 <style>
@@ -42,18 +42,18 @@
 </head>
 <body>
 <a class="salta" href="#texto">Saltar al contenido</a>
-<header class="barra"><div class="caja"><a class="marca" href="./"><img src="logo.svg" width="48" height="48" alt="">Obsidian portable</a><a href="./#video">Vídeo</a><a href="replicar.html" aria-current="page">Guía</a><a href="informe.html">Informe</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">GitHub</a></div></header>
-<div class="portadilla"><div class="caja"><h1>Replicar Obsidian portable + Cerebro desde cero</h1><p>Guía para montar en un USB un sistema de notas con Obsidian que se abre en Linux, Windows y macOS sin instalar nada, con el panel Cerebro y reglas para agentes de IA · Versión 1.0 · 2026-12-14 · Licencia MIT</p><p class="solo-papel">Web: https://alessiogonzalez.github.io/obsidian-portable-cerebro/<br>Código: https://github.com/AlessioGonzalez/obsidian-portable-cerebro</p><div class="acciones"><a class="boton" href="Obsidian-portable-Cerebro-replicar-desde-cero.pdf" download>Descargar en PDF</a></div></div></div>
+<header class="barra"><div class="caja"><a class="marca" href="./"><img src="logo.svg" width="48" height="48" alt="">PouchCerebro</a><a href="./#video">Vídeo</a><a href="replicar.html" aria-current="page">Guía</a><a href="informe.html">Informe</a><a href="https://github.com/AlessioGonzalez/PouchCerebro">GitHub</a></div></header>
+<div class="portadilla"><div class="caja"><h1>Replicar PouchCerebro desde cero</h1><p>Guía para montar en un USB un sistema de notas con Obsidian que se abre en Linux, Windows y macOS sin instalar nada, con el panel Cerebro y reglas para agentes de IA · Versión 1.0 · 2026-12-14 · Licencia MIT</p><p class="solo-papel">Web: https://alessiogonzalez.github.io/PouchCerebro/<br>Código: https://github.com/AlessioGonzalez/PouchCerebro</p><div class="acciones"><a class="boton" href="PouchCerebro-replicar-desde-cero.pdf" download>Descargar en PDF</a></div></div></div>
 <div class="lectura">
 <details class="indice" open><summary>Índice</summary><ol><li class="n2"><a href="#h-antes-de-empezar">Antes de empezar</a></li><li class="n2"><a href="#h-1-que-vas-a-construir">1. Qué vas a construir</a></li><li class="n2"><a href="#h-2-requisitos">2. Requisitos</a></li><li class="n2"><a href="#h-3-camino-rapido">3. Camino rápido</a></li><li class="n3"><a href="#h-3-1-descarga-el-proyecto">3.1 Descarga el proyecto</a></li><li class="n3"><a href="#h-3-2-prepara-el-usb">3.2 Prepara el USB</a></li><li class="n3"><a href="#h-3-3-copia-el-vault-y-activa-cerebro">3.3 Copia el vault y activa Cerebro</a></li><li class="n2"><a href="#h-4-desde-cero-pieza-a-pieza">4. Desde cero, pieza a pieza</a></li><li class="n3"><a href="#h-4-1-formatea-el-usb-en-exfat">4.1 Formatea el USB en exFAT</a></li><li class="n3"><a href="#h-4-2-crea-las-carpetas">4.2 Crea las carpetas</a></li><li class="n3"><a href="#h-4-3-descarga-obsidian-y-comprueba-las-sumas">4.3 Descarga Obsidian y comprueba las sumas</a></li><li class="n3"><a href="#h-4-4-extrae-la-version-de-windows-sin-instalarla">4.4 Extrae la versión de Windows sin instalarla</a></li><li class="n3"><a href="#h-4-5-lanzador-de-linux">4.5 Lanzador de Linux</a></li><li class="n3"><a href="#h-4-6-lanzador-de-macos">4.6 Lanzador de macOS</a></li><li class="n3"><a href="#h-4-7-lanzador-de-windows">4.7 Lanzador de Windows</a></li><li class="n3"><a href="#h-4-8-el-vault">4.8 El vault</a></li><li class="n3"><a href="#h-4-9-instala-cerebro">4.9 Instala Cerebro</a></li><li class="n3"><a href="#h-4-10-las-reglas-para-los-agentes-opcional">4.10 Las reglas para los agentes (opcional)</a></li><li class="n3"><a href="#h-4-11-la-busqueda-de-datos-privados">4.11 La búsqueda de datos privados</a></li><li class="n2"><a href="#h-5-primeras-pruebas">5. Primeras pruebas</a></li><li class="n2"><a href="#h-6-comprobarlo-todo">6. Comprobarlo todo</a></li><li class="n2"><a href="#h-7-problemas-frecuentes">7. Problemas frecuentes</a></li><li class="n2"><a href="#h-8-deshacerlo">8. Deshacerlo</a></li><li class="n2"><a href="#h-9-limitaciones-conocidas">9. Limitaciones conocidas</a></li><li class="n2"><a href="#h-apendice-a-codigo">Apéndice A. Código</a></li><li class="n3"><a href="#h-a-1-lanzador-de-linux-lanzadores-obsidian-sh">A.1 Lanzador de Linux: lanzadores/Obsidian.sh</a></li><li class="n3"><a href="#h-a-2-lanzador-de-macos-lanzadores-obsidian-command">A.2 Lanzador de macOS: lanzadores/Obsidian.command</a></li><li class="n3"><a href="#h-a-3-lanzador-de-windows-lanzadores-obsidian-bat">A.3 Lanzador de Windows: lanzadores/Obsidian.bat</a></li><li class="n3"><a href="#h-a-4-reglas-para-agentes-agentes-claude-notas-md">A.4 Reglas para agentes: agentes/CLAUDE-notas.md</a></li><li class="n3"><a href="#h-a-5-indice-del-vault-plantilla-vault-inicio-md">A.5 Índice del vault: plantilla-vault/Inicio.md</a></li><li class="n3"><a href="#h-a-6-marcadores-plantilla-vault-privacidad-del-vault-md">A.6 Marcadores: plantilla-vault/Privacidad del vault.md</a></li><li class="n3"><a href="#h-a-7-busqueda-de-datos-privados-scripts-buscar-datos-privados-sh">A.7 Búsqueda de datos privados: scripts/buscar-datos-privados.sh</a></li><li class="n3"><a href="#h-a-8-manifiesto-del-plugin-cerebro-manifest-json">A.8 Manifiesto del plugin: cerebro/manifest.json</a></li></ol></details>
 <main id="texto">
 <section id="antes-de-empezar">
 <h2 id="h-antes-de-empezar">Antes de empezar</h2>
-<p>Esta guía explica cómo montar Obsidian portable + Cerebro en tu propio USB, pieza a pieza. Al terminar tendrás un USB que abre tu vault en cualquier ordenador, el panel Cerebro con su universo de partículas y, si quieres, unas reglas para que los agentes de Claude Code ordenen lo que escriben. También sabrás qué hace cada archivo, cómo comprobar que funciona y cómo deshacerlo.</p>
+<p>Esta guía explica cómo montar PouchCerebro en tu propio USB, pieza a pieza. Al terminar tendrás un USB que abre tu vault en cualquier ordenador, el panel Cerebro con su universo de partículas y, si quieres, unas reglas para que los agentes de Claude Code ordenen lo que escriben. También sabrás qué hace cada archivo, cómo comprobar que funciona y cómo deshacerlo.</p>
 <p>Hay dos caminos:</p>
 <ul><li><strong>Camino rápido</strong> (apartado 3): descargas el proyecto, copias tres cosas al USB y activas el plugin. Unos 30 minutos, casi todos de descargas.</li><li><strong>Desde cero</strong> (apartado 4): creas tú cada carpeta y cada lanzador, y entiendes por qué está. Los archivos cortos van completos en el apéndice, listos para copiar.</li></ul>
 <p>Las cifras de esta guía salen del informe técnico del proyecto: un portátil con Ryzen 3 5300U y 5,6 GiB de RAM, Debian 13, Obsidian 1.15.1. En otro equipo los tiempos cambiarán.</p>
-<aside class="aviso">Estado: funciona en Linux, Windows y macOS. Si algo falla en tu equipo, cuéntalo en GitHub: <a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">https://github.com/AlessioGonzalez/obsidian-portable-cerebro</a></aside>
+<aside class="aviso">Estado: funciona en Linux, Windows y macOS. Si algo falla en tu equipo, cuéntalo en GitHub: <a href="https://github.com/AlessioGonzalez/PouchCerebro">https://github.com/AlessioGonzalez/PouchCerebro</a></aside>
 </section><section id="1-que-vas-a-construir">
 <h2 id="h-1-que-vas-a-construir">1. Qué vas a construir</h2>
 <p>Tres piezas que funcionan por separado: el USB con Obsidian, el plugin Cerebro dentro del vault y, aparte, las reglas para los agentes.</p>
@@ -76,7 +76,7 @@
 <h2 id="h-3-camino-rapido">3. Camino rápido</h2>
 <h3 id="h-3-1-descarga-el-proyecto">3.1 Descarga el proyecto</h3>
 <p>Descarga el ZIP del repositorio y descomprímelo:</p>
-<pre class="text"><code>https://github.com/AlessioGonzalez/obsidian-portable-cerebro/archive/refs/heads/main.zip</code></pre>
+<pre class="text"><code>https://github.com/AlessioGonzalez/PouchCerebro/archive/refs/heads/main.zip</code></pre>
 <p>Dentro están <code>lanzadores/</code>, <code>cerebro/</code>, <code>plantilla-vault/</code>, <code>agentes/</code> y <code>scripts/</code>.</p>
 <h3 id="h-3-2-prepara-el-usb">3.2 Prepara el USB</h3>
 <ol><li>Formatea el USB en <strong>exFAT</strong> (apartado 4.1). Si ya es exFAT y tiene espacio, sáltate este paso.</li><li>Crea la carpeta <code>Obsidian portable</code> con las subcarpetas <code>Notas</code>, <code>Linux</code>, <code>Windows</code> y <code>Mac</code> (apartado 4.2).</li><li>Descarga Obsidian 1.15.1 para los sistemas que vayas a usar y comprueba sus sumas SHA-256 (apartado 4.3).</li><li>Copia cada lanzador de <code>lanzadores/</code> en la carpeta de su sistema, junto a Obsidian.</li></ol>
@@ -177,7 +177,7 @@ v.go(&#x27;universe&#x27;);</code></pre>
 </section><section id="9-limitaciones-conocidas">
 <h2 id="h-9-limitaciones-conocidas">9. Limitaciones conocidas</h2>
 <ul><li>Las cifras de rendimiento están medidas solo en Linux.</li><li>El USB no va cifrado. Si llevas notas sensibles, cifra la unidad (por ejemplo con VeraCrypt).</li><li>No hay sincronización: si editas el vault en otro sitio, copia los cambios de vuelta a mano.</li><li>Con más archivos que partículas, varios archivos comparten punto y solo se abre el primero.</li><li>El control de música solo funciona en Linux, y el correo IMAP no se ha probado contra un servidor real.</li></ul>
-<p>Todo el detalle, con métodos, métricas y amenazas a la validez, está en el informe técnico: <a href="https://alessiogonzalez.github.io/obsidian-portable-cerebro/informe.html">https://alessiogonzalez.github.io/obsidian-portable-cerebro/informe.html</a></p>
+<p>Todo el detalle, con métodos, métricas y amenazas a la validez, está en el informe técnico: <a href="https://alessiogonzalez.github.io/PouchCerebro/informe.html">https://alessiogonzalez.github.io/PouchCerebro/informe.html</a></p>
 </section><section id="apendice-a-codigo">
 <h2 id="h-apendice-a-codigo">Apéndice A. Código</h2>
 <p>Los archivos cortos del proyecto, completos y tal como están en el repositorio. Esta parte se genera sola a partir del código, así que siempre coincide con él.</p>
@@ -294,7 +294,7 @@ echo &quot;Revisa también a mano las capturas (nombres, saludos, ubicación) y 
 </section>
 </main>
 </div>
-<footer><div class="caja"><span>Hecho por Alessio Gonzalez. Licencia MIT.</span><nav aria-label="Pie"><a href="./">Inicio</a><a href="replicar.html">Guía</a><a href="informe.html">Informe técnico</a><a href="https://github.com/AlessioGonzalez/obsidian-portable-cerebro">Código en GitHub</a></nav></div></footer>
+<footer><div class="caja"><span>Hecho por Alessio Gonzalez. Licencia MIT.</span><nav aria-label="Pie"><a href="./">Inicio</a><a href="replicar.html">Guía</a><a href="informe.html">Informe técnico</a><a href="https://github.com/AlessioGonzalez/PouchCerebro">Código en GitHub</a></nav></div></footer>
 <script>
 document.querySelectorAll('.lectura pre').forEach(p=>{const b=document.createElement('button');b.className='copiar';b.type='button';b.textContent='Copiar';
 b.onclick=()=>navigator.clipboard.writeText(p.querySelector('code').innerText).then(()=>{b.textContent='Copiado'},()=>{b.textContent='No se pudo copiar'}).finally(()=>setTimeout(()=>b.textContent='Copiar',1600));p.prepend(b)});
