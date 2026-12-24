@@ -103,6 +103,7 @@ summary{cursor:pointer}
 .recorrido .pestanas button{min-height:2.9rem}
 #cerebro:has(.recorrido){scroll-margin-top:-5rem}
 
+.salida{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.6rem 4rem;margin-bottom:clamp(4rem,8vw,7rem)}.salida p{margin:0;font-size:clamp(1.7rem,3.2vw,2.7rem);line-height:1.15;font-weight:700;letter-spacing:-.02em;max-width:18ch;text-wrap:balance;color:#fff}.salida .acciones{margin:0}
 .medidas{display:grid;grid-template-columns:1fr 1fr;gap:3rem 5rem}
 .puntos{font-weight:700;font-size:clamp(3rem,7vw,5.6rem);line-height:1}
 .puntos svg{display:block;height:clamp(3.2rem,7.2vw,6rem);width:auto;max-width:100%}
