@@ -20,13 +20,59 @@
       const b = document.createElement('button'); b.type = 'button'; b.textContent = p.dataset.nombre; b.id = `t${k}-${i}`; p.id = `p${k}-${i}`;
       b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', p.id); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); lista.append(b); return b;
     });
-    const ver = (n, foco) => bts.forEach((b, i) => { const on = i === n; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; paneles[i].hidden = !on; if (on && foco) b.focus(); });
+    const ver = (n, foco) => bts.forEach((b, i) => { const on = i === n; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; paneles[i].hidden = !on; if (on && foco) b.focus({ preventScroll: true }); });
+    // En el recorrido, las pestañas son el índice: además de elegir, llevan la cámara a esa sala.
+    const elige = (n, foco) => { if (caja.viaja) { bts[n].focus({ preventScroll: true }); caja.viaja(n); } else ver(n, foco); };
     bts.forEach((b, i) => {
-      b.addEventListener('click', () => ver(i));
-      b.addEventListener('keydown', (e) => { const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: bts.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); ver((n + bts.length) % bts.length, true); } });
+      b.addEventListener('click', () => elige(i));
+      b.addEventListener('keydown', (e) => { const n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: bts.length - 1 }[e.key]; if (n !== undefined) { e.preventDefault(); elige((n + bts.length) % bts.length, true); } });
     });
-    lista.hidden = false; caja.classList.add('con-pestanas'); ver(0);
+    caja.ver = ver; lista.hidden = false; caja.classList.add('con-pestanas'); ver(0);
   });
+
+  // Cerebro: con WebGL y movimiento, las cinco vistas son salas de un edificio que se recorre al bajar.
+  // Aquí se reserva el hueco y se lleva la cuenta de la sala. La escena (galeria.js) llega solo cuando hace falta.
+  (() => {
+    const pista = $('#cerebro .pista'), caja = $('.vistas', pista), titulo = $('h2', pista), entrada = $('.entrada', pista), paneles = $$('.panel', caja), bts = $$('[role=tab]', caja);
+    const alto = matchMedia('(min-height:500px)'), limita = (v) => Math.min(1, Math.max(0, v));
+    // Reparto del scroll: fachada, entrada y cinco paradas separadas por cuatro viajes.
+    const T = { fachada: 0.03, entra: 0.13, para: 0.075, viaje: 0.11625 }, ini = (i) => T.fachada + T.entra + i * (T.para + T.viaje);
+    let gl = null, escena = null, pidiendo = false, cerca = false, activa = -1;
+    const hayGL = () => { if (gl === null) try { const g = document.createElement('canvas').getContext('webgl2'); gl = !!g; g?.getExtension('WEBGL_lose_context')?.loseContext(); } catch { gl = false; } return gl; };
+    const avance = () => { const r = pista.getBoundingClientRect(); return limita(-r.top / (r.height - innerHeight)); };
+    const pon = (el, v) => el.style.setProperty('--v', v.toFixed(3));
+    // Qué se lee en cada punto: el titular en la fachada y, en cada parada, la captura con su nombre y su texto.
+    function estado(p, con3d) {
+      let k = 0; while (k < 4 && p > ini(k) + T.para + T.viaje / 2) k++;
+      const v = limita((p - ini(k) + 0.028) / 0.028) * limita((ini(k) + T.para + 0.028 - p) / 0.028), h = 1 - limita((p - T.fachada) / 0.045);
+      if (k !== activa) { activa = k; caja.ver(k); const l = bts[0].parentNode; l.scrollTo({ left: bts[k].offsetLeft - (l.clientWidth - bts[k].offsetWidth) / 2, behavior: 'smooth' }); }
+      pon(titulo, h); pon(entrada, h); pon(paneles[k], v); pista.style.setProperty('--velo', v.toFixed(3));
+      paneles[k].style.setProperty('--foto', con3d ? +(p >= ini(k) - 1e-4 && p <= ini(k) + T.para + 1e-4) : v.toFixed(3));
+    }
+    const alBajar = () => { if (!escena && pista.classList.contains('recorrido')) estado(avance(), false); };
+    async function trae() {
+      if (escena || pidiendo || !cerca || !pista.classList.contains('recorrido')) return; pidiendo = true;
+      try { const m = await import('./galeria.js'), e = await m.monta(pista, { T, ini, avance, estado, alCaer: (otra) => { escena = null; alBajar(); if (otra) trae(); } }); if (cerca && pista.classList.contains('recorrido')) escena = e; else e?.quita(); }
+      catch (e) { console.warn('Cerebro: el recorrido sigue sin 3D', e); }
+      pidiendo = false; alBajar();
+    }
+    const suelta = () => { escena?.quita(); escena = null; };
+    function decide() {
+      const si = !quieto.matches && alto.matches && hayGL(); if (si === pista.classList.contains('recorrido')) return;
+      pista.classList.toggle('recorrido', si);
+      caja.viaja = si ? (n) => { const r = pista.getBoundingClientRect(); scrollTo({ top: r.top + scrollY + (r.height - innerHeight) * (ini(n) + T.para / 2), behavior: 'smooth' }); } : null;
+      if (si) { activa = -1; paneles.forEach((p) => { $('img', p).loading = 'eager'; }); alBajar(); trae(); } else { suelta(); caja.ver(Math.max(0, activa)); }
+    }
+    addEventListener('scroll', alBajar, { passive: true }); quieto.addEventListener('change', decide); alto.addEventListener('change', decide);
+    new IntersectionObserver(([x]) => { cerca = x.isIntersecting; trae(); }, { rootMargin: '120% 0px' }).observe(pista);
+    // Lejos se libera el contexto WebGL para no competir con las otras escenas.
+    new IntersectionObserver(([x]) => { if (!x.isIntersecting) { suelta(); alBajar(); } }, { rootMargin: '220% 0px' }).observe(pista);
+    // Con el dedo, deslizar en horizontal pasa de sala. El scroll vertical no se toca.
+    let toque = null;
+    pista.addEventListener('touchstart', (e) => { const t = e.touches[0]; toque = e.touches.length === 1 && !e.target.closest('[role=tablist]') ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+    pista.addEventListener('touchend', (e) => { if (!toque || !caja.viaja) return; const t = e.changedTouches[0], dx = t.clientX - toque.x, dy = t.clientY - toque.y; toque = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) caja.viaja(Math.min(4, Math.max(0, activa - Math.sign(dx)))); }, { passive: true });
+    decide();
+  })();
 
   // Universo de la portada
   const cv = $('#cielo'), g = cv.getContext('2d'); if (!g) return;

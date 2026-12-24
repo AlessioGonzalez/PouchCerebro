@@ -347,7 +347,7 @@ if (lienzo && hayGL()) {
       const n = p < .22 ? 0 : p < .455 ? 1 : p < .72 ? 2 : 3; // Mientras la cámara entra, la frase espera a que la pantalla llene el cuadro.
       frases.forEach((x, i) => x.classList.toggle('ya', i === n && !(i === 3 && p < .825 && !quieto.matches)));
       titulo.style.opacity = quieto.matches ? 1 : tramo(h, .72, .98) - tramo(p, .675, .71) * (1 - tramo(p, .9, .95));
-      zona.style.setProperty('--velo', tramo(p, .63, .7));
+      zona.style.setProperty('--velo', Math.max(tramo(p, .63, .7), tramo(p, .2, .24) * (1 - tramo(p, .38, .44)))); // también con el portátil claro detrás de la frase
       botones?.forEach((b, i) => b.setAttribute('aria-current', i === n ? 'step' : 'false'));
       zona.style.setProperty('--avance', p.toFixed(4));
     };
